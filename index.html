@@ -568,7 +568,20 @@ body.dd-fullscreen{overflow:hidden}
 #collectionTabs button[aria-pressed="true"]{background:var(--sun);color:#1a1200;border-color:var(--sun)}
 #collectionTabs button[aria-pressed="false"]{background:var(--row);color:var(--ink);border-color:var(--line)}
 @media(max-width:390px){#collectionTabs button{font-size:20px;gap:4px}}
-</style><style id="skin-streak-css">#skinsStreak{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin:12px 0;padding:9px 12px;border-color:#25577f}#skinsStreak small{color:var(--mut);font-size:19px}#skinsStreak b{color:var(--sun);font-size:27px;font-weight:400}</style></head>
+</style><style id="skin-streak-css">#skinsStreak{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin:12px 0;padding:9px 12px;border-color:#25577f}#skinsStreak small{color:var(--mut);font-size:19px}#skinsStreak b{color:var(--sun);font-size:27px;font-weight:400}</style><style id="quick-chat-css">
+.qc-wrap{display:flex;align-items:center;gap:8px;position:relative;min-width:0;text-align:left;z-index:4}
+#qcGame{position:absolute;left:0;top:calc(100% + 5px);width:calc(100% - 125px);max-width:580px}
+#qcOver{margin:10px 0 12px;min-height:36px}
+.qc-wrap .qc-toggle{display:inline-flex;align-items:center;gap:5px;width:auto;flex:none;margin:0;padding:4px 8px;font-size:19px;line-height:1;min-height:30px;border:2px solid #346081;background:#0d2540;color:#a9e7ff;white-space:nowrap;box-shadow:2px 2px #02060d}
+.qc-toggle svg{flex:none}.qc-wrap .qc-toggle[aria-expanded=true]{border-color:var(--glow);color:var(--glow)}
+.qc-message{flex:1;min-width:0;color:#bceeff;font-size:18px;line-height:1.05;overflow-wrap:anywhere;max-height:2.2em;overflow:hidden}
+.qc-message:not(:empty){border-left:2px solid #5abce5;padding-left:7px}
+.qc-picker{position:absolute;left:0;top:calc(100% + 5px);width:min(310px,calc(100vw - 32px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px;border:2px solid #5abce5;background:#08192d;box-shadow:4px 4px #02060d;z-index:10}
+.qc-picker button{margin:0;padding:7px 3px;min-height:38px;width:100%;font-size:20px;line-height:1.05;white-space:normal;color:#d7f3ff}
+#qcGame{z-index:12}
+@media(max-width:480px){#qcGame{width:calc(100% - 100px);gap:4px}.qc-wrap .qc-toggle{font-size:16px;padding:3px 5px;min-height:29px}.qc-toggle svg{width:14px;height:14px}.qc-message{font-size:15px}.qc-picker button{font-size:18px;min-height:36px}}
+</style>
+</head>
 <body><main>
 <nav id="homeNav" aria-label="Player navigation">
  <button id="homeMenuToggle" type="button" class="alt" aria-expanded="false" aria-controls="homeMenuPopup">☰ Menu<span id="pcMenuUnread" class="pc-unread-badge hid" aria-label="Unread updates">!</span></button>
@@ -706,6 +719,10 @@ body.dd-fullscreen{overflow:hidden}
 <div id="game" class="hid">
  <div class="hud">
   <button type="button" id="leaveGame" class="alt leave-room">← Leave room</button>
+  <div class="qc-wrap" id="qcGame">
+ <button type="button" class="alt qc-toggle" id="qcGameToggle" aria-expanded="false" aria-controls="qcGamePicker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18v12H10l-5 4v-4H3z"/><path d="M7 8h10M7 12h6"/></svg> Quick chat</button>
+ <div class="qc-message" id="qcGameMessage" role="status" aria-live="polite" aria-atomic="true"></div>
+ <div class="qc-picker hid" id="qcGamePicker" role="group" aria-label="Quick chat messages"><button type="button" class="alt" data-qc="GG">GG</button><button type="button" class="alt" data-qc="lol">lol</button><button type="button" class="alt" data-qc="idk">idk</button><button type="button" class="alt" data-qc="Nice!">Nice!</button><button type="button" class="alt" data-qc="Oops">Oops</button><button type="button" class="alt" data-qc="Nooo!">Nooo!</button><button type="button" class="alt" data-qc="Wow!">Wow!</button><button type="button" class="alt" data-qc="Good luck!">Good luck!</button><button type="button" class="alt" data-qc="So close!">So close!</button><button type="button" class="alt" data-qc="Well played!">Well played!</button><button type="button" class="alt" data-qc="My bad">My bad</button><button type="button" class="alt" data-qc="Come on!">Come on!</button></div></div>
   <div class="badge"><small>Room</small><b id="hroom"></b></div>
   <div class="depth" id="depth"></div>
   <div class="badge r"><small>Alive</small><b id="halive"></b></div>
@@ -723,6 +740,10 @@ body.dd-fullscreen{overflow:hidden}
 <div id="over" class="card hid">
  <div class="prompt" id="win"></div>
  <div id="pl3"></div>
+ <div class="qc-wrap" id="qcOver">
+ <button type="button" class="alt qc-toggle" id="qcOverToggle" aria-expanded="false" aria-controls="qcOverPicker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18v12H10l-5 4v-4H3z"/><path d="M7 8h10M7 12h6"/></svg> Quick chat</button>
+ <div class="qc-message" id="qcOverMessage" role="status" aria-live="polite" aria-atomic="true"></div>
+ <div class="qc-picker hid" id="qcOverPicker" role="group" aria-label="Quick chat messages"><button type="button" class="alt" data-qc="GG">GG</button><button type="button" class="alt" data-qc="lol">lol</button><button type="button" class="alt" data-qc="idk">idk</button><button type="button" class="alt" data-qc="Nice!">Nice!</button><button type="button" class="alt" data-qc="Oops">Oops</button><button type="button" class="alt" data-qc="Nooo!">Nooo!</button><button type="button" class="alt" data-qc="Wow!">Wow!</button><button type="button" class="alt" data-qc="Good luck!">Good luck!</button><button type="button" class="alt" data-qc="So close!">So close!</button><button type="button" class="alt" data-qc="Well played!">Well played!</button><button type="button" class="alt" data-qc="My bad">My bad</button><button type="button" class="alt" data-qc="Come on!">Come on!</button></div></div>
  <button id="showmiss" class="hid">Show rejected answers</button><div class="msg hid" id="misslist" style="text-align:left;max-height:34vh;overflow:auto;line-height:1.5"></div><button id="again">Back to lobby</button>
  <button id="overHome" type="button" class="alt">Back to home</button>
  <div id="profileResult" role="status"></div>
@@ -2253,12 +2274,60 @@ function hostMsg(c,d){
     const p=conns[c.peer]===c&&G.players.find(x=>x.id===c.peer),ticket=titleTicket(d.ticket);if(p&&ticket&&!p.titleProof){p.title='admin';p.titleProof=ticket;push()}
   }else if(d.t==='backLobby'){
     if(conns[c.peer]===c&&G.players.some(p=>p.id===c.peer)&&G.ph==='over'&&d.runId===G.runId)openRematchLobby();
+  }else if(d.t==='quickChat'){
+    if(conns[c.peer]===c)qcHostRelay(c.peer,d.x,d.runId);
   }else if(d.t==='chat'){
     if(G.ph!=='lobby'||!conns[c.peer]||!G.players.some(p=>p.id===c.peer))return;
     const now=Date.now();if(now-(chatLast[c.peer]||0)<650)return;chatLast[c.peer]=now;
     addLobbyChat(c.peer,String(d.x||''));
   }else if(d.t==='ans')answer(c.peer,String(d.x||''));else if(d.t==='typ'){const cp=G.players[G.turn];if(G.ph==='play'&&!G.pause&&cp&&cp.id===c.peer)bcastTyp(c.peer,String(d.x||'').slice(0,30))}
 }
+// Quick chat uses a separate, allowlisted peer message; it never enters answer handling.
+const QC_PHRASES=new Set(["GG", "lol", "idk", "Nice!", "Oops", "Nooo!", "Wow!", "Good luck!", "So close!", "Well played!", "My bad", "Come on!"]),QC_COOLDOWN=1500;
+let qcLastByPlayer=new Map(),qcSentAt=0,qcContext='',qcMessageTimer=0;
+function qcSetPicker(key,open){$('qc'+key+'Picker').classList.toggle('hid',!open);$('qc'+key+'Toggle').setAttribute('aria-expanded',String(open))}
+function qcClosePickers(){qcSetPicker('Game',false);qcSetPicker('Over',false)}
+function qcClearMessages(){clearTimeout(qcMessageTimer);$('qcGameMessage').textContent='';$('qcOverMessage').textContent=''}
+function qcSyncView(id){
+ const active=id==='game'||id==='over',ph=id==='game'?'play':'over';
+ const context=active&&S&&S.ph===ph?JSON.stringify([S.room,S.runId,ph]):'';
+ if(context!==qcContext){qcContext=context;qcClosePickers();qcClearMessages();qcSentAt=0}
+ $('qcGame').classList.toggle('hid',id!=='game'||!context);
+ $('qcOver').classList.toggle('hid',id!=='over'||!context);
+}
+function qcReceive(d){
+ if(!S||!['play','over'].includes(S.ph)||d.runId!==S.runId||!QC_PHRASES.has(d.x))return false;
+ const p=S.players.find(p=>p.id===d.id);if(!p)return false;
+ const key=S.ph==='play'?'Game':'Over',node=$('qc'+key+'Message');
+ if($('qc'+key).classList.contains('hid'))return false;
+ clearTimeout(qcMessageTimer);node.textContent=(p.id===me?'You':p.name)+': '+d.x;
+ qcMessageTimer=setTimeout(()=>{node.textContent=''},4000);return true;
+}
+function qcHostRelay(id,x,runId){
+ if(!G||!['play','over'].includes(G.ph)||runId!==G.runId||!QC_PHRASES.has(x)||!G.players.some(p=>p.id===id))return false;
+ const now=Date.now(),last=qcLastByPlayer.get(id);if(last!==undefined&&now-last<QC_COOLDOWN)return false;
+ qcLastByPlayer.set(id,now);
+ const message={t:'quickChat',id,x,runId:G.runId};
+ Object.values(conns).forEach(c=>{if(c.open)c.send(message)});qcReceive(message);return true;
+}
+function qcSend(x){
+ if(!S||!['play','over'].includes(S.ph)||!QC_PHRASES.has(x)||!S.players.some(p=>p.id===me))return false;
+ const now=Date.now();if(qcSentAt&&now-qcSentAt<QC_COOLDOWN)return false;
+ if(isHost){if(!qcHostRelay(me,x,S.runId))return false}
+ else{if(!conn||!conn.open)return false;conn.send({t:'quickChat',x,runId:S.runId})}
+ qcSentAt=now;return true;
+}
+function qcBind(){
+ for(const key of ['Game','Over']){
+  const wrap=$('qc'+key),toggle=$('qc'+key+'Toggle'),picker=$('qc'+key+'Picker');
+  toggle.onclick=()=>qcSetPicker(key,picker.classList.contains('hid'));
+  wrap.addEventListener('mousedown',e=>{if(document.activeElement===$('ans')&&e.target.closest('button'))e.preventDefault()});
+  picker.addEventListener('click',e=>{const b=e.target.closest('button[data-qc]');if(!b)return;qcSend(b.dataset.qc);qcSetPicker(key,false)});
+ }
+ document.addEventListener('click',e=>{for(const key of ['Game','Over'])if(!$('qc'+key).contains(e.target))qcSetPicker(key,false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')qcClosePickers()});
+}
+
 let chatLast={};
 function addLobbyChat(id,raw){
   if(!G||G.ph!=='lobby')return;
@@ -2305,7 +2374,7 @@ async function start(){
   const roomAtStart=G;qlStarting=true;$('st').disabled=true;try{await qlPrepareMatch();}catch(e){$('wt').textContent='Question library error: '+(e.message||'Unable to load questions');return}finally{qlStarting=false;$('st').disabled=!isHost;}
   if(G!==roomAtStart||!isHost||G.ph!=='lobby')return;
   if(!CATS.some((c,i)=>qlEnabled(i))){$('wt').textContent='No enabled questions. Enable at least one in the Question Library.';return;}
-  G.runId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);G.runStarted=Date.now();G.winnerId=null;
+  qcLastByPlayer.clear();G.runId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);G.runStarted=Date.now();G.winnerId=null;
   G.players.forEach(p=>{p.lives=ROOM_SETTINGS.startingLives;p.lostLives=0;p.score=0;p.alive=true;p.nl=LIFE0;p.pv=0;p.seg=[];p.runStats=newRunStats()});
   G.used={};G.miss=[];G.say=null;G.lf=null;G.deck=null;G.played=[];G.fresh=true;G.same=0;G.questionTarget=0;G.pn=0;G.n=0;G.ph='play';G.win=null;G.msg='';G.turn=Math.random()*G.players.length|0;turn();
 }
@@ -2408,7 +2477,7 @@ function joinRoomReserved(fixed,name){
     conn.on('error',e=>{if(pub)return openIt();net(NETERR(e),1)});
     conn.on('data',d=>{
       if(d.t==='s'){got=true;clearTimeout(to);net('');render(d.s)}
-      else if(d.t==='bad')flash(d.m);else if(d.t==='typ')onTyp(d.id,d.x);
+      else if(d.t==='bad')flash(d.m);else if(d.t==='typ')onTyp(d.id,d.x);else if(d.t==='quickChat')qcReceive(d);
       else if(d.t==='nameTaken'){moved=true;clearTimeout(to);try{peer.destroy()}catch(e){}net('That nickname is already in this room. Choose a different name.',1)}
       else if(d.t==='full'){if(pub){clearTimeout(to);nextOne()}else{alert('That room is full or already started.');location.reload()}}
     });
@@ -2489,7 +2558,7 @@ function send(){
 
 /* ---------- display ---------- */
 function setHomeMenuOpen(open,restoreFocus=false){$('homeMenuPopup').classList.toggle('hid',!open);$('homeMenuToggle').setAttribute('aria-expanded',String(open));if(restoreFocus)$('homeMenuToggle').focus()}
-function show(id){if(id!=='expRun'){stopExpClock();clearTimeout(expTimer)}if(id!=='achievements')achievementVisitNew=[];if(id!=='daily')dailyFullscreen(false);['home','skinGallery','achievements','daily','expeditions','expRun','publ','lobby','game','over'].forEach(x=>$(x).classList.toggle('hid',x!==id));$('playerCollection').classList.toggle('hid',id!=='skinGallery'&&id!=='achievements');$('skinsTab').setAttribute('aria-pressed',String(id==='skinGallery'));$('achOpen').setAttribute('aria-pressed',String(id==='achievements'));$('homeNav').classList.toggle('hid',id!=='home');if(id!=='home')setHomeMenuOpen(false);else {skinUpdateUnread();achievementUpdateUnread()}}
+function show(id){qcSyncView(id);if(id!=='expRun'){stopExpClock();clearTimeout(expTimer)}if(id!=='achievements')achievementVisitNew=[];if(id!=='daily')dailyFullscreen(false);['home','skinGallery','achievements','daily','expeditions','expRun','publ','lobby','game','over'].forEach(x=>$(x).classList.toggle('hid',x!==id));$('playerCollection').classList.toggle('hid',id!=='skinGallery'&&id!=='achievements');$('skinsTab').setAttribute('aria-pressed',String(id==='skinGallery'));$('achOpen').setAttribute('aria-pressed',String(id==='achievements'));$('homeNav').classList.toggle('hid',id!=='home');if(id!=='home')setHomeMenuOpen(false);else {skinUpdateUnread();achievementUpdateUnread()}}
 function pl(id,s){
   $(id).innerHTML=s.players.map((p,i)=>`<div class="pl${s.ph==='play'&&!s.pause&&i===s.turn?' turn':''}${p.alive?'':' dead'}"><span>${esc(p.name)}${p.id===me?' (you)':''}${titleMarkup(playerTitle(p,s.room))}</span><span>${s.ph==='lobby'?'':heartMarks(p,s.settings&&s.settings.maxLives)+p.score}</span></div>`).join('');
 }
@@ -2623,7 +2692,7 @@ document.body.prepend(bb);
 ['settingStarting','settingMax','settingCountdown'].forEach(id=>$(id).addEventListener('change',saveRoomSettings));$('resetSettings').onclick=resetRoomSettings;
 function setSettingsOpen(open){$('settingsBackdrop').classList.toggle('hid',!open);$('openSettings').setAttribute('aria-expanded',String(open));if(open){$('closeSettings').focus() }else{$('openSettings').focus()}}
 $('openSettings').onclick=()=>setSettingsOpen(true);$('closeSettings').onclick=()=>setSettingsOpen(false);$('settingsBackdrop').addEventListener('click',e=>{if(e.target===$('settingsBackdrop'))setSettingsOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsBackdrop').classList.contains('hid'))setSettingsOpen(false)});
-$('leaveLobby').onclick=leaveRoom;$('leaveGame').onclick=leaveRoom;
+qcBind();$('leaveLobby').onclick=leaveRoom;$('leaveGame').onclick=leaveRoom;
 $('lobbyChatSend').onclick=sendLobbyChat;$('lobbyChatInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sendLobbyChat()}};
 $('mk').onclick=()=>host();$('jn').onclick=()=>joinRoom();$('pub').onclick=openPubList;$('dailyBack').onclick=closeDailyDive;$('dailySubmit').onmousedown=e=>{if(document.activeElement===$('dailyAnswer'))e.preventDefault()};$('dailySubmit').onclick=submitDailyDive;$('dailyAnswer').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submitDailyDive()}};$('pubBack').onclick=()=>{stopPubScan();show('home')};$('pubRefresh').onclick=scanPub;$('pubNew').onclick=()=>{stopPubScan();show('home');pubTry=0;pubN=pubFree;if(pubFree>PUB_SLOTS)return net('All public rooms are in use. Try again in a moment.',1);host(pubName(pubFree))};$('tn').onclick=()=>{setHomeMenuOpen(false,true);testNet()};
 $('showmiss').onclick=()=>{missOpen=!missOpen;if(S)render(S)};$('st').onclick=start;$('again').onclick=returnToLobby;$('overHome').onclick=()=>leaveRoom(true);
