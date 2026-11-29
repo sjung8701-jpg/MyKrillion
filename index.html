@@ -582,6 +582,15 @@ body.dd-fullscreen{overflow:hidden}
 .qc-picker{position:absolute;left:0;top:calc(100% + 5px);width:310px;max-width:calc(100vw - 32px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px;border:2px solid #5abce5;background:#08192d;box-shadow:4px 4px #02060d;z-index:30}
 .qc-picker button,#over .qc-picker button{margin:0;padding:7px 3px;min-height:44px;width:100%;font-size:20px;line-height:1.05;white-space:normal;color:#d7f3ff;touch-action:manipulation}
 @media(max-width:480px){#gameActions{gap:5px}.qc-wrap{gap:4px}.qc-wrap .qc-toggle,#over .qc-wrap .qc-toggle{font-size:17px;padding:6px}.qc-toggle svg{width:16px;height:16px}.qc-message{font-size:15px}.qc-picker button,#over .qc-picker button{font-size:18px}#gameActions #leaveGame{font-size:15px;padding:4px 6px}}
+
+/* Quick Chat v3: visible controls with no viewport-specific hiding. */
+#gameActions{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;gap:8px;position:relative;z-index:15;margin:8px 0;min-height:48px}
+#gameActions #qcGame{display:flex!important;visibility:visible;opacity:1;flex:1 1 175px;min-width:0;align-items:center;flex-wrap:wrap}
+#gameActions #qcGameToggle{display:flex!important;visibility:visible;opacity:1;flex:0 0 auto;min-width:142px;min-height:48px;padding:8px 14px;background:#ffd166;color:#1a1200;border:2px solid #02060d;font-size:23px;line-height:1;white-space:nowrap;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+#gameActions #leaveGame{align-self:flex-start;min-height:48px}
+#gameActions .qc-message{flex:1 1 90px;min-width:0}
+#gameActions .qc-picker{z-index:30;width:320px;max-width:calc(100vw - 36px)}
+@media(max-width:480px){#gameActions{gap:5px}#gameActions #qcGame{flex-basis:140px}#gameActions #qcGameToggle{min-width:126px;font-size:20px;padding:7px 9px}#gameActions #leaveGame{font-size:17px}}
 </style>
 </head>
 <body><main>
@@ -618,7 +627,7 @@ body.dd-fullscreen{overflow:hidden}
  <button id="jn" class="alt">Join room</button>
  <button id="pub" class="alt">Join public room</button>
  <button id="skinsOpen" class="alt" type="button">Skins &amp; achievements<span id="skinsUnread" class="pc-unread-badge hid" aria-label="New skin or achievement unlocked" style="margin-left:7px">!</span></button>
- <div class="msg" style="font-size:13px;opacity:.6">Version: 26 Nov 2026 · Mode menu</div>
+ <div class="msg" style="font-size:13px;opacity:.6">Version: 28 Nov 2026 · Quick Chat v3</div>
 </div>
 
 <div id="expeditions" class="card hid">
@@ -726,7 +735,7 @@ body.dd-fullscreen{overflow:hidden}
  </div>
  <div id="gameActions">
   <div class="qc-wrap" id="qcGame">
- <button type="button" class="alt qc-toggle" id="qcGameToggle" aria-expanded="false" aria-controls="qcGamePicker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18v12H10l-5 4v-4H3z"/><path d="M7 8h10M7 12h6"/></svg> Quick chat</button>
+ <button type="button" class="alt qc-toggle" id="qcGameToggle" aria-expanded="false" aria-controls="qcGamePicker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18v12H10l-5 4v-4H3z"/><path d="M7 8h10M7 12h6"/></svg> Quick Chat</button>
  <div class="qc-message" id="qcGameMessage" role="status" aria-live="polite" aria-atomic="true"></div>
  <div class="qc-picker hid" id="qcGamePicker" role="group" aria-label="Quick chat messages"><button type="button" class="alt" data-qc="GG">GG</button><button type="button" class="alt" data-qc="lol">lol</button><button type="button" class="alt" data-qc="idk">idk</button><button type="button" class="alt" data-qc="Nice!">Nice!</button><button type="button" class="alt" data-qc="Oops">Oops</button><button type="button" class="alt" data-qc="Nooo!">Nooo!</button><button type="button" class="alt" data-qc="Wow!">Wow!</button><button type="button" class="alt" data-qc="Good luck!">Good luck!</button><button type="button" class="alt" data-qc="So close!">So close!</button><button type="button" class="alt" data-qc="Well played!">Well played!</button><button type="button" class="alt" data-qc="My bad">My bad</button><button type="button" class="alt" data-qc="Come on!">Come on!</button></div></div>
   <button type="button" id="leaveGame" class="alt leave-room">← Leave room</button>
@@ -745,7 +754,7 @@ body.dd-fullscreen{overflow:hidden}
  <div class="prompt" id="win"></div>
  <div id="pl3"></div>
  <div class="qc-wrap" id="qcOver">
- <button type="button" class="alt qc-toggle" id="qcOverToggle" aria-expanded="false" aria-controls="qcOverPicker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18v12H10l-5 4v-4H3z"/><path d="M7 8h10M7 12h6"/></svg> Quick chat</button>
+ <button type="button" class="alt qc-toggle" id="qcOverToggle" aria-expanded="false" aria-controls="qcOverPicker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18v12H10l-5 4v-4H3z"/><path d="M7 8h10M7 12h6"/></svg> Quick Chat</button>
  <div class="qc-message" id="qcOverMessage" role="status" aria-live="polite" aria-atomic="true"></div>
  <div class="qc-picker hid" id="qcOverPicker" role="group" aria-label="Quick chat messages"><button type="button" class="alt" data-qc="GG">GG</button><button type="button" class="alt" data-qc="lol">lol</button><button type="button" class="alt" data-qc="idk">idk</button><button type="button" class="alt" data-qc="Nice!">Nice!</button><button type="button" class="alt" data-qc="Oops">Oops</button><button type="button" class="alt" data-qc="Nooo!">Nooo!</button><button type="button" class="alt" data-qc="Wow!">Wow!</button><button type="button" class="alt" data-qc="Good luck!">Good luck!</button><button type="button" class="alt" data-qc="So close!">So close!</button><button type="button" class="alt" data-qc="Well played!">Well played!</button><button type="button" class="alt" data-qc="My bad">My bad</button><button type="button" class="alt" data-qc="Come on!">Come on!</button></div></div>
  <button id="showmiss" class="hid">Show rejected answers</button><div class="msg hid" id="misslist" style="text-align:left;max-height:34vh;overflow:auto;line-height:1.5"></div><button id="again">Back to lobby</button>
