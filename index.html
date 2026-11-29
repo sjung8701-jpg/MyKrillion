@@ -591,6 +591,23 @@ body.dd-fullscreen{overflow:hidden}
 #gameActions .qc-message{flex:1 1 90px;min-width:0}
 #gameActions .qc-picker{z-index:30;width:320px;max-width:calc(100vw - 36px)}
 @media(max-width:480px){#gameActions{gap:5px}#gameActions #qcGame{flex-basis:140px}#gameActions #qcGameToggle{min-width:126px;font-size:20px;padding:7px 9px}#gameActions #leaveGame{font-size:17px}}
+/* Player-attached quick chat: neutral, smaller than answer bubbles. */
+#gameActions .qc-message,#qcOver .qc-message{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;pointer-events:none}
+.qc-player-bubble{display:block;width:max-content;max-width:105px;padding:3px 6px;background:#29323d;color:#e3e7eb;border:2px solid #a0a8b0;box-shadow:2px 2px #02060d;font-size:18px;line-height:1.05;font-weight:400;white-space:normal;overflow-wrap:anywhere;text-align:center;pointer-events:none}
+#seats .qc-player-bubble{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);z-index:8}
+#seats .qc-player-bubble::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#a0a8b0;border-bottom:0}
+#seats .seat.qc-speaking{z-index:7}
+#seats .seat.talk.qc-speaking{z-index:8}
+#seats .seat.talk .qc-player-bubble{top:4px;bottom:auto;transform:none}
+#seats .seat.talk[data-qc-side=right] .qc-player-bubble{left:76%;right:auto}
+#seats .seat.talk[data-qc-side=left] .qc-player-bubble{right:76%;left:auto}
+#seats .seat.talk .qc-player-bubble::after{top:8px;left:auto;margin:0;border:5px solid transparent}
+#seats .seat.talk[data-qc-side=right] .qc-player-bubble::after{right:100%;border-right-color:#a0a8b0;border-left:0}
+#seats .seat.talk[data-qc-side=left] .qc-player-bubble::after{left:100%;border-left-color:#a0a8b0;border-right:0}
+#seats .seat.dead.qc-speaking{opacity:1;filter:none}
+#seats .seat.dead.qc-speaking>:not(.qc-player-bubble){opacity:.35;filter:grayscale(1)}
+#pl3 .qc-player-bubble{margin:4px 0 1px;max-width:130px;text-align:left}
+@media(max-width:600px){.qc-player-bubble{font-size:16px;max-width:88px;padding:3px 5px}}
 </style>
 </head>
 <body><main>
@@ -627,7 +644,7 @@ body.dd-fullscreen{overflow:hidden}
  <button id="jn" class="alt">Join room</button>
  <button id="pub" class="alt">Join public room</button>
  <button id="skinsOpen" class="alt" type="button">Skins &amp; achievements<span id="skinsUnread" class="pc-unread-badge hid" aria-label="New skin or achievement unlocked" style="margin-left:7px">!</span></button>
- <div class="msg" style="font-size:13px;opacity:.6">Version: 28 Nov 2026 · Quick Chat v3</div>
+ <div class="msg" style="font-size:13px;opacity:.6">Version: 28 Nov 2026 · Quick Chat bubbles</div>
 </div>
 
 <div id="expeditions" class="card hid">
@@ -2297,10 +2314,30 @@ function hostMsg(c,d){
 }
 // Quick chat uses a separate, allowlisted peer message; it never enters answer handling.
 const QC_PHRASES=new Set(["GG", "lol", "idk", "Nice!", "Oops", "Nooo!", "Wow!", "Good luck!", "So close!", "Well played!", "My bad", "Come on!"]),QC_COOLDOWN=1500;
-let qcLastByPlayer=new Map(),qcSentAt=0,qcContext='',qcMessageTimer=0;
+let qcLastByPlayer=new Map(),qcSentAt=0,qcContext='',qcMessageTimer=0,qcMessages=new Map();
 function qcSetPicker(key,open){$('qc'+key+'Picker').classList.toggle('hid',!open);$('qc'+key+'Toggle').setAttribute('aria-expanded',String(open))}
 function qcClosePickers(){qcSetPicker('Game',false);qcSetPicker('Over',false)}
-function qcClearMessages(){clearTimeout(qcMessageTimer);$('qcGameMessage').textContent='';$('qcOverMessage').textContent=''}
+function qcPaintBubbles(){
+ const now=Date.now();
+ for(const [id,m] of qcMessages)if(m.until<=now)qcMessages.delete(id);
+ for(const root of [$('seats'),$('pl3')]){
+  for(const seat of root.querySelectorAll('[data-qc-player]')){
+   const m=qcMessages.get(seat.dataset.qcPlayer),game=root.id==='seats';
+   const active=m&&S&&S.ph===(game?'play':'over');
+   let bubble=seat.querySelector('.qc-player-bubble');
+   seat.classList.toggle('qc-speaking',!!active);
+   if(!active){if(bubble)bubble.remove();continue}
+   if(!bubble){bubble=document.createElement('span');bubble.className='qc-player-bubble';bubble.setAttribute('aria-hidden','true');if(game)seat.appendChild(bubble);else seat.firstElementChild.appendChild(bubble)}
+   if(bubble.textContent!==m.x)bubble.textContent=m.x;
+  }
+ }
+}
+function qcScheduleExpiry(){
+ clearTimeout(qcMessageTimer);if(!qcMessages.size)return;
+ const next=Math.min(...Array.from(qcMessages.values(),m=>m.until));
+ qcMessageTimer=setTimeout(()=>{qcPaintBubbles();qcScheduleExpiry()},Math.max(0,next-Date.now()));
+}
+function qcClearMessages(){clearTimeout(qcMessageTimer);qcMessages.clear();qcPaintBubbles();$('qcGameMessage').textContent='';$('qcOverMessage').textContent=''}
 function qcSyncView(id){
  const active=id==='game'||id==='over',ph=id==='game'?'play':'over';
  const context=active&&S&&S.ph===ph?JSON.stringify([S.room,S.runId,ph]):'';
@@ -2314,8 +2351,8 @@ function qcReceive(d){
  const p=S.players.find(p=>p.id===d.id);if(!p)return false;
  const key=S.ph==='play'?'Game':'Over',node=$('qc'+key+'Message');
  if($('qc'+key).classList.contains('hid'))return false;
- clearTimeout(qcMessageTimer);node.textContent=(p.id===me?'You':p.name)+': '+d.x;
- qcMessageTimer=setTimeout(()=>{node.textContent=''},4000);return true;
+ qcMessages.set(String(p.id),{x:d.x,until:Date.now()+4000});
+ node.textContent=(p.id===me?'You':p.name)+': '+d.x;qcPaintBubbles();qcScheduleExpiry();return true;
 }
 function qcHostRelay(id,x,runId){
  if(!G||!['play','over'].includes(G.ph)||runId!==G.runId||!QC_PHRASES.has(x)||!G.players.some(p=>p.id===id))return false;
@@ -2574,7 +2611,7 @@ function send(){
 function setHomeMenuOpen(open,restoreFocus=false){$('homeMenuPopup').classList.toggle('hid',!open);$('homeMenuToggle').setAttribute('aria-expanded',String(open));if(restoreFocus)$('homeMenuToggle').focus()}
 function show(id){qcSyncView(id);if(id!=='expRun'){stopExpClock();clearTimeout(expTimer)}if(id!=='achievements')achievementVisitNew=[];if(id!=='daily')dailyFullscreen(false);['home','skinGallery','achievements','daily','expeditions','expRun','publ','lobby','game','over'].forEach(x=>$(x).classList.toggle('hid',x!==id));$('playerCollection').classList.toggle('hid',id!=='skinGallery'&&id!=='achievements');$('skinsTab').setAttribute('aria-pressed',String(id==='skinGallery'));$('achOpen').setAttribute('aria-pressed',String(id==='achievements'));$('homeNav').classList.toggle('hid',id!=='home');if(id!=='home')setHomeMenuOpen(false);else {skinUpdateUnread();achievementUpdateUnread()}}
 function pl(id,s){
-  $(id).innerHTML=s.players.map((p,i)=>`<div class="pl${s.ph==='play'&&!s.pause&&i===s.turn?' turn':''}${p.alive?'':' dead'}"><span>${esc(p.name)}${p.id===me?' (you)':''}${titleMarkup(playerTitle(p,s.room))}</span><span>${s.ph==='lobby'?'':heartMarks(p,s.settings&&s.settings.maxLives)+p.score}</span></div>`).join('');
+  $(id).innerHTML=s.players.map((p,i)=>`<div class="pl${s.ph==='play'&&!s.pause&&i===s.turn?' turn':''}${p.alive?'':' dead'}"${id==='pl3'?` data-qc-player="${esc(String(p.id))}"`:''}><span>${esc(p.name)}${p.id===me?' (you)':''}${titleMarkup(playerTitle(p,s.room))}</span><span>${s.ph==='lobby'?'':heartMarks(p,s.settings&&s.settings.maxLives)+p.score}</span></div>`).join('');if(id==='pl3')qcPaintBubbles();
 }
 function flash(m){
   const e=$('err');e.textContent=m;e.classList.add('on');clearTimeout(flash.t);flash.t=setTimeout(()=>e.classList.remove('on'),2200);
@@ -2608,9 +2645,9 @@ function seats(s){
   const n=s.players.length,mi=Math.max(0,s.players.findIndex(p=>p.id===me));let h='',px=50,py=52;
   s.players.forEach((p,i)=>{
     const a=(90+((i-mi+n)%n)*360/n)*Math.PI/180,x=50+40*Math.cos(a),y=52+34*Math.sin(a),hue=(i*67+190)%360,pv=p.pv||0,gl=Date.now()-(lfAt[p.id]||0)<1000?'<span class="gain" style="animation-delay:-'+(Date.now()-lfAt[p.id])+'ms">+1 life</span>':'',xb=p.lives>=ROOM_SETTINGS.maxLives?'<u class="t6" style="width:100%"></u>':(p.seg||[]).map(g=>`<u class="t${g[1]}" style="width:${g[0]/((p.nl||LIFE0)-pv)*100}%"></u>`).join('');
-    h+=`<div class="seat${i===s.turn&&p.alive&&!s.pause?' act':''}${p.alive?'':' dead'}${(s.say&&s.say.id===p.id)||typB(s,p)?' talk':''}" style="left:${x}%;top:${y}%">${typB(s,p)||(s.say&&s.say.id===p.id?`<div class="say t${s.say.t}${s.say.bad?' bad':''}${s.say.country?' country-full':''}"><span>${esc(s.say.x)}</span>${!s.say.bad&&s.say.t>=1&&s.say.t<=6?`<b class="rarity-pop">${["","PLANKTON","TOO CLEVER","SCHOOLER","RARE","DEEP CUT","ONE IN A KRILLION"][s.say.t]}</b>`:""}</div>`:'')}${playerSkinSvg(p.skin,hue)}<div class="rock r${i%5}"></div><div class="nm">${esc(p.name)}</div>${titleMarkup(playerTitle(p,s.room))}${heartMarks(p,s.settings&&s.settings.maxLives)}<div class="xpw"><div class="xp${p.lives>=ROOM_SETTINGS.maxLives?' max':''}" title="Progress to next bonus life">${xb}</div>${gl}</div></div>`;
+    h+=`<div class="seat${i===s.turn&&p.alive&&!s.pause?' act':''}${p.alive?'':' dead'}${(s.say&&s.say.id===p.id)||typB(s,p)?' talk':''}" data-qc-player="${esc(String(p.id))}" data-qc-side="${x<=50?'right':'left'}" style="left:${x}%;top:${y}%">${typB(s,p)||(s.say&&s.say.id===p.id?`<div class="say t${s.say.t}${s.say.bad?' bad':''}${s.say.country?' country-full':''}"><span>${esc(s.say.x)}</span>${!s.say.bad&&s.say.t>=1&&s.say.t<=6?`<b class="rarity-pop">${["","PLANKTON","TOO CLEVER","SCHOOLER","RARE","DEEP CUT","ONE IN A KRILLION"][s.say.t]}</b>`:""}</div>`:'')}${playerSkinSvg(p.skin,hue)}<div class="rock r${i%5}"></div><div class="nm">${esc(p.name)}</div>${titleMarkup(playerTitle(p,s.room))}${heartMarks(p,s.settings&&s.settings.maxLives)}<div class="xpw"><div class="xp${p.lives>=ROOM_SETTINGS.maxLives?' max':''}" title="Progress to next bonus life">${xb}</div>${gl}</div></div>`;
   });
-  $('seats').innerHTML=h;$('puff').style.left=px+'%';$('puff').style.top=py+'%';
+  $('seats').innerHTML=h;qcPaintBubbles();$('puff').style.left=px+'%';$('puff').style.top=py+'%';
 }
 function lobbyArena(s){
   const n=s.players.length,mi=Math.max(0,s.players.findIndex(p=>p.id===me)),st=(s.settings&&s.settings.startingLives)||ROOM_SETTINGS.startingLives;let h='';
