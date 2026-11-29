@@ -569,17 +569,19 @@ body.dd-fullscreen{overflow:hidden}
 #collectionTabs button[aria-pressed="false"]{background:var(--row);color:var(--ink);border-color:var(--line)}
 @media(max-width:390px){#collectionTabs button{font-size:20px;gap:4px}}
 </style><style id="skin-streak-css">#skinsStreak{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin:12px 0;padding:9px 12px;border-color:#25577f}#skinsStreak small{color:var(--mut);font-size:19px}#skinsStreak b{color:var(--sun);font-size:27px;font-weight:400}</style><style id="quick-chat-css">
-.qc-wrap{display:flex;align-items:center;gap:8px;position:relative;min-width:0;text-align:left;z-index:4}
-#qcGame{position:absolute;left:0;top:calc(100% + 5px);width:calc(100% - 125px);max-width:580px}
-#qcOver{margin:10px 0 12px;min-height:36px}
-.qc-wrap .qc-toggle{display:inline-flex;align-items:center;gap:5px;width:auto;flex:none;margin:0;padding:4px 8px;font-size:19px;line-height:1;min-height:30px;border:2px solid #346081;background:#0d2540;color:#a9e7ff;white-space:nowrap;box-shadow:2px 2px #02060d}
+#game .hud{margin-bottom:0}
+#gameActions{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:15;margin:5px 0 8px;min-height:44px}
+#gameActions #leaveGame{position:static;flex:none;width:auto;min-height:36px;margin:0;white-space:nowrap}
+.qc-wrap{display:flex;align-items:center;gap:8px;position:relative;min-width:0;text-align:left;z-index:15}
+#qcGame{flex:1;min-width:0}
+#qcOver{margin:10px 0 12px;min-height:44px}
+.qc-wrap .qc-toggle,#over .qc-wrap .qc-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;flex:none;margin:0;padding:7px 10px;font-size:20px;line-height:1;min-height:44px;border:2px solid #5abce5;background:#0d2540;color:#bceeff;white-space:nowrap;box-shadow:2px 2px #02060d;touch-action:manipulation;-webkit-tap-highlight-color:rgba(94,231,255,.2)}
 .qc-toggle svg{flex:none}.qc-wrap .qc-toggle[aria-expanded=true]{border-color:var(--glow);color:var(--glow)}
-.qc-message{flex:1;min-width:0;color:#bceeff;font-size:18px;line-height:1.05;overflow-wrap:anywhere;max-height:2.2em;overflow:hidden}
+.qc-message{flex:1;min-width:0;color:#bceeff;font-size:18px;line-height:1.1;overflow-wrap:anywhere;max-height:2.2em;overflow:hidden}
 .qc-message:not(:empty){border-left:2px solid #5abce5;padding-left:7px}
-.qc-picker{position:absolute;left:0;top:calc(100% + 5px);width:min(310px,calc(100vw - 32px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px;border:2px solid #5abce5;background:#08192d;box-shadow:4px 4px #02060d;z-index:10}
-.qc-picker button{margin:0;padding:7px 3px;min-height:38px;width:100%;font-size:20px;line-height:1.05;white-space:normal;color:#d7f3ff}
-#qcGame{z-index:12}
-@media(max-width:480px){#qcGame{width:calc(100% - 100px);gap:4px}.qc-wrap .qc-toggle{font-size:16px;padding:3px 5px;min-height:29px}.qc-toggle svg{width:14px;height:14px}.qc-message{font-size:15px}.qc-picker button{font-size:18px;min-height:36px}}
+.qc-picker{position:absolute;left:0;top:calc(100% + 5px);width:310px;max-width:calc(100vw - 32px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px;border:2px solid #5abce5;background:#08192d;box-shadow:4px 4px #02060d;z-index:30}
+.qc-picker button,#over .qc-picker button{margin:0;padding:7px 3px;min-height:44px;width:100%;font-size:20px;line-height:1.05;white-space:normal;color:#d7f3ff;touch-action:manipulation}
+@media(max-width:480px){#gameActions{gap:5px}.qc-wrap{gap:4px}.qc-wrap .qc-toggle,#over .qc-wrap .qc-toggle{font-size:17px;padding:6px}.qc-toggle svg{width:16px;height:16px}.qc-message{font-size:15px}.qc-picker button,#over .qc-picker button{font-size:18px}#gameActions #leaveGame{font-size:15px;padding:4px 6px}}
 </style>
 </head>
 <body><main>
@@ -718,14 +720,16 @@ body.dd-fullscreen{overflow:hidden}
 
 <div id="game" class="hid">
  <div class="hud">
-  <button type="button" id="leaveGame" class="alt leave-room">← Leave room</button>
+  <div class="badge"><small>Room</small><b id="hroom"></b></div>
+  <div class="depth" id="depth"></div>
+  <div class="badge r"><small>Alive</small><b id="halive"></b></div>
+ </div>
+ <div id="gameActions">
   <div class="qc-wrap" id="qcGame">
  <button type="button" class="alt qc-toggle" id="qcGameToggle" aria-expanded="false" aria-controls="qcGamePicker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18v12H10l-5 4v-4H3z"/><path d="M7 8h10M7 12h6"/></svg> Quick chat</button>
  <div class="qc-message" id="qcGameMessage" role="status" aria-live="polite" aria-atomic="true"></div>
  <div class="qc-picker hid" id="qcGamePicker" role="group" aria-label="Quick chat messages"><button type="button" class="alt" data-qc="GG">GG</button><button type="button" class="alt" data-qc="lol">lol</button><button type="button" class="alt" data-qc="idk">idk</button><button type="button" class="alt" data-qc="Nice!">Nice!</button><button type="button" class="alt" data-qc="Oops">Oops</button><button type="button" class="alt" data-qc="Nooo!">Nooo!</button><button type="button" class="alt" data-qc="Wow!">Wow!</button><button type="button" class="alt" data-qc="Good luck!">Good luck!</button><button type="button" class="alt" data-qc="So close!">So close!</button><button type="button" class="alt" data-qc="Well played!">Well played!</button><button type="button" class="alt" data-qc="My bad">My bad</button><button type="button" class="alt" data-qc="Come on!">Come on!</button></div></div>
-  <div class="badge"><small>Room</small><b id="hroom"></b></div>
-  <div class="depth" id="depth"></div>
-  <div class="badge r"><small>Alive</small><b id="halive"></b></div>
+  <button type="button" id="leaveGame" class="alt leave-room">← Leave room</button>
  </div>
  <div class="ptitle"><small id="plab"></small><span class="cleared-pop hid" id="clearedtag">Cleared!</span><div class="prompt" id="pr"></div><div class="who" id="who"></div></div>
  <div id="arena"><div id="seats"></div><div id="puff"></div></div>
@@ -2292,8 +2296,9 @@ function qcSyncView(id){
  const active=id==='game'||id==='over',ph=id==='game'?'play':'over';
  const context=active&&S&&S.ph===ph?JSON.stringify([S.room,S.runId,ph]):'';
  if(context!==qcContext){qcContext=context;qcClosePickers();qcClearMessages();qcSentAt=0}
- $('qcGame').classList.toggle('hid',id!=='game'||!context);
- $('qcOver').classList.toggle('hid',id!=='over'||!context);
+ $('qcGame').classList.remove('hid');
+ $('qcOver').classList.remove('hid');
+ $('qcOverToggle').disabled=id==='over'&&!context;
 }
 function qcReceive(d){
  if(!S||!['play','over'].includes(S.ph)||d.runId!==S.runId||!QC_PHRASES.has(d.x))return false;
@@ -2321,7 +2326,7 @@ function qcBind(){
  for(const key of ['Game','Over']){
   const wrap=$('qc'+key),toggle=$('qc'+key+'Toggle'),picker=$('qc'+key+'Picker');
   toggle.onclick=()=>qcSetPicker(key,picker.classList.contains('hid'));
-  wrap.addEventListener('mousedown',e=>{if(document.activeElement===$('ans')&&e.target.closest('button'))e.preventDefault()});
+  wrap.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&document.activeElement===$('ans')&&e.target.closest('button'))e.preventDefault()});
   picker.addEventListener('click',e=>{const b=e.target.closest('button[data-qc]');if(!b)return;qcSend(b.dataset.qc);qcSetPicker(key,false)});
  }
  document.addEventListener('click',e=>{for(const key of ['Game','Over'])if(!$('qc'+key).contains(e.target))qcSetPicker(key,false)});
