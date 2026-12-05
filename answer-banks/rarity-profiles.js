@@ -1,301 +1,512 @@
-// U.S. high-school familiarity baseline, second review.
-// Four familiar tiers; unlisted valid answers default to Deep Cut.
-// Existing published administrator replacement rows take precedence.
-// Classifications are curated estimates, not player response frequencies.
+// Preserve all pre-expansion rarity assignments exactly.
+// Only answers added by the expansion use the reviewed high-school familiarity ratings.
+// Unlisted answers default to Deep Cut. Published admin overrides retain precedence.
 const HIGH_SCHOOL_RARITIES = {
   // Name a fruit
   0: [
     [
-      "apple", "banana", "grape", "lemon", "mango", "orange", "peach", "pear", "pineapple", "strawberry",
-      "watermelon"
+      "apple", "apricot", "aprium", "banana", "blackberry", "blueberry", "cantaloupe", "cherry", "coconut", "donutpeach",
+      "grape", "grapefruit", "honeydew", "kiwi", "lemon", "lime", "mango", "nectarine", "orange", "peach",
+      "pear", "pineapple", "plum", "plumcot", "pomegranate", "raspberry", "strawberry", "watermelon", "whitepeach"
     ],
     [
-      "dragonfruit", "durian", "passionfruit", "starfruit"
+      "cranberry", "date", "dragonfruit", "fig", "guava", "papaya", "passionfruit", "plantain"
     ],
     [
-      "apricot", "asianpear", "avocado", "blackberry", "blueberry", "cantaloupe", "cherry", "clementine", "coconut", "cranberry",
-      "dates", "donutpeach", "fuji", "gala", "goji", "gojiberry", "grannysmith", "grannysmithapple", "grapefruit", "greenapple",
-      "honeycrisp", "honeydew", "kiwi", "lime", "mandarin", "melon", "nectarine", "pinklady", "plum", "plumcot",
-      "pomegranate", "raspberry", "reddelicious", "tangerine", "whitepeach"
+      "acai", "aguaje", "ambarella", "amla", "anjou", "anjoupear", "araza", "aronia", "asianpear", "atemoya",
+      "avocado", "bael", "baobab", "baobabfruit", "barbadoscherry", "bartlett", "bartlettpear", "bergamot", "bittermelon", "bitterorange",
+      "blackcurrant", "blackmulberry", "blackraspberry", "bloodorange", "bosc", "boscpear", "boysenberry", "braeburn", "bramble", "breadfruit",
+      "buddhahand", "buddhashand", "buriti", "cagaita", "calafate", "calamansi", "capulin", "caracaraorange", "carob", "casabamelon",
+      "citron", "clementine", "cloudberry", "cocona", "comicepear", "crabapple", "crenshawmelon", "currant", "custardapple", "damson",
+      "dates", "davidsonplum", "dekopon", "desertlime", "dewberry", "dlangsat", "duhat", "elderberry", "etrog", "fingerlime",
+      "fuji", "fujiapple", "gala", "galaapple", "galiamelon", "giantgranadilla", "goji", "gojiberry", "goldendelicious", "gooseberry",
+      "granadilla", "grannysmith", "grannysmithapple", "greenapple", "greengage", "groundcherry", "grumichama", "hassaku", "honeycrisp", "honeydewmelon",
+      "hornedmelon", "huckleberry", "icecreambean", "iyokan", "jamun", "jonagold", "kabosu", "kaffirlime", "kamias", "karonda",
+      "keylime", "kiwano", "limequat", "loganberry", "lulo", "mabolo", "mamey", "mameysapote", "mandarin", "mandarinorange",
+      "mangaba", "marionberry", "matoa", "mayapple", "maypop", "mcintosh", "melon", "meyerlemon", "mikan", "mirabelle",
+      "murtilla", "muskmelon", "naranjilla", "natsumikan", "navelorange", "noni", "olallieberry", "ortanique", "pacay", "pawpaw",
+      "pepino", "persianlime", "pineberry", "pinklady", "pluot", "pricklypear", "quenepa", "rambai", "rangpur", "redcurrant",
+      "reddelicious", "redmulberry", "redraspberry", "roseapple", "rosehip", "rukam", "safou", "salmonberry", "saskatoon", "satsuma",
+      "sevilleorange", "sloe", "snakefruit", "soursop", "starapple", "strawberryguava", "sudachi", "sugarapple", "sweetgranadilla", "sweetsop",
+      "sycamorefig", "tamarillo", "tangelo", "tangerine", "tangor", "tayberry", "tejocote", "thimbleberry", "tucuma", "ugli",
+      "uglifruit", "umbu", "uvilla", "valenciaorange", "velvettamarind", "waterapple", "whitemulberry", "wildstrawberry", "wineberry", "youngberry"
     ],
     [
-      "acai", "anjou", "aprium", "bartlett", "blackcurrant", "blackraspberry", "bloodorange", "bosc", "boysenberry", "braeburn",
-      "breadfruit", "crabapple", "currant", "custardapple", "date", "elderberry", "fig", "goldendelicious", "gooseberry", "guava",
-      "huckleberry", "jackfruit", "keylime", "kumquat", "loganberry", "lychee", "marionberry", "mcintosh", "mulberry", "papaya",
-      "pawpaw", "persimmon", "plantain", "pomelo", "pricklypear", "quince", "rambutan", "redcurrant", "redraspberry", "satsuma",
-      "soursop", "tangelo", "ugli", "uglifruit", "yuzu"
+      "abiu", "acerola", "ackee", "babaco", "bambangan", "bananapassionfruit", "barberry", "bayberry", "beachplum", "bearberry",
+      "ber", "bignay", "bilberry", "bilimbi", "binjai", "birdcherry", "blackcherry", "bokbunja", "borojo", "buffaloberry",
+      "cainito", "camucamu", "cashewapple", "ceylongooseberry", "cheonhyehyang", "cherimoya", "cherryplum", "chileanguava", "chinesedate", "chokeberry",
+      "chokecherry", "cocoplum", "corneliancherry", "crowberry", "cupuacu", "curryberry", "curuba", "daechu", "dangam", "durian",
+      "eggfruit", "emblic", "feijoa", "foxgrape", "gamnamupersimmon", "gandaria", "genip", "guarana", "gubinge", "hackberry",
+      "hallabong", "hawthorn", "hongsi", "irishpeachapple", "jackfruit", "jambolan", "japaneseapricot", "jellypalm", "jocote", "jujube",
+      "keiapple", "kingcoconut", "koreanmelon", "koreanpear", "koreanplum", "koreanraspberry", "koreanwildgrape", "kumquat", "lillypilly", "lingonberry",
+      "longan", "loquat", "lucuma", "lychee", "maesil", "malayroseapple", "mammee", "mamoncillo", "mangosteen", "maqui",
+      "maquiberry", "mayhaw", "medlar", "miraclefruit", "monsterafruit", "mortino", "mulberry", "muscadine", "najupear", "nance",
+      "omija", "oregongrape", "partridgeberry", "peachpalm", "pepinomelon", "pequi", "persimmon", "phalsa", "physalis", "pili",
+      "pitanga", "pomelo", "quince", "rambutan", "riberry", "rowan", "rowanberry", "russianolive", "sansuyu", "sapodilla",
+      "seabuckthorn", "seacoconut", "seagrape", "serviceberry", "sharonfruit", "shinemuscat", "shipova", "silverberry", "sorb", "sourcherry",
+      "spanishlime", "starfruit", "tamarind", "toyon", "ugni", "ume", "wampee", "waxapple", "whitebeam", "yangmei",
+      "yoshinocherry", "yuja", "yuzu"
     ]
   ],
   // Name a country
   1: [
     [
-      "australia", "brazil", "canada", "china", "france", "germany", "india", "italy", "japan", "mexico",
-      "russia", "southkorea", "spain", "unitedkingdom", "unitedstates"
+      "australia", "brazil", "canada", "china", "france", "germany", "india", "italy", "japan", "korea",
+      "korearepublic", "mexico", "russia", "russiafederation", "southkorea", "spain", "unitedkingdom", "unitedstates"
     ],
     [
-      "iceland", "liechtenstein", "madagascar", "newzealand", "northkorea", "vaticancity"
+      "argentina", "austria", "belgium", "chile", "colombia", "cuba", "denmark", "egypt", "finland", "greece",
+      "indonesia", "ireland", "israel", "koreanorth", "netherlands", "newzealand", "northkorea", "norway", "pakistan", "peru",
+      "philippines", "poland", "portugal", "saudiarabia", "southafrica", "sweden", "switzerland", "thailand", "turkey", "ukraine",
+      "vietnam"
     ],
     [
-      "afghanistan", "argentina", "austria", "belgium", "chile", "colombia", "cuba", "denmark", "egypt", "finland",
-      "greece", "indonesia", "iran", "iraq", "ireland", "israel", "korea", "koreanorth", "korearepublic", "netherlands",
-      "norway", "pakistan", "palestine", "peru", "philippines", "poland", "portugal", "russiafederation", "saudiarabia", "southafrica",
-      "sweden", "switzerland", "taiwan", "tanzaniaunitedrepublic", "thailand", "turkey", "ukraine", "vietnam"
+      "afghanistan", "algeria", "bangladesh", "belarus", "bulgaria", "cambodia", "costarica", "croatia", "czechia", "dominicanrepublic",
+      "ecuador", "ethiopia", "ghana", "guatemala", "haiti", "hungary", "iceland", "iran", "iraq", "jamaica",
+      "kazakhstan", "kenya", "madagascar", "malaysia", "mongolia", "morocco", "nepal", "nigeria", "palestine", "panama",
+      "qatar", "romania", "serbia", "singapore", "srilanka", "syria", "taiwan", "tanzania", "tanzaniaunitedrepublic", "tunisia",
+      "unitedarabemirates", "uruguay", "venezuela", "zimbabwe"
     ],
     [
-      "albania", "algeria", "armenia", "azerbaijan", "bahamas", "bangladesh", "belarus", "bhutan", "bolivia", "bosniaandherzegovina",
-      "bulgaria", "cambodia", "costarica", "croatia", "czechia", "democraticrepublicofthecongo", "dominicanrepublic", "ecuador", "elsalvador", "estonia",
-      "ethiopia", "fiji", "georgia", "ghana", "guatemala", "haiti", "honduras", "hungary", "jamaica", "jordan",
-      "kazakhstan", "kenya", "kuwait", "laos", "latvia", "lebanon", "libya", "lithuania", "malaysia", "maldives",
-      "monaco", "mongolia", "morocco", "myanmar", "nepal", "nicaragua", "nigeria", "oman", "panama", "paraguay",
-      "qatar", "romania", "samoa", "serbia", "singapore", "slovakia", "slovenia", "somalia", "srilanka", "sudan",
-      "syria", "tanzania", "tunisia", "uganda", "unitedarabemirates", "uruguay", "uzbekistan", "venezuela", "yemen", "zimbabwe"
+      "albania", "angola", "armenia", "azerbaijan", "bahamas", "bahrain", "belize", "bhutan", "bolivia", "bosniaandherzegovina",
+      "botswana", "burundi", "cameroon", "chad", "cotedivoire", "cyprus", "democraticrepublicofthecongo", "elsalvador", "estonia", "fiji",
+      "georgia", "guinea", "guyana", "honduras", "jordan", "kosovo", "kuwait", "kyrgyzstan", "laos", "latvia",
+      "lebanon", "liberia", "libya", "lithuania", "luxembourg", "malawi", "maldives", "mali", "malta", "moldova",
+      "monaco", "montenegro", "mozambique", "myanmar", "namibia", "nicaragua", "niger", "northmacedonia", "oman", "papuanewguinea",
+      "paraguay", "republicofthecongo", "rwanda", "senegal", "slovakia", "slovenia", "somalia", "southsudan", "sudan", "suriname",
+      "tajikistan", "togo", "trinidadandtobago", "turkmenistan", "uganda", "uzbekistan", "vaticancity", "yemen", "zambia"
     ]
   ],
   // Name an animal
   2: [
     [
-      "bear", "beetle", "bird", "bull", "cat", "chicken", "cow", "crow", "dog", "duck",
-      "elephant", "fish", "fly", "goat", "goose", "hen", "horse", "lion", "monkey", "mosquito",
-      "mouse", "ox", "pig", "pigeon", "pony", "rabbit", "rooster", "shark", "sheep", "snail",
-      "snake", "squirrel", "swan", "tiger", "whale", "worm"
+      "ant", "armyant", "ballpython", "bear", "bird", "bumblebee", "burmesepython", "butterfly", "carpenterant", "cat",
+      "chicken", "colugo", "cornsnake", "cow", "desman", "dog", "duck", "elephant", "fireant", "fish",
+      "goat", "greenanaconda", "grizzlybear", "horse", "lion", "monkey", "moonrat", "mouse", "parrot", "pig",
+      "polarbear", "prayingmantis", "rabbit", "ratsnake", "reticulatedpython", "shark", "sheep", "spider", "squirrel", "stickinsect",
+      "tiger", "treeshrew", "whale"
     ],
     [
-      "aardvark", "anglerfish", "axolotl", "blobfish", "capybara", "narwhal", "platypus", "quokka"
+      "deer", "dolphin", "eagle", "fox", "frog", "giraffe", "hippo", "kangaroo", "koala", "octopus",
+      "owl", "penguin", "rhino", "snake", "turtle", "wolf", "zebra"
     ],
     [
-      "africanwilddog", "albatross", "alligator", "alligatorgar", "ant", "antelope", "arcticfox", "baboon", "baldeagle", "ballpython",
-      "bandicoot", "barnacle", "barnowl", "barracuda", "baskingshark", "bass", "bat", "beaver", "bedbug", "bee",
-      "beluga", "belugawhale", "betta", "bison", "blackbear", "blackbird", "blackcrappie", "blacktipshark", "blackwidow", "bluebird",
-      "bluecatfish", "bluegill", "bluejay", "blueshark", "bluewhale", "boaconstrictor", "botfly", "boxturtle", "brooktrout", "brownbear",
-      "browntrout", "budgie", "buffalo", "bullshark", "bulltrout", "bumblebee", "burmesepython", "butterfly", "camel", "canadagoose",
-      "canadalynx", "canary", "cardinal", "carp", "carpenterant", "carpenterbee", "carpetbeetle", "catbird", "caterpillar", "catfish",
-      "channelcatfish", "cheetah", "chickadee", "chimpanzee", "chipmunk", "clam", "cloudedleopard", "cockatiel", "cockroach", "cod",
-      "coral", "cornsnake", "cowbird", "crab", "crane", "crappie", "crawfish", "crayfish", "crestedgecko", "cricket",
-      "crocodile", "cuckoo", "cutthroattrout", "damselfly", "deer", "dingo", "dodo", "dolphin", "donkey", "dove",
-      "dragonfly", "eagle", "earthworm", "earwig", "eel", "egret", "elephantseal", "falcon", "finch", "fireant",
-      "firefly", "firesalamander", "flatheadcatfish", "flea", "flounder", "fox", "freshwaterturtle", "frog", "fruitfly", "furseal",
-      "gazelle", "giantotter", "gilamonster", "giraffe", "gnat", "goldeneagle", "goldentrout", "goldfinch", "goldfish", "gopher",
-      "gorilla", "grackle", "grasshopper", "grayfox", "graywhale", "graywolf", "greathornedowl", "greatwhiteshark", "greenanaconda", "greenanole",
-      "greeniguana", "greenlandshark", "greenseaturtle", "greentreepython", "grizzlybear", "groundhog", "guineapig", "gull", "guppy", "gypsymoth",
-      "halibut", "hammerheadshark", "hamster", "harborseal", "hawk", "hedgehog", "hermitcrab", "herring", "hippo", "hippopotamus",
-      "honeybee", "hornet", "horsefly", "housefly", "housegecko", "hummingbird", "humpbackwhale", "impala", "jackal", "jaguar",
-      "jellyfish", "kangaroo", "kingcobra", "koala", "koi", "ladybug", "largemouthbass", "lark", "leech", "lemonshark",
-      "leopard", "leopardcat", "leopardseal", "lizard", "lobster", "locust", "lovebird", "macaw", "mackerel", "magpie",
-      "mahimahi", "makoshark", "mallard", "mandrill", "mantaray", "mantis", "meadowlark", "mealworm", "mole", "monarchbutterfly",
-      "mongoose", "moose", "morayeel", "moth", "mountaingoat", "mourningdove", "muddauber", "mussel", "nurseshark", "nuthatch",
-      "octopus", "opossum", "orangutan", "oriole", "otter", "owl", "oyster", "paintedturtle", "panda", "panther",
-      "paperwasp", "parakeet", "parrot", "partridge", "peafowl", "penguin", "peregrinefalcon", "piranha", "pitviper", "polarbear",
-      "prawn", "puffin", "puma", "raccoon", "rainbowtrout", "rat", "rattlesnake", "raven", "redfox", "redpanda",
-      "redtailedhawk", "redwolf", "rhino", "roadrunner", "robin", "salmon", "sanddollar", "sandhillcrane", "scallop", "seaanemone",
-      "seagull", "seal", "sealion", "seaotter", "seasponge", "seastar", "seaturtle", "seaurchin", "shieldbug", "shrew",
-      "shrimp", "skunk", "sloth", "slug", "smallmouthbass", "snappingturtle", "snowleopard", "sole", "sparrow", "spermwhale",
-      "spider", "spidermonkey", "sponge", "squid", "squirrelmonkey", "stinkbug", "sturgeon", "surgeonfish", "tadpole", "termite",
-      "tern", "threshershark", "thrush", "tick", "tigershark", "tilapia", "timberrattlesnake", "toad", "tortoise", "toucan",
-      "treefrog", "trout", "tuna", "turkey", "turtle", "viper", "vulture", "walkingstick", "walleye", "walrus",
-      "warbler", "warthog", "wasp", "waterboatman", "waterbuffalo", "weasel", "whaleshark", "whippoorwill", "whoopingcrane", "wildcat",
-      "wildebeest", "wolf", "woodduck", "woodpecker", "wren", "yellowjacket", "zebra"
+      "addax", "africanelephant", "agouti", "albatross", "alligator", "alligatorgar", "alpaca", "anaconda", "anchovy", "angelfish",
+      "anoa", "anole", "antelope", "aphid", "arcticfox", "arcticwolf", "asianelephant", "baboon", "bactriancamel", "baldeagle",
+      "bandicoot", "banteng", "barnacle", "barnowl", "barracuda", "bass", "bat", "beardeddragon", "beaver", "bedbug",
+      "bee", "beetle", "belugawhale", "betta", "bettong", "bighornsheep", "bison", "blackbear", "blackbird", "blackbuck",
+      "blackcrappie", "blackmamba", "blackrhino", "blacktipshark", "blackwidow", "bluebird", "bluecatfish", "bluegill", "bluejay", "blueshark",
+      "bluewhale", "boa", "boaconstrictor", "bobcat", "botfly", "bottlenosedolphin", "boxturtle", "brooktrout", "brownbear", "brownrecluse",
+      "browntrout", "budgie", "buffalo", "bull", "bullfrog", "bullshark", "bulltrout", "burrowingowl", "bushdog", "buzzard",
+      "caecilian", "caiman", "camel", "canadagoose", "canadalynx", "canary", "canetoad", "caracal", "cardinal", "caribou",
+      "carp", "carpenterbee", "carpetbeetle", "catbird", "caterpillar", "catfish", "centipede", "chameleon", "channelcatfish", "cheetah",
+      "chickadee", "chimpanzee", "chipmunk", "chiru", "chital", "cicada", "civet", "clam", "cloudedleopard", "clownfish",
+      "coati", "cobra", "cockatiel", "cockroach", "cod", "condor", "copperhead", "coral", "coralsnake", "cormorant",
+      "cottonmouth", "cowbird", "coyote", "coypu", "crab", "crane", "crappie", "crawfish", "crayfish", "crestedgecko",
+      "cricket", "crocodile", "crocodileshark", "crow", "cuckoo", "cuscus", "cutthroattrout", "damselfly", "degu", "dhole",
+      "dikdik", "dingo", "dodo", "donkey", "dove", "dragonfly", "dromedary", "earthworm", "earwig", "eel",
+      "egret", "electriceel", "elephantseal", "elephantshrew", "elk", "emu", "falcon", "fallowdeer", "fennecfox", "finch",
+      "firefly", "firesalamander", "fisher", "fishingcat", "flamingo", "flatheadcatfish", "flea", "flounder", "fly", "flyingfox",
+      "flyingsquirrel", "freshwaterturtle", "fruitbat", "fruitfly", "galago", "galapagostortoise", "gannet", "gartersnake", "gaur", "gazelle",
+      "gecko", "gelada", "genet", "gerenuk", "giantotter", "giantpanda", "giantsalamander", "gianttortoise", "gibbon", "gnat",
+      "gnu", "goldeneagle", "goldenmole", "goldentrout", "goldfinch", "goldfish", "goose", "gopher", "gorilla", "grackle",
+      "grasshopper", "grayfox", "graysquirrel", "graywhale", "graywolf", "greathornedowl", "greatwhite", "greatwhiteshark", "grebe", "greenanole",
+      "greeniguana", "greenseaturtle", "greentreepython", "grizzly", "groundhog", "groundsquirrel", "grouper", "grouse", "guanaco", "guineafowl",
+      "guineapig", "gull", "guppy", "gypsymoth", "haddock", "halibut", "hammerheadshark", "hamster", "harborseal", "harpyeagle",
+      "hawk", "hedgehog", "hen", "hermitcrab", "heron", "herring", "hippopotamus", "honeybadger", "honeybee", "hornet",
+      "horsefly", "housefly", "housegecko", "hummingbird", "humpback", "humpbackwhale", "hutia", "hyena", "ibis", "iguana",
+      "impala", "irrawaddydolphin", "jackdaw", "jaguar", "jaguarundi", "jay", "jellyfish", "jumpingspider", "katydid", "kestrel",
+      "kiang", "kingcobra", "kingfisher", "kingsnake", "kinkajou", "koi", "komododragon", "krill", "ladybug", "langur",
+      "largemouthbass", "lark", "leatherbackturtle", "leech", "lemonshark", "lemur", "leopard", "leopardcat", "lightningbug", "lizard",
+      "llama", "lobster", "locust", "loon", "louse", "lovebird", "lungfish", "macaque", "macaw", "mackerel",
+      "maggot", "magpie", "mahimahi", "mako", "makoshark", "mallard", "mamba", "manedwolf", "manta", "mantaray",
+      "mantis", "mara", "margay", "marlin", "marten", "meadowlark", "mealworm", "milksnake", "mink", "minkewhale",
+      "minnow", "mite", "mockingbird", "mole", "monarch", "monarchbutterfly", "mongoose", "monitorlizard", "moose", "morayeel",
+      "mosquito", "moth", "mountaingoat", "mountaingorilla", "mourningdove", "muddauber", "mule", "muledeer", "muskrat", "mussel",
+      "newt", "nightingale", "nilgai", "nurseshark", "nuthatch", "olm", "onager", "opossum", "orangutan", "oriole",
+      "oryx", "osprey", "ostrich", "otter", "ox", "oyster", "paca", "pacificnurseshark", "pademelon", "paintedturtle",
+      "pallasscat", "panda", "pandabear", "panther", "paperwasp", "parakeet", "partridge", "peacock", "peafowl", "pelican",
+      "perch", "pheasant", "pigeon", "pike", "pilotwhale", "piranha", "pitviper", "plankton", "plover", "poisondartfrog",
+      "polecat", "pony", "porbeagleshark", "porcupine", "porpoise", "possum", "prairiedog", "prawn", "przewalskishorse", "pudu",
+      "pufferfish", "puffin", "python", "quail", "raccoon", "raccoondog", "rainbowtrout", "rat", "rattlesnake", "raven",
+      "ray", "redfox", "redpanda", "redsquirrel", "redwolf", "reindeer", "rhea", "rhinoceros", "riverdolphin", "riverotter",
+      "roadrunner", "robin", "roedeer", "rook", "rooster", "sable", "sailfish", "salamander", "salmon", "salmonshark",
+      "sambar", "sandcat", "sanddollar", "sandpiper", "sardine", "scallop", "scorpion", "seaanemone", "seacucumber", "seagull",
+      "seal", "sealion", "seaotter", "seasponge", "seaturtle", "serval", "shieldbug", "shrew", "shrimp", "siamang",
+      "skate", "skink", "skunk", "skylark", "slug", "smallmouthbass", "snail", "snapper", "snappingturtle", "snowleopard",
+      "snowyowl", "sole", "sparrow", "spermwhale", "spinnerdolphin", "sponge", "spoonbill", "springbok", "springhare", "squid",
+      "starfish", "starling", "stingray", "stinkbug", "stoat", "stork", "stripedhyena", "sturgeon", "sunbear", "surgeonfish",
+      "swallow", "swan", "swift", "swordfish", "tadpole", "tamandua", "tayra", "termite", "tern", "thrush",
+      "thylacine", "tick", "tigershark", "tilapia", "timberrattlesnake", "timberwolf", "toad", "tortoise", "toucan", "treefrog",
+      "trout", "tuna", "turkey", "urchin", "vampirebat", "vicuna", "viper", "vole", "vulture", "walkingstick",
+      "wallaroo", "walleye", "walrus", "wapiti", "warbler", "wasp", "waterboatman", "waterbuffalo", "weasel", "whaleshark",
+      "whippoorwill", "whiterhino", "whitetaileddeer", "whitetipreefshark", "wildcat", "wildebeest", "wolfspider", "woodduck", "woodpecker", "worm",
+      "wren", "yak", "yellowjacket", "zebu"
     ],
     [
-      "africanclawedfrog", "africangoldenwolf", "africangrey", "africanwildcat", "agama", "alpaca", "americanblackduck", "americanwigeon", "anaconda", "anchovy",
-      "andeanmountaincat", "angelfish", "angelshark", "anhinga", "anole", "anteater", "antlion", "aphid", "arapaima", "archerfish",
-      "arcticchar", "argentineant", "argentinetegu", "armadillo", "armyant", "arowana", "assassinbug", "atlasmoth", "avocet", "bactriancamel",
-      "basilisk", "batearedfox", "beadedlizard", "beardeddragon", "beeeater", "belugasturgeon", "bengalfox", "bichir", "bigeyethreshershark", "bilby",
-      "birdofparadise", "bittern", "blackbackedjackal", "blackbullhead", "blackfootedcat", "blackmamba", "blowfish", "bluecrab", "blueringedoctopus", "bluetonguedskink",
-      "bluewingedteal", "bluntnosesixgillshark", "bobcat", "bonnetheadshark", "booby", "boomslang", "bottlenosedolphin", "bowerbird", "bowfin", "boxelderbug",
-      "boxfish", "boxjellyfish", "broadnosesevengillshark", "brownbullhead", "brownsnake", "bufflehead", "bulletant", "bullfrog", "bullsnake", "burbot",
-      "bushdog", "butterflyfish", "caddisfly", "caiman", "canvasback", "caracal", "carpetpython", "cassowary", "cecropiamoth", "centipede",
-      "chameleon", "chub", "chuckwalla", "cicada", "cicadakiller", "cinnamonteal", "cisco", "civet", "clownfish", "coati",
-      "cobra", "cockatoo", "coconutcrab", "coelacanth", "collaredlizard", "colossalsquid", "commonbrushtailpossum", "commoneider", "commonmerganser", "commonopossum",
-      "commonringtailpossum", "conch", "condor", "conure", "cookiecuttershark", "coot", "copperhead", "coralsnake", "cormorant", "corsacfox",
-      "cottonmouth", "coyote", "crabeatingfox", "crocodileshark", "crownedcrane", "cuttlefish", "dace", "danio", "daygecko", "deathadder",
-      "desertiguana", "dhole", "diamondback", "discus", "dobsonfly", "dollyvarden", "draco", "dromedary", "dugong", "dungbeetle",
-      "dungenesscrab", "duskyshark", "easterngreykangaroo", "echidna", "eclectus", "eider", "electriceel", "emperormoth", "emu", "epauletteshark",
-      "ethiopianwolf", "europeanperch", "eyelashviper", "fencelizard", "fennecfox", "ferret", "fiddlercrab", "figwasp", "firebrat", "fishfly",
-      "fishingcat", "flamingo", "floridagar", "flyingdragon", "flyingfrog", "freshwaterdrum", "frigatebird", "frilledlizard", "frilledshark", "fulmar",
-      "gaboonviper", "galah", "galapagosshark", "gallwasp", "gannet", "gar", "gartersnake", "gecko", "gharial", "giantclam",
-      "giantisopod", "giantpacificoctopus", "giantsquid", "giantwaterbug", "giantweta", "glasscatfish", "glasslizard", "goblinshark", "goldenjackal", "gophersnake",
-      "gourami", "grayling", "greatauk", "greaterbilby", "grebe", "greenmamba", "greensunfish", "greylaggoose", "grouper", "grouse",
-      "guanaco", "guillemot", "haddock", "harrier", "harvesterant", "hawkmoth", "hawksbillturtle", "heron", "hoaryfox", "hoatzin",
-      "hognosesnake", "hoopoe", "hornbill", "hornedlizard", "hornedtoad", "hornshark", "horseshoecrab", "hummingbirdmoth", "hyena", "iberianlynx",
-      "ibex", "ibis", "ichneumonwasp", "iguana", "indigosnake", "inlandtaipan", "islandfox", "jabiru", "jacksonschameleon", "jaguarundi",
-      "jesuslizard", "jewelbeetle", "junglecat", "kaka", "kakapo", "katydid", "kea", "kestrel", "killdeer", "kingcrab",
-      "kingfisher", "kingsnake", "kinkajou", "kissingbug", "kite", "kitfox", "kiwi", "komododragon", "kookaburra", "krait",
-      "krill", "lacewing", "langoustine", "lanternfly", "leafcutterant", "leafhopper", "leafinsect", "leafyseadragon", "leatherbackturtle", "leglesslizard",
-      "lemur", "leopardgecko", "leopardshark", "lionfish", "llama", "loach", "loggerheadturtle", "loon", "lorikeet", "lunamoth",
-      "lynx", "lyrebird", "manatee", "manedwolf", "marabou", "margay", "marineiguana", "marineotter", "marlin", "mayfly",
-      "mealybug", "meerkat", "megamouthshark", "merganser", "milksnake", "milkweedbug", "mink", "mockingbird", "molamola", "molly",
-      "moloch", "monarch", "monitorlizard", "moonjelly", "moorhen", "morpho", "mourningcloak", "muscovyduck", "muskellunge", "muskrat",
-      "muskturtle", "muteswan", "nautilus", "neontetra", "newt", "nightingale", "nightjar", "nilemonitor", "nudibranch", "numbat",
-      "oarfish", "oceanicwhitetipshark", "ocelot", "okapi", "olm", "orca", "oscar", "osprey", "ostrich", "pacificnurseshark",
-      "paddlefish", "pademelon", "paintedlady", "pallascat", "pangolin", "pantherchameleon", "parrotfish", "passengerpigeon", "pavementant", "peacock",
-      "pelagicthreshershark", "pelican", "perch", "petrel", "pharaohant", "pheasant", "pike", "plecostomus", "plover", "poisondartfrog",
-      "polyphemusmoth", "porbeagleshark", "porcupine", "porpoise", "portjacksonshark", "portuguesemanowar", "possum", "prayingmantis", "puffadder", "pufferfish",
-      "pygmyshark", "python", "quail", "quetzal", "quoll", "raccoondog", "racer", "rail", "ratsnake", "razorbill",
-      "redadmiral", "redearedslider", "redkangaroo", "reticulatedpython", "rhea", "rhinocerosbeetle", "rhinocerosiguana", "ribbonsnake", "riverotter", "roach",
-      "rudd", "rustyspottedcat", "sable", "sailfish", "salamander", "salmonshark", "sandcat", "sandpiper", "sandtigershark", "sardine",
-      "savannahmonitor", "sawfly", "scarab", "scarletibis", "scorpion", "scoter", "seaangel", "seacucumber", "seahare", "seahorse",
-      "seanettle", "seapen", "seaslug", "seasnake", "secretarybird", "serval", "shearwater", "shoebill", "sidestripedjackal", "sidewinder",
-      "silkyshark", "silverfish", "siphonophore", "skate", "skimmer", "skink", "skua", "skylark", "slothbear", "slowloris",
-      "slowworm", "smalleyehammerhead", "snapper", "snipe", "snowgoose", "snowshoehare", "snowyowl", "spectacledbear", "spidercrab", "spinydogfish",
-      "spoonbill", "springbok", "springtail", "stagbeetle", "starfish", "starling", "stickinsect", "stingray", "stoat", "stonefish",
-      "stonefly", "stork", "stormpetrel", "sugarglider", "sunbear", "sundacloudedleopard", "sunfish", "swallow", "swallowtail", "swift",
-      "swiftfox", "swordfish", "taipan", "tanager", "tapir", "tarantula", "tasmaniandevil", "tegu", "tench", "thornydevil",
-      "tibetanfox", "tigersnake", "tokaygecko", "trapjawant", "triggerfish", "trogon", "trumpeterswan", "tuatara", "uromastyx", "veiledchameleon",
-      "velvetant", "viceroy", "vicuna", "vinesnake", "wallaby", "watermonitor", "wateropossum", "watersnake", "waterstrider", "weaverant",
-      "weedyseadragon", "weevil", "whipsnake", "whitefly", "whitetipreefshark", "wobbegong", "wombat", "woodcock", "yak", "zebrashark"
+      "aardvark", "aardwolf", "africanclawedfrog", "africangoldenwolf", "africangrey", "africangreyparrot", "africanwildcat", "africanwilddog", "agama", "americanblackduck",
+      "americanwigeon", "andeanmountaincat", "anemone", "anglerfish", "angwantibo", "anhinga", "anteater", "antlion", "arabiancarpetshark", "arapaima",
+      "archerfish", "arcticchar", "arctichare", "argentineant", "argentinetegu", "armadillo", "arowana", "assassinbug", "atlanticsharpnoseshark", "atlasmoth",
+      "auk", "australiansharpnoseshark", "australianweaselshark", "avocet", "axolotl", "ayeaye", "babirusa", "badger", "barbarymacaque", "basilisk",
+      "batearedfox", "beadedlizard", "beeeater", "beluga", "belugasturgeon", "bengalfox", "bichir", "bigeyesandtiger", "bigeyethreshershark", "bilby",
+      "birdofparadise", "bittern", "blackbackedjackal", "blackbullhead", "blackfootedcat", "blesbok", "blindshark", "blobfish", "blowfish", "bluecrab",
+      "bluegreycarpetshark", "bluetonguedskink", "bluewingedteal", "bluntnosesixgillshark", "bongo", "bonnetheadshark", "bonobo", "booby", "boomslang", "borneobroadfinshark",
+      "bowerbird", "bowfin", "boxelderbug", "boxfish", "braziliansharpnoseshark", "broadfinshark", "broadnosesevengillshark", "brownbullhead", "brownsnake", "bufflehead",
+      "bulletant", "bullsnake", "burbot", "burmesebambooshark", "bushbaby", "bushbuck", "bustard", "butterflyfish", "caddisfly", "canvasback",
+      "capebuffalo", "capuchin", "capuchinmonkey", "capybara", "caribbeansharpnoseshark", "carpetpython", "cassowary", "cecropiamoth", "chamois", "chinchilla",
+      "chub", "chuckwalla", "cicadakiller", "cinnamonteal", "cisco", "cockatoo", "coconutcrab", "coelacanth", "collaredlizard", "colobus",
+      "commonbrushtailpossum", "commoneider", "commonmerganser", "commonopossum", "commonringtailpossum", "conch", "conure", "cookiecuttershark", "coot", "corsacfox",
+      "crabeatingfox", "crownedcrane", "cuttlefish", "dace", "daggernoseshark", "danio", "daygecko", "deathadder", "deserthedgehog", "desertiguana",
+      "diamondback", "dianamonkey", "discus", "dobsonfly", "dollyvarden", "douclangur", "draco", "drill", "duiker", "dungbeetle",
+      "dungenesscrab", "duskyshark", "easterngreykangaroo", "echidna", "eclectus", "eider", "eland", "emperormoth", "emperorpenguin", "epauletteshark",
+      "ethiopianwolf", "europeanperch", "eyelashviper", "fencelizard", "fennec", "ferret", "fiddlercrab", "figwasp", "firebrat", "fishfly",
+      "flatheadedcat", "floridagar", "flyingdragon", "flyingfrog", "freshwaterdrum", "frigatebird", "frilledlizard", "fulmar", "gaboonviper", "galah",
+      "galapagosbullheadshark", "galapagosshark", "gallwasp", "gar", "gavial", "geladababoon", "gemsbok", "gerbil", "gharial", "giantanteater",
+      "giantarmadillo", "giantisopod", "giantpacificoctopus", "giantwaterbug", "giantweta", "gilamonster", "glasscatfish", "glassfrog", "glasslizard", "goldenjackal",
+      "gophersnake", "gourami", "grayling", "greatauk", "greatblueheron", "greaterbilby", "greenmamba", "greensunfish", "greybambooshark", "greylaggoose",
+      "greysharpnoseshark", "grison", "guenon", "guillemot", "gundi", "gymnure", "hagfish", "hamadryasbaboon", "hammerhead", "harrier",
+      "hartebeest", "harvesterant", "hasseltsbambooshark", "hawkmoth", "hawksbillturtle", "hellbender", "hirola", "hoaryfox", "hoatzin", "hognosesnake",
+      "hooktoothshark", "hoopoe", "hornbill", "hornedlizard", "hornedtoad", "hornshark", "horseshoecrab", "howlermonkey", "hummingbirdmoth", "hyrax",
+      "iberianlynx", "ibex", "ichneumonwasp", "indigosnake", "indri", "inlandtaipan", "irishhare", "irishstoat", "islandfox", "jabiru",
+      "jackal", "jackrabbit", "jacksonschameleon", "japanesemacaque", "jesuslizard", "jewelbeetle", "junglecat", "kaka", "kea", "killdeer",
+      "kingcrab", "kingpenguin", "kissingbug", "kite", "kitfox", "kiwi", "kiwibird", "klipspringer", "kookaburra", "krait",
+      "kudu", "lacewing", "lamprey", "langoustine", "lanternfly", "leafcutterant", "leafhopper", "leafinsect", "lechwe", "leglesslizard",
+      "leopardgecko", "lionfish", "liontailedmacaque", "loach", "loggerheadturtle", "longearedhedgehog", "lorikeet", "loris", "lunamoth", "lynx",
+      "lyrebird", "manatee", "mandrill", "mangabey", "marabou", "marineiguana", "marineotter", "markhor", "marmoset", "marmot",
+      "mayfly", "mealybug", "meerkat", "merganser", "mexicanhornshark", "milkshark", "milkweedbug", "mithun", "molamola", "molly",
+      "moloch", "monamonkey", "monitodelmonte", "moorhen", "morpho", "mountainzebra", "mourningcloak", "mouselemur", "muntjac", "muriqui",
+      "muscovyduck", "muskellunge", "muskox", "muskturtle", "muteswan", "narwhal", "nautilus", "neontetra", "newguineasingingdog", "nightjar",
+      "nilemonitor", "nudibranch", "nyala", "oarfish", "oceanicwhitetipshark", "ocelot", "omanbullheadshark", "orca", "oribi", "oscar",
+      "pacarana", "pacificsharpnoseshark", "pacificspadenoseshark", "paddlefish", "paintedlady", "pallascat", "pantherchameleon", "parrotfish", "passengerpigeon", "patasmonkey",
+      "pavementant", "peccary", "pelagicthreshershark", "pentailedtreeshrew", "peregrinefalcon", "petrel", "pharaohant", "piedtamarin", "pigtailedmacaque", "pika",
+      "plainszebra", "platypus", "plecostomus", "polyphemusmoth", "portjacksonshark", "portuguesemanowar", "potoroo", "potto", "proboscismonkey", "ptarmigan",
+      "puffadder", "puku", "puma", "pygmyhippo", "pygmyloris", "pygmymarmoset", "pygmyshark", "pygmytarsier", "quetzal", "quokka",
+      "quoll", "racer", "rail", "ratel", "razorbill", "redadmiral", "redearedslider", "redkangaroo", "redtailedhawk", "rhesusmonkey",
+      "rhinocerosbeetle", "rhinocerosiguana", "ribbonsnake", "ringtailedlemur", "roach", "roanantelope", "rockhyrax", "rudd", "ruffedlemur", "rustyspottedcat",
+      "sableantelope", "saki", "sandhillcrane", "sandtigershark", "saola", "savannahmonitor", "sawfly", "scarab", "scarletibis", "scarletmacaw",
+      "scoter", "seahare", "seahorse", "seanettle", "seapen", "seaslug", "seasnake", "seastar", "seaurchin", "secretarybird",
+      "shearwater", "shoebill", "shorttailnurseshark", "sicklefinlemonshark", "sidestripedjackal", "sidewinder", "sifaka", "silkyshark", "silverfish", "siphonophore",
+      "sitatunga", "skimmer", "skua", "slenderbambooshark", "sliteyeshark", "sloth", "slothbear", "slowloris", "slowworm", "smalleyehammerhead",
+      "smalltoothsandtiger", "snipe", "snowcrab", "snowgoose", "snowshoehare", "spadenoseshark", "speartoothshark", "spectacledbear", "spidercrab", "spidermonkey",
+      "spinydogfish", "sportivelemur", "springtail", "squirrelmonkey", "stagbeetle", "steenbok", "stonefish", "stonefly", "stormpetrel", "sugarglider",
+      "sundacloudedleopard", "sunfish", "swallowtail", "swiftfox", "taipan", "takin", "tamarin", "tanager", "tapir", "tarantula",
+      "tardigrade", "tarsier", "tasmaniandevil", "tawnynurseshark", "tegu", "teledu", "tench", "tenrec", "thornydevil", "threetoedsloth",
+      "tibetanfox", "tigersnake", "titi", "tokaygecko", "topi", "trapjawant", "treehyrax", "treekangaroo", "triggerfish", "trogon",
+      "trumpeterswan", "tuatara", "tucotuco", "turkeyvulture", "uakari", "uromastyx", "vaquita", "veiledchameleon", "velvetant", "vervetmonkey",
+      "viceroy", "vinesnake", "viscacha", "wallaby", "warthog", "waterbuck", "watermonitor", "wateropossum", "watersnake", "waterstrider",
+      "weaverant", "weedyseadragon", "weevil", "whipsnake", "whitefly", "whitenoseshark", "whitespottedbullheadshark", "whoopingcrane", "wildboar", "wisent",
+      "wobbegong", "wolverine", "wombat", "woodcock", "woollyspidermonkey", "yapok", "zebrabullheadshark", "zorilla"
     ]
   ],
   // Name a color
   3: [
     [
-      "black", "blue", "brown", "darkblue", "darkgray", "darkgreen", "gray", "green", "lightblue", "lightgray",
-      "lightgreen", "orange", "pink", "purple", "red", "white", "yellow"
+      "black", "blue", "brown", "gray", "green", "orange", "orchid", "pink", "purple", "red",
+      "sapphire", "thistle", "white", "wisteria", "yellow"
     ],
     [
-      "chartreuse", "cyan", "magenta"
+      "beige", "cyan", "gold", "lavender", "magenta", "maroon", "navy", "silver", "teal", "turquoise"
     ],
     [
-      "amber", "aqua", "babyblue", "babypink", "beige", "bronze", "charcoal", "copper", "coral", "cream",
-      "crimson", "emerald", "forestgreen", "gold", "hotpink", "indigo", "ivory", "jade", "lavender", "lilac",
-      "lime", "limegreen", "maroon", "midnightblue", "mint", "mustard", "navy", "navyblue", "olive", "peach",
-      "plum", "rose", "royalblue", "ruby", "rust", "sapphire", "scarlet", "seagreen", "silver", "skyblue",
-      "tan", "teal", "turquoise", "violet"
+      "amber", "amethyst", "apricot", "aqua", "aubergine", "azure", "babyblue", "babypink", "banana", "brick",
+      "bronze", "burgundy", "butter", "camel", "canary", "charcoal", "cherry", "chestnut", "chocolate", "cocoa",
+      "coffee", "copper", "coral", "cornflower", "cream", "crimson", "darkblue", "darkgray", "darkgreen", "denim",
+      "eggplant", "eggshell", "emerald", "fern", "forestgreen", "graphite", "hazel", "hotpink", "hunter", "indigo",
+      "indigoblue", "ivory", "jade", "khaki", "lemon", "lightblue", "lightgray", "lightgreen", "lilac", "lime",
+      "limegreen", "mint", "moss", "mustard", "navyblue", "offwhite", "olive", "peach", "pearl", "pewter",
+      "pine", "platinum", "plum", "rose", "royalblue", "ruby", "rust", "sage", "salmon", "sand",
+      "scarlet", "seafoam", "seagreen", "skyblue", "slate", "steelblue", "tan", "tangerine", "terracotta", "topaz",
+      "violet", "walnut", "wine"
     ],
     [
-      "amethyst", "aquamarine", "azure", "burgundy", "cerulean", "champagne", "cobalt", "ecru", "eggshell", "fuchsia",
-      "indigoblue", "khaki", "mahogany", "malachite", "mauve", "ochre", "offwhite", "onyx", "opal", "orchid",
-      "periwinkle", "salmon", "sienna", "slate", "steelblue", "taupe", "terracotta", "thistle", "topaz", "umber",
-      "vermilion", "wisteria"
+      "absinthe", "alabaster", "amaranth", "aquamarine", "bisque", "buff", "byzantium", "carmine", "carnelian", "celadon",
+      "cerise", "champagne", "cinnabar", "citron", "cobalt", "cochineal", "coquelicot", "cornsilk", "ebony", "egyptianblue",
+      "eucalyptus", "fawn", "firebrick", "flax", "fluorescentgreen", "fuchsia", "gainsboro", "gamboge", "garnet", "goldenrod",
+      "hanblue", "hanpurple", "harlequin", "heliotrope", "henna", "indigodye", "jasmine", "lapis", "lapislazuli", "linen",
+      "mahogany", "maize", "malachite", "malachitegreen", "mauve", "ochre", "onyx", "opal", "orangered", "periwinkle",
+      "razzmatazz", "russet", "saffron", "sepia", "sienna", "smaragdine", "tomato", "tyrian", "tyrianpurple", "ultramarine",
+      "umber", "verdigris", "vermillion"
     ]
   ],
   // Name a sport
   4: [
     [
-      "baseball", "basketball", "boxing", "football", "golf", "hockey", "soccer", "swimming", "tennis", "trackandfield",
-      "volleyball"
+      "baseball", "basketball", "bowling", "boxing", "bungeejumping", "canyoneering", "football", "footballsoccer", "golf", "hockey",
+      "iceclimbing", "iceskating", "racewalking", "rappelling", "running", "soccer", "swimming", "tennis", "trackandfield", "volleyball",
+      "ziplining"
     ],
     [
-      "cricket", "curling", "pickleball"
+      "badminton", "cricket", "cycling", "gymnastics", "mixedmartialarts", "rugby", "skiing", "surfing", "taichi", "wrestling"
     ],
     [
-      "americanfootball", "archery", "badminton", "beachvolleyball", "bmx", "bodybuilding", "bowling", "canoeing", "cheerleading", "climbing",
-      "crossfit", "cycling", "discus", "dodgeball", "esports", "f1", "fencing", "figureskating", "flagfootball", "formula1",
-      "gymnastics", "icehockey", "iceskating", "javelin", "karate", "kayaking", "kickball", "kickboxing", "lacrosse", "marathon",
-      "mixedmartialarts", "motocross", "nascar", "parkour", "pool", "powerlifting", "racing", "rollerskating", "rowing", "rugby",
-      "running", "sailing", "shooting", "skateboarding", "skating", "skiing", "snooker", "snowboarding", "softball", "surfing",
-      "tabletennis", "track", "wrestling"
+      "3x3basketball", "abseiling", "airsoft", "americanfootball", "aquathlon", "archery", "armwrestling", "artisticswimming", "aussierules", "australianrulesfootball",
+      "barrelracing", "basejumping", "beachvolleyball", "beerpong", "billiards", "birling", "bmx", "boccia", "bodyboarding", "bodybuilding",
+      "bouldering", "bowls", "boxlacrosse", "broomball", "bullriding", "cabertoss", "canyoning", "capoeira", "caving", "cheerleading",
+      "cliffdiving", "climbing", "coasteering", "cornhole", "crosscountry", "crossfit", "darts", "discgolf", "discus", "diving",
+      "dodgeball", "dragonboatracing", "dressage", "duathlon", "equestrian", "f1", "fellrunning", "fencing", "fieldhockey", "fieldlacrosse",
+      "figureskating", "fishing", "flagfootball", "flipcup", "floorball", "footbag", "formula1", "frisbee", "frisbeegolf", "futsal",
+      "gaelicfootball", "goalball", "hackysack", "hammerthrow", "handball", "highdiving", "highjump", "highlandgames", "hiking", "horseball",
+      "horseracing", "horseriding", "hunting", "hurdles", "icehockey", "indoorclimbing", "inlinehockey", "javelin", "jiujitsu", "judo",
+      "jumprope", "karate", "kendo", "kickball", "kickboxing", "kitesurfing", "kravmaga", "lacrosse", "lawnbowls", "logrolling",
+      "longjump", "marathon", "minigolf", "modernpentathlon", "motocross", "mountaineering", "muaythai", "nascar", "openwaterswimming", "padel",
+      "paintball", "paragliding", "parkour", "pencaksilat", "pentathlon", "pickleball", "pool", "powerlifting", "racing", "rafting",
+      "relay", "ringette", "rockclimbing", "rodeo", "rollerhockey", "rollerskating", "rounders", "rowing", "rugbyleague", "rugbyunion",
+      "sailing", "sanda", "scubadiving", "sevenasiderugby", "showjumping", "shuffleboard", "sittingvolleyball", "skateboarding", "skating", "skijumping",
+      "skydiving", "sledding", "sledgehockey", "snooker", "snorkeling", "snowboarding", "softball", "spelunking", "sportclimbing", "sprinting",
+      "standuppaddleboarding", "steeplechase", "stickball", "streethockey", "strongman", "sumo", "tabletennis", "taekwondo", "tball", "teamhandball",
+      "tentpegging", "tetherball", "toboggan", "touchfootball", "touchrugby", "track", "trailrunning", "triathlon", "triplejump", "tugofwar",
+      "ultramarathon", "underwaterhockey", "unihockey", "wakeboarding", "wakesurfing", "wallyball", "waterpolo", "waterskiing", "weightlifting", "wheelchairbasketball",
+      "wheelchairrugby", "whitewaterrafting", "wiffleball", "wushu"
     ],
     [
-      "australianrulesfootball", "biathlon", "bobsled", "bocce", "capoeira", "croquet", "decathlon", "discgolf", "diving", "dragonboatracing",
-      "equestrian", "fieldhockey", "footgolf", "futsal", "gaelicfootball", "handball", "iceclimbing", "jaialai", "judo", "kendo",
-      "luge", "muaythai", "netball", "orienteering", "pentathlon", "polo", "racewalking", "racquetball", "rollerderby", "rounders",
-      "rugbyleague", "rugbysevens", "rugbyunion", "skeleton", "squash", "sumo", "taekwondo", "triathlon", "ultimatefrisbee", "waterpolo",
-      "weightlifting"
+      "aikido", "alpineskiing", "apnea", "baduk", "beachsoccer", "biathlon", "bobsled", "bobsleigh", "bocce", "bossaball",
+      "boules", "brazilianjiujitsu", "camogie", "candlepinbowling", "canoeing", "canoepolo", "carrom", "chinlone", "claypigeonshooting", "competitivedancing",
+      "croquet", "crosscountryskiing", "crossminton", "curling", "cycleball", "cyclepolo", "dambe", "decathlon", "dogsledding", "dragonboat",
+      "duckpin", "duckpinbowling", "esports", "fistball", "flyfishing", "footgolf", "footvolley", "freediving", "freestyleskiing", "gaelichandball",
+      "gisaengdo", "go", "gungdo", "hanggliding", "hapkido", "heptathlon", "horseshoes", "iaido", "icecrossdownhill", "icedancing",
+      "icesailing", "jaialai", "jegichagi", "jetskiing", "jokgu", "kabaddi", "kayaking", "khokho", "kiteboarding", "kokboru",
+      "kuksoolwon", "kumdo", "kurash", "kyudo", "laamb", "landsailing", "leagueoflegends", "lethwei", "luge", "lumberjack",
+      "mallakhamb", "mogulskiing", "mountedarchery", "naginata", "netball", "ninepins", "nordiccombined", "nordicskiing", "orienteering", "paddleboarding",
+      "pehlwani", "pelota", "pesapallo", "petanque", "platformtennis", "polevault", "polo", "polocrosse", "quidditch", "racketlon",
+      "racquetball", "realtennis", "roadbowling", "rugbysevens", "sambo", "savate", "sculling", "sepakraga", "shooting", "shorttrack",
+      "shotput", "silambam", "sirum", "skeetshooting", "skeleton", "skicross", "skijoring", "skimountaineering", "skittles", "skyrunning",
+      "snowboardcross", "snowshoeing", "soccertennis", "spearfishing", "speedball", "speedminton", "speedskating", "squash", "ssireum", "starcraft",
+      "stoolball", "subak", "taekkyeon", "tangsoodo", "tchoukball", "telemark", "teqball", "tobogganing", "trapshooting", "tuho",
+      "ultimatefrisbee", "underwaterrugby", "windsurfing", "wingfoil", "wingsuitflying", "yachting", "yutnori"
     ]
   ],
   // Name a pizza topping
   5: [
     [
-      "bacon", "cheese", "ham", "mushroom", "olive", "onion", "pepper", "pepperoni", "sausage"
+      "bacon", "bellpepper", "biltong", "blackolive", "cheese", "guanciale", "ham", "mozzarella", "mushroom", "olive",
+      "onion", "pepper", "pepperoni", "pineapple", "sausage", "shrimp", "smokedsalmon"
     ],
     [
-      "anchovy", "pineapple"
+      "anchovy", "basil", "beef", "chicken", "garlic", "jalapeno", "meatball", "roastedgarlic", "spinach", "tomato"
     ],
     [
-      "baconbits", "bananapeppers", "basil", "bbqchicken", "beef", "bellpepper", "blackolive", "blackolives", "broccoli", "canadianbacon",
-      "cheddar", "chicken", "extracheese", "feta", "garlic", "greenolives", "greenpepper", "grilledchicken", "groundbeef", "hothoney",
-      "jalapeno", "jalapenos", "meatball", "meatballs", "mozzarella", "oregano", "parmesan", "redonion", "redpepper", "redpepperflakes",
-      "roastedgarlic", "roastedredpeppers", "spinach", "sweetcorn", "tomato"
+      "ackee", "alfredo", "americancheese", "anchovies", "artichokehearts", "baconbits", "bananapeppers", "bbqchicken", "bbqsauce", "blackolives",
+      "blackpudding", "bluecheese", "broccoli", "broccolini", "buffalochicken", "buffalosauce", "bulgogi", "canadianbacon", "capicola", "caramelizedonion",
+      "caramelizedonions", "cheddar", "cherrytomato", "chili", "chives", "chorizo", "cilantro", "clams", "corn", "creamcheese",
+      "cremini", "currypotato", "eggplant", "extracheese", "falafel", "feta", "freshtomatoes", "galbi", "gochujangchicken", "gouda",
+      "greenolive", "greenolives", "greenonion", "greenpepper", "greenpeppers", "grilledchicken", "groundbeef", "halloumi", "harissa", "hotdog",
+      "hothoney", "hotpeppers", "hotsauce", "hummus", "italiansausage", "jalapenos", "jerkchicken", "kalamata", "kalamataolives", "kimchi",
+      "koreanbarbecuebeef", "meatballs", "mushrooms", "oliveoil", "onions", "oregano", "paneer", "paneertikka", "parmesan", "parsley",
+      "pepperjack", "pepperoncini", "peppers", "periperichicken", "pesto", "phillysteak", "plantain", "portobello", "pulledpork", "ranch",
+      "redonion", "redonions", "redpepper", "redpepperflakes", "redpeppers", "roastedredpepper", "roastedredpeppers", "roma", "romatomatoes", "scallions",
+      "shawarma", "shawarmachicken", "shiitake", "soppressata", "sourcream", "spicysausage", "steak", "sumac", "sundriedtomato", "sundriedtomatoes",
+      "sweetcorn", "swiss", "tandoorichicken", "teriyakichicken", "tikka", "tikkamasala", "tomatoes", "tuna", "whitepudding", "whitesauce",
+      "zucchini"
     ],
     [
-      "artichoke", "arugula", "bulgogi", "burrata", "caper", "chorizo", "corn", "egg", "falafel", "fig",
-      "goatcheese", "guanciale", "halloumi", "hummus", "kimchi", "paneer", "pear", "pesto", "potato", "prosciutto",
-      "ricotta", "salami", "shawarma", "shrimp", "smokedsalmon", "tandoorichicken", "teriyakichicken", "tikka", "truffle", "tuna"
+      "almonds", "apple", "artichoke", "arugula", "asparagus", "balsamic", "balsamicglaze", "boar", "bologna", "bresaola",
+      "burrata", "calamari", "caper", "capocollo", "caramelizedfennel", "chestnut", "clam", "coleslaw", "crab", "cranberry",
+      "dates", "duck", "duckconfit", "egg", "fig", "figjam", "fontina", "fries", "frisee", "goatcheese",
+      "gochujang", "gorgonzola", "gorgonzolaandpear", "guacamole", "honey", "hotsoppressata", "kale", "lamb", "lobster", "macandcheese",
+      "manchego", "mascarpone", "mortadella", "mussels", "nachos", "octopus", "oyster", "peach", "pear", "pecorino",
+      "pheasant", "pinenuts", "pistachio", "porcini", "potato", "potatochips", "prosciutto", "prosciuttocotto", "provolone", "pumpkin",
+      "radicchio", "raisins", "rapini", "refriedbeans", "ricotta", "rosemary", "salami", "salsa", "sardine", "sesame",
+      "spam", "speck", "squid", "sriracha", "stracciatella", "tacomeat", "truffle", "truffleoil", "walnut", "watercress"
     ]
   ],
   // Name a musical instrument
   6: [
     [
-      "drum", "flute", "guitar", "piano", "saxophone", "trumpet", "violin"
+      "appalachiandulcimer", "autoharp", "bass", "belltree", "drum", "flute", "guitar", "jinglebells", "keyboard", "marktree",
+      "piano", "saxophone", "sleighbells", "trumpet", "vielle", "violin", "windchimes"
     ],
     [
-      "kazoo", "recorder", "triangle"
+      "accordion", "banjo", "cello", "clarinet", "harmonica", "harp", "mbira", "oboe", "trombone", "tuba",
+      "ukulele", "viola", "xylophone"
     ],
     [
-      "accordion", "bagpipe", "bagpipes", "banjo", "bass", "bassdrum", "bassguitar", "bongos", "cello", "chime",
-      "clarinet", "cowbell", "cymbal", "cymbals", "doublebass", "gong", "handbells", "harmonica", "harp", "jinglebells",
-      "keyboard", "maracas", "oboe", "organ", "shaker", "sleighbells", "snaredrum", "synthesizer", "trombone", "tuba",
-      "ukulele", "viola", "voice", "windchimes", "xylophone"
+      "acousticguitar", "agogo", "altoflute", "altohorn", "altorecorder", "altosax", "altosaxophone", "antara", "anvil", "archlute",
+      "bagpipe", "bagpipes", "bajosexto", "balaban", "balafon", "bandolim", "bandoneon", "banjolele", "baritone", "baritonehorn",
+      "baritonesax", "baritonesaxophone", "baritoneukulele", "bassclarinet", "bassdrum", "bassetclarinet", "bassethorn", "bassflute", "bassguitar", "bassrecorder",
+      "basssaxophone", "basstrombone", "bells", "bendir", "berimbau", "bongo", "bongos", "bouzouki", "bugle", "cabasa",
+      "carillon", "castanets", "cavaquinho", "celeste", "charango", "chime", "chimebar", "chimes", "chinacymbal", "clapper",
+      "claves", "clavichord", "clavinet", "concertina", "conga", "congas", "contrabassbassoon", "contrabassclarinet", "contrabassflute", "contrabassoon",
+      "cornet", "cornett", "cowbell", "crashcymbal", "cretanlyra", "crotales", "crumhorn", "cuatro", "cuica", "cymbal",
+      "cymbals", "darbuka", "digitalpiano", "djembe", "dobro", "doublebass", "doublecontrabassflute", "drumkit", "drumset", "dulcian",
+      "electricbass", "electricguitar", "electricorgan", "electricpiano", "englishhorn", "euphonium", "fiddle", "fife", "flageolet", "flexatone",
+      "floortom", "flugelhorn", "fortepiano", "framedrum", "frenchhorn", "fujara", "gaida", "gayageum", "gemshorn", "geomungo",
+      "ghatam", "gong", "grandpiano", "guiro", "guitarron", "guzheng", "hammereddulcimer", "hammondorgan", "handbells", "hangdrum",
+      "harpsichord", "hawaiianguitar", "heckelphone", "highlandbagpipes", "hihat", "horn", "irishbouzouki", "irishwhistle", "jawharp", "jewsharp",
+      "jug", "kettledrum", "keytar", "kickdrum", "kithara", "kora", "koto", "krummhorn", "laouto", "lapsteel",
+      "liuqin", "lyre", "mandola", "maracas", "marimba", "mellophone", "mellotron", "melodica", "mizmar", "moog",
+      "mouthharp", "mridangam", "musicalsaw", "nativeamericanflute", "ney", "noseflute", "oboedamore", "oceandrum", "ondesmartenot", "ophicleide",
+      "organ", "pakhavaj", "pandeiro", "panflute", "panpipes", "pedalsteel", "piccolo", "piccolotrumpet", "pipa", "pipeorgan",
+      "psaltery", "qanun", "quena", "rackett", "rainstick", "ratchet", "recorder", "recorderflute", "repinique", "requinto",
+      "resonatorguitar", "rhodes", "ridecymbal", "sackbut", "sarod", "sarrusophone", "saz", "serpent", "shaker", "shakuhachi",
+      "shamisen", "shawm", "shehnai", "siku", "siren", "slapstick", "slideguitar", "slidewhistle", "smallpipes", "snaredrum",
+      "sopilka", "sopranorecorder", "sopranosax", "sopranosaxophone", "spinet", "splashcymbal", "spoons", "steeldrum", "steelpan", "subcontrabassflute",
+      "surdo", "swaneewhistle", "synthesizer", "tabla", "taiko", "talkingdrum", "tambour", "tambourine", "tamtam", "tanpura",
+      "templeblocks", "tenorbanjo", "tenorhorn", "tenorrecorder", "tenorsax", "tenorsaxophone", "tenorukulele", "thumbpiano", "thundersheet", "timbales",
+      "timpani", "timple", "tinwhistle", "tiple", "tomtom", "tonguedrum", "toypiano", "tres", "triangle", "tubularbells",
+      "twelvestringguitar", "uilleannpipes", "uprightpiano", "veena", "vibraphone", "vibraslap", "vihuela", "virginal", "voice", "wagnertuba",
+      "washboard", "waterphone", "whip", "whistle", "woodblock", "wurlitzer", "yangqin", "zampona", "zurna"
     ],
     [
-      "appalachiandulcimer", "autoharp", "balalaika", "bassoon", "bongo", "castanets", "celesta", "claves", "conga", "contrabassoon",
-      "didgeridoo", "djembe", "dulcimer", "erhu", "euphonium", "frenchhorn", "glockenspiel", "guzheng", "harpsichord", "kalimba",
-      "koto", "lute", "lyre", "mandolin", "marimba", "ocarina", "otamatone", "oud", "panflute", "piccolo",
-      "shamisen", "sitar", "sousaphone", "steelpan", "tabla", "taiko", "tambourine", "theremin", "timpani", "vibraphone",
-      "woodblock", "zither"
+      "accordina", "accordola", "acmesiren", "adufe", "adungu", "aeolianharp", "afoxe", "afuche", "agida", "agogobells",
+      "agung", "airhorn", "alboka", "alfaia", "algaita", "alphorn", "anbau", "angklung", "antranh", "apito",
+      "arghul", "ashiko", "atabaque", "atenteben", "atumpan", "aulochrome", "aulos", "axatse", "aztecdeathwhistle", "babendil",
+      "baglama", "balalaika", "bamboula", "bandura", "bangu", "banhu", "bansuri", "bassoon", "batadrum", "bawu",
+      "bayan", "begena", "berimbaudebarriga", "bianzhong", "bifora", "biniou", "binzasara", "birbyne", "biwa", "blul",
+      "bodhran", "bombard", "bombarde", "bonang", "boomwhacker", "buccina", "bucium", "buk", "bukkehorn", "bullroarer",
+      "bungkaka", "buttonaccordion", "cabaza", "cajon", "calliope", "calung", "candombedrums", "carnyx", "caxixi", "celesta",
+      "celticharp", "chajchas", "chalumeau", "chenda", "chimta", "ching", "ciaramella", "cimpoi", "cittern", "clapstick",
+      "clarytone", "cocktaildrum", "concertharp", "conch", "congadrum", "contraaltoclarinet", "contrabassoonophone", "contrabassophone", "contraforte", "cornamuse",
+      "cornu", "cromorne", "crwth", "crystalbaschet", "crystallophone", "cultrun", "dabakan", "daegeum", "daf", "damaru",
+      "danbau", "danso", "darkhuang", "davul", "daxophone", "dayereh", "dhimay", "dhol", "dholak", "didgeridoo",
+      "didjeribone", "dilruba", "diple", "dizi", "djembedrum", "djembefola", "djundjun", "dombra", "domra", "doumbek",
+      "dulcimer", "dulzaina", "dundun", "dungdkar", "dunun", "dutar", "dvoyanka", "eflatclarinet", "ekwe", "elathalam",
+      "erxian", "esraj", "ferrinho", "flabiol", "flumpet", "flutina", "folgerphone", "frula", "gabbang", "gaita",
+      "gambang", "gamelan", "gandingan", "gangsa", "ganza", "gaohu", "gayageumzither", "gender", "ghungroo", "glassarmonica",
+      "glockenspiel", "gogona", "gongue", "gralla", "grancassa", "guayo", "gudugudu", "guira", "guqin", "gusli",
+      "haegeum", "handchime", "handpan", "hang", "hano", "hardangerfiddle", "harmoneon", "harmonium", "helicon", "heligonka",
+      "hichiriki", "hne", "horagai", "hosho", "hotchiku", "hulusi", "hyoshigi", "idakka", "inci", "jamblock",
+      "janggu", "jing", "jouhikko", "kabosy", "kagul", "kagurabue", "kakko", "kalaleng", "kalimba", "kamancheh",
+      "kanjira", "kankles", "kantele", "kanun", "karinding", "kaval", "kawala", "kayamb", "kazoo", "kebero",
+      "kecer", "kemanak", "kempul", "kendang", "kenong", "keyedbugle", "khene", "khlui", "khol", "khongwong",
+      "kkwaenggwari", "klongyao", "kokle", "kompang", "koncovka", "kortholt", "kpanlogo", "krar", "kuhlohorn", "kulintang",
+      "kuzhal", "lali", "lambegdrum", "langeleik", "launeddas", "leverharp", "likembe", "limbe", "lituus", "lokole",
+      "lujon", "lur", "lute", "madal", "mandolin", "marovany", "masenqo", "mazhar", "melodeon", "morinhuur",
+      "morinkhuur", "mukkuri", "musette", "nadaswaram", "nagara", "nailviolin", "naqareh", "ngoni", "nyatiti", "nyckelharpa",
+      "ocarina", "octoban", "octobass", "octobassoon", "odaiko", "okedodaiko", "omnichord", "otamatone", "otsuzumi", "pahu",
+      "pakhawaj", "pandero", "parai", "patola", "pattala", "pedalharp", "pianoaccordion", "piffero", "pin", "piri",
+      "ponglang", "qilaut", "quijada", "rabab", "ranatek", "rebab", "rebana", "rebec", "reyong", "riq",
+      "rototoms", "ruan", "rubab", "rudraveena", "sabar", "saenghwang", "samulnori", "santoor", "santur", "sanxian",
+      "sanza", "sarangi", "saron", "saung", "semantron", "setar", "shekere", "sheng", "sho", "shofar",
+      "sihu", "singingbowl", "sistrum", "sitar", "slenthem", "sogo", "songloan", "sopraninosaxophone", "sousaphone", "stylophone",
+      "subcontrabasssax", "suona", "talempong", "talharpa", "tamborim", "tanbur", "tar", "tarogato", "teponaztli", "thavil",
+      "theremin", "tinflute", "tingsha", "tombak", "tomtoms", "tovshuur", "trembita", "tsuzumi", "tubax", "tumbak",
+      "txalaparta", "udu", "valiha", "veuze", "viol", "violadagamba", "violadamore", "vuvuzela", "washint", "xiao",
+      "xun", "yanggeumdulcimer", "yatga", "yuka", "zabumba", "zampogna", "zarb", "zhongruan", "zhuiqin", "zill",
+      "zither"
     ]
   ],
   // Name a vegetable
   7: [
     [
-      "beans", "broccoli", "carrot", "celery", "corn", "cucumber", "greenbeans", "lettuce", "onion", "peas",
-      "pepper", "potato", "spinach", "tomato"
+      "bellpepper", "bitterleaf", "broccoli", "carolinareaper", "carrot", "cayenne", "celery", "corn", "cucumber", "ewedu",
+      "greenbean", "lettuce", "mushroom", "onion", "pepper", "pimiento", "potato", "pumpkin", "scotchbonnet", "spinach",
+      "sweetpotato", "thaichili", "tomato"
     ],
     [
-      "artichoke", "eggplant"
+      "asparagus", "beet", "cabbage", "cauliflower", "eggplant", "garlic", "greencabbage", "kale", "pea", "radish",
+      "squash", "turnip", "zucchini"
     ],
     [
-      "acornsquash", "asparagus", "bean", "beet", "bellpepper", "brusselssprout", "butternutsquash", "cabbage", "cauliflower", "collardgreens",
-      "edamame", "garlic", "ginger", "greenbean", "greencabbage", "greenpepper", "jalapeno", "kale", "mushroom", "pea",
-      "pumpkin", "radish", "redcabbage", "redonion", "redpepper", "scallion", "seaweed", "shallot", "snappeas", "snowpeas",
-      "spaghettisquash", "squash", "sweetcorn", "sweetpotato", "turnip", "yam", "zucchini"
+      "acornsquash", "alfalfa", "amaranthleaves", "anaheim", "anise", "artichoke", "arugula", "ashgourd", "bamboo", "bambooshoots",
+      "bananaflower", "bananapepper", "bean", "beans", "beansprouts", "beetgreens", "belgianendive", "bibblettuce", "bittermelon", "blackbeans",
+      "blackradish", "bostonlettuce", "bottlegourd", "broadbeans", "broccolirabe", "brusselssprout", "brusselssprouts", "burdockroot", "butterlettuce", "butternutsquash",
+      "calabash", "calabaza", "cassava", "cassavaleaves", "celosia", "chanterelle", "chickpeas", "chicory", "chilipepper", "chinesebroccoli",
+      "chinesechives", "chive", "chives", "chrysanthemumgreens", "cipollini", "cleome", "cocoyam", "collardgreens", "collards", "cremini",
+      "dandelion", "dandeliongreens", "delicata", "delicatasquash", "drumstick", "dulse", "edamame", "egusi", "enoki", "escarole",
+      "favabeans", "flutedpumpkin", "frisee", "fuki", "gardenegg", "garlicchives", "garlicscape", "garlicscapes", "gherkin", "ghostpepper",
+      "ginger", "gourd", "greenpepper", "habanero", "heartsofpalm", "hubbardsquash", "huitlacoche", "iceberg", "ivygourd", "jalapeno",
+      "kabocha", "kangkong", "kelp", "kidneybeans", "kinome", "komatsuna", "kombu", "koreancabbage", "leaflettuce", "lentils",
+      "limabeans", "loofah", "lotusroot", "lotusstem", "microgreens", "morel", "moringaleaves", "mustardgreens", "mustardroot", "myoga",
+      "nagaimo", "napacabbage", "nettle", "nori", "orache", "padron", "pattypansquash", "pearlonion", "peas", "perilla",
+      "pickle", "pintobeans", "plantain", "poblano", "pointedgourd", "porcini", "portobello", "purplecauliflower", "purslane", "radicchio",
+      "rainbowchard", "ramp", "redcabbage", "redonion", "redpepper", "renkon", "rhubarb", "ridgegourd", "romaine", "savoycabbage",
+      "scallion", "scentleaf", "seabeans", "seaweed", "serrano", "shallot", "shiitake", "shiso", "snakegourd", "snappea",
+      "snappeas", "snowpea", "snowpeas", "soybeans", "spaghettisquash", "spiderplant", "sprouts", "stringbean", "sugarsnap", "sukumawiki",
+      "sweetcorn", "sweetonion", "swisschard", "takana", "taro", "tomatillo", "truffle", "turnipgreens", "udo", "ugu",
+      "vidaliaonion", "wakame", "wallawalla", "warabi", "waterchestnut", "waterspinach", "whiteasparagus", "whiteonion", "wildgarlic", "wingedbeans",
+      "wintermelon", "yam", "yamaimo", "yardlongbeans", "yellowonion", "yellowsquash", "yuchoy"
     ],
     [
-      "arugula", "bambooshoots", "bittermelon", "bokchoy", "brusselssprouts", "carolinareaper", "cassava", "cayenne", "celeriac", "chard",
-      "daikon", "endive", "fennel", "habanero", "jicama", "kohlrabi", "leek", "lotusroot", "okra", "parsnip",
-      "pimiento", "plantain", "radicchio", "rhubarb", "rutabaga", "scotchbonnet", "serrano", "swisschard", "taro", "thaichili",
-      "watercress"
+      "agretti", "amaranth", "amaranthgreens", "arracacha", "balloonflowerroot", "beefsteaktomato", "bittergourd", "bokchoy", "bracken", "breadfruit",
+      "broccolini", "callaloo", "celtuce", "chamnamul", "chard", "chayote", "cherrytomato", "chinesecabbage", "chioggiabeet", "chonggakradish",
+      "choysum", "chwinamul", "crosne", "culantro", "daikon", "dallae", "dasheen", "deodeok", "doraji", "dureup",
+      "eddoe", "endive", "fennel", "fenugreekleaves", "fiddlehead", "fiddleheadfern", "gailan", "galangal", "gobo", "goldenbeet",
+      "gondre", "gosari", "grapetomato", "groundnut", "gumbo", "heirloomtomato", "holybasil", "hopniss", "horseradish", "japaneseeggplant",
+      "jicama", "juteleaves", "jutesmallow", "kaffirlime", "kailan", "kohlrabi", "konjac", "koreanangelica", "koreanradish", "koreanzucchini",
+      "leek", "lemongrass", "longbean", "maca", "malanga", "mangelwurzel", "mashua", "minari", "mitsuba", "molokhia",
+      "mooli", "mugwort", "naengi", "napa", "nasu", "nopales", "okra", "pandan", "parsleyroot", "parsnip",
+      "perillaleaves", "plumtomato", "purplecarrot", "ramps", "rapini", "raumuong", "redradish", "romatomato", "rutabaga", "samphire",
+      "scorzonera", "seabeet", "seafennel", "seakale", "shepherdspurse", "shishito", "shungiku", "skirret", "sorrel", "ssuk",
+      "sunchoke", "tannia", "taroleaves", "thaibasil", "thaieggplant", "turmericroot", "ulluco", "wasabi", "watercress", "watermelonradish",
+      "wildchive", "wingedbean", "yacon", "yardlongbean", "yautia"
     ]
   ],
   // Name a car brand
   8: [
     [
-      "audi", "bmw", "chevrolet", "ford", "honda", "mercedes", "nissan", "tesla", "toyota"
+      "ariel", "audi", "bentley", "bmw", "cadillac", "chevrolet", "dodge", "donkervoort", "ferrari", "ford",
+      "honda", "hyundai", "jeep", "kia", "lamborghini", "lexus", "mazda", "mercedes", "nissan", "porsche",
+      "rimac", "subaru", "tesla", "toyota", "volkswagen", "volvo", "vwgroup"
     ],
     [
-      "bugatti", "ferrari", "lamborghini"
+      "saic"
     ],
     [
-      "acura", "alfa", "astonmartin", "benz", "buick", "byd", "cadillac", "chrysler", "dodge", "generalmotors",
-      "gm", "gmc", "hyundai", "infiniti", "jaguar", "jeep", "kia", "landrover", "lexus", "lincoln",
-      "lucid", "mazda", "porsche", "ram", "rangerover", "smart", "subaru", "volkswagen", "volvo"
+      "abarth", "acura", "aion", "alfa", "alfaromeo", "aptera", "astonmartin", "austin", "baic", "benz",
+      "bugatti", "buick", "byd", "canoo", "changan", "chery", "chrysler", "daimler", "dr", "ds",
+      "ducati", "fiat", "fisker", "gac", "geely", "generalmotors", "genesis", "gm", "gmc", "greatwallmotors",
+      "harley", "hennessey", "infiniti", "iveco", "jaguar", "karma", "kawasaki", "kenworth", "landrover", "liauto",
+      "lincoln", "lordstown", "lotus", "lucid", "lynkandco", "mack", "mahindra", "marutisuzuki", "maserati", "mclaren",
+      "mg", "mgmotor", "mini", "minicooper", "mitsubishi", "moskvich", "nikola", "nio", "perodua", "peterbilt",
+      "peugeot", "polestar", "polonez", "proton", "ram", "rangerover", "renault", "roewe", "rollsroyce", "rover",
+      "saleen", "scania", "scion", "shelby", "skoda", "smart", "ssc", "suzuki", "tank", "tata",
+      "vauxhall", "vinfast", "xpeng", "yamaha"
     ],
     [
-      "alfaromeo", "austin", "bentley", "fiat", "fisker", "geely", "genesis", "koenigsegg", "lotus", "mahindra",
-      "maserati", "mclaren", "mercury", "mg", "mini", "mitsubishi", "nio", "oldsmobile", "pagani", "peugeot",
-      "plymouth", "polestar", "pontiac", "renault", "rivian", "rollsroyce", "rover", "saab", "skoda", "suzuki",
-      "tata", "vauxhall", "vinfast"
+      "alpine", "ambassador", "ashokleyland", "asiamotors", "bajaj", "baojun", "brilliance", "caterham", "citroen", "cupra",
+      "dacia", "daewoo", "daihatsu", "datsun", "delage", "delahaye", "delorean", "dongfeng", "dsautomobiles", "faw",
+      "foton", "fso", "gaz", "greatwall", "haval", "hero", "hindustan", "hindustanmotors", "hino", "hispanosuiza",
+      "holden", "hongqi", "hsv", "hummer", "irankhodro", "isuzu", "jac", "lada", "lancia", "leapmotor",
+      "lifan", "lynkco", "maruti", "maybach", "mercury", "mitsuoka", "morgan", "moskvitch", "oldsmobile", "opel",
+      "ora", "oullimmotors", "pagani", "paykan", "plymouth", "pontiac", "protomotors", "renaultkorea", "rivian", "royalenfield",
+      "saab", "saipa", "saturn", "seat", "simca", "singer", "spyker", "ssangyong", "studebaker", "talbot",
+      "tatra", "trabant", "tvr", "tvs", "uaz", "volga", "wartburg", "wuling", "yugo", "zastava",
+      "zeekr", "zil"
     ]
   ],
   // Name a dog breed
   9: [
     [
-      "beagle", "bulldog", "chihuahua", "germanshepherd", "goldenretriever", "husky", "labrador", "poodle", "pug"
+      "beagle", "boxer", "bulldog", "cardiganwelshcorgi", "chihuahua", "corgi", "dachshund", "dalmatian", "germanshepherd", "goldenretriever",
+      "greatdane", "husky", "labrador", "lhasaapso", "pembrokewelshcorgi", "pitbull", "pomeranian", "poodle", "pug", "rottweiler",
+      "shihtzu"
     ],
     [
-      "corgi", "shibainu"
+      "akita", "australianshepherd", "bordercollie", "cockerspaniel", "collie", "doberman", "maltese", "shibainu"
     ],
     [
-      "akita", "americanbulldog", "australianshepherd", "bassethound", "bordercollie", "bostonterrier", "boxer", "bullterrier", "cardiganwelshcorgi", "chowchow",
-      "cockerspaniel", "collie", "dachshund", "dalmatian", "doberman", "englishbulldog", "foxterrier", "frenchbulldog", "greatdane", "greatpyrenees",
-      "greyhound", "irishwolfhound", "jackrussell", "maltese", "mastiff", "pembrokewelshcorgi", "pitbull", "pitbullterrier", "pointer", "pomeranian",
-      "ratterrier", "retriever", "rottweiler", "schnauzer", "setter", "shepherd", "shihtzu", "spaniel", "terrier", "westie",
-      "yorkshireterrier"
+      "airedale", "alaskankleekai", "americanbulldog", "americanenglishcoonhound", "americanleopardhound", "anatolian", "appenzeller", "aussiedoodle", "australiancattledog", "bassethound",
+      "beardedcollie", "bedlington", "belgianmalinois", "bernese", "bernesemountaindog", "bichonfrise", "bloodhound", "bluehealer", "boerboel", "borderterrier",
+      "bostonterrier", "bouvier", "brittany", "bullmastiff", "bullterrier", "cairn", "canecorso", "caravanhound", "cavalierkingcharlesspaniel", "cavapoo",
+      "chowchow", "cockapoo", "doguedebordeaux", "dutchshepherd", "dutchsmoushond", "easteuropeanshepherd", "englishbulldog", "englishmastiff", "englishsetter", "englishspringerspaniel",
+      "entlebucher", "foxterrier", "frenchbulldog", "germanshorthairedpointer", "germanwirehairedpointer", "giantschnauzer", "goldendoodle", "gordonsetter", "greatpyrenees", "greyhound",
+      "groenendael", "havanese", "heeler", "indianpariahdog", "irishredandwhitesetter", "irishsetter", "irishterrier", "irishwolfhound", "italiangreyhound", "jackrussell",
+      "japanesechin", "japanesespitz", "kangal", "kelpie", "kerrybeagle", "kerryblue", "kingcharles", "kingcharlesspaniel", "kombai", "labradoodle",
+      "lakeland", "lhasa", "malamute", "maltipoo", "mastiff", "miniatureamericanshepherd", "miniaturepinscher", "miniaturepoodle", "miniatureschnauzer", "minipoodle",
+      "minpin", "mutt", "neapolitanmastiff", "newfoundland", "oldenglishsheepdog", "papillon", "pekingese", "pharaohhound", "pitbullterrier", "pointer",
+      "polishhound", "portuguesesheepdog", "puggle", "ratterrier", "retriever", "rhodesianridgeback", "roughcollie", "russianspaniel", "saintbernard", "samoyed",
+      "schnauzer", "schnoodle", "scottishdeerhound", "scottishterrier", "setter", "sharpei", "sheltie", "shepherd", "shetlandsheepdog", "siberianhusky",
+      "silky", "softcoatedwheatenterrier", "spaniel", "springerspaniel", "staffordshire", "staffy", "standardpoodle", "standardschnauzer", "terrier", "tibetanspaniel",
+      "tibetanterrier", "toypoodle", "weimaraner", "welshterrier", "westie", "yorkshireterrier"
     ],
     [
-      "afghanhound", "airedale", "basenji", "belgianmalinois", "bernesemountaindog", "bichonfrise", "bloodhound", "borzoi", "cavalierkingcharlesspaniel", "havanese",
-      "irishsetter", "italiangreyhound", "komondor", "lhasaapso", "malamute", "miniatureschnauzer", "newfoundland", "papillon", "pharaohhound", "puli",
-      "rhodesianridgeback", "saintbernard", "saluki", "samoyed", "sharpei", "standardpoodle", "toypoodle", "vizsla", "weimaraner", "whippet"
+      "affenpinscher", "afghanhound", "africanis", "aidi", "akitainu", "aksaraymalaklisi", "alanoespanol", "alapahabluebloodbulldog", "alopekis", "alpinedachsbracke",
+      "americanbully", "americanfoxhound", "americanpitbullterrier", "americanstaffordshireterrier", "americanwaterspaniel", "anatolianshepherd", "andalusianterrier", "anglofrancaisdepetitevenerie", "ariegepointer", "basenji",
+      "belgiantervuren", "bergamasco", "bergamascoshepherddog", "blackandtancoonhound", "bluetickcoonhound", "bohemianspotteddog", "borzoi", "boykin", "boykinspaniel", "briard",
+      "canaandog", "carolinadog", "catahoula", "centralasianshepherd", "ceskyterrier", "chesapeakebayretriever", "chinook", "chippiparai", "chonqingdog", "clumberspaniel",
+      "coonhound", "cotondetulear", "curlycoatedretriever", "danishspitz", "denmarkfeist", "dikkulak", "dogoargentino", "dogosardesco", "doguebrasileiro", "donggyeongi",
+      "drever", "dunker", "ecuadorianhairlessdog", "englishfoxhound", "englishtoyspaniel", "erbitxakur", "estonianhound", "estrelmountaindog", "fieldspaniel", "filabrasileiro",
+      "flatcoatedretriever", "floridacrackercur", "formosanmountaindog", "foxhound", "gauchosheepdog", "georgianshepherd", "germanpointer", "germanroughhairedpointer", "germanspaniel", "glenofimaal",
+      "glenofimaalterrier", "harrier", "ibizanhound", "indianpariah", "irishwaterspaniel", "jejudog", "kaikadi", "kamchatkasleddog", "karakachan", "karelofinnishlaika",
+      "kars", "keeshond", "khala", "kintamani", "kokoni", "komondor", "koolie", "kromfohrlander", "kuchi", "kunma",
+      "kurdishmastiff", "kuvasz", "lagottoromagnolo", "lai", "laizhouhong", "landseer", "langqing", "leonberger", "levrierosardo", "liangshandog",
+      "lithuanianhound", "lobitoherreno", "lowchen", "lucasterrier", "lundehund", "lupoitaliano", "macedonianshepherddog", "mackenzieriverhusky", "mahrattahound", "maneto",
+      "mantiqueirashepherd", "markiesje", "miniaturebullterrier", "mudholhound", "mudi", "norfolkterrier", "norwichterrier", "novascotiaducktollingretriever", "parsonrussellterrier", "plotthound",
+      "podencocanario", "podencovalenciano", "poitevin", "pontaudemerspaniel", "porcelaine", "portuguesepodengo", "portuguesepointer", "portuguesewaterdog", "posavachound", "pudelpointer",
+      "puli", "pumi", "pungsan", "pyreneanshepherd", "rafeirodoalentejo", "rampurgreyhound", "rastreadorbrasileiro", "ratoneromurciano", "redbonecoonhound", "rizekoyun",
+      "romanianmioriticshepherddog", "romanianravenshepherddog", "russoeuropeanlaika", "ryukyu", "saintmiguelcattledog", "saintusugespaniel", "saluki", "sapsali", "sarabi", "sarailhound",
+      "sardinianshepherddog", "schapendoes", "schillerstovare", "schipperke", "spanishwaterdog", "spinone", "staffordshirebullterrier", "sussexspaniel", "taiwandog", "thaibangkaew",
+      "thaibangkaewdog", "tibetanmastiff", "toller", "tosa", "treeingwalkercoonhound", "vizsla", "welshspringer", "welshspringerspaniel", "whippet", "wirefoxterrier"
     ]
   ],
   // Name a US state
@@ -319,153 +530,267 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a programming language
   11: [
     [
-      "c", "cplusplus", "css", "html", "java", "javascript", "python"
+      "c", "csharp", "css", "html", "java", "javascript", "mumps", "python", "sql"
     ],
     [
-      "brainfuck", "scratch"
+      "clojure", "cplusplus", "dart", "elm", "fsharp", "go", "groovy", "julia", "kotlin", "lua",
+      "matlab", "objectivec", "php", "ruby", "rust", "scala", "swift", "typescript", "visualbasic", "visualbasicnet"
     ],
     [
-      "arduino", "bash", "blockly", "csharp", "gdscript", "go", "kotlin", "logo", "lua", "php",
-      "powershell", "r", "ruby", "rust", "sql", "swift", "typescript", "vba", "visualbasic", "visualbasicnet"
+      "abap", "algol", "apex", "applescript", "arduino", "awk", "bash", "basic", "blockly", "carbon",
+      "chapel", "chezscheme", "commonlisp", "crystal", "deluge", "factor", "gdscript", "gleam", "graphql", "guile",
+      "haxe", "hy", "io", "janet", "json", "jsx", "labview", "latex", "logo", "logtalk",
+      "markdown", "mathematica", "mojo", "nim", "octave", "odin", "perl", "pl1", "pony", "powershell",
+      "processing", "purescript", "qbasic", "r", "racket", "raku", "reasonml", "rebol", "regex", "rescript",
+      "rexx", "roc", "sas", "scratch", "sed", "shen", "spss", "stata", "tcl", "tsx",
+      "vala", "vba", "verilog", "vhdl", "wasm", "webassembly", "wolfram", "xml", "yaml", "zig"
     ],
     [
-      "abap", "apex", "applescript", "assembly", "awk", "clojure", "cobol", "commonlisp", "dart", "delphi",
-      "fortran", "fsharp", "graphql", "groovy", "haskell", "json", "jsx", "julia", "latex", "lisp",
-      "markdown", "mathematica", "matlab", "objectivec", "octave", "perl", "processing", "sas", "scala", "sed",
-      "tcl", "tsx", "verilog", "vhdl", "xml", "yaml"
+      "ada83", "ada95", "algol58", "algol60", "algol68", "assembly", "bcpl", "bliss", "cmake", "cobol",
+      "coffeescript", "delphi", "eiffel", "elixir", "erlang", "fish", "fishshell", "fortran", "freepascal", "haskell",
+      "hcl", "hope", "jai", "jq", "lisp", "makefile", "miranda", "modula2", "modula3", "nix",
+      "oberon", "oberon2", "objectpascal", "occam", "pascal", "pli", "plm", "plsql", "prolog", "reason",
+      "sather", "scheme", "self", "simula", "smalltalk80", "snobol", "spitbol", "terraform", "tsql", "turbopascal",
+      "unicon", "vlang", "zsh"
     ]
   ],
   // Name a planet or moon
   12: [
     [
-      "earth", "jupiter", "mars", "mercury", "moon", "neptune", "saturn", "uranus", "venus"
-    ],
-    [
-      "pluto"
+      "earth", "jupiter", "mars", "mercury", "moon", "neptune", "pluto", "saturn", "uranus", "venus"
     ],
     [
       "callisto", "europa", "ganymede", "io", "titan"
     ],
     [
-      "ceres", "charon", "deimos", "enceladus", "eris", "hyperion", "janus", "kepler22b", "mimas", "oberon",
-      "pandora", "phobos", "phoebe", "proximab", "titania", "trappist1e", "triton"
+      "belinda", "bianca", "caliban", "ceres", "charon", "cordelia", "cressida", "deimos", "desdemona", "enceladus",
+      "eris", "hyperion", "janus", "juliet", "kepler22b", "ophelia", "pandora", "phobos", "phoebe", "portia",
+      "prospero", "proximab", "puck", "rosalind", "sycorax", "thebe", "trappist1e", "trappist1f", "trappist1g", "triton"
+    ],
+    [
+      "adrastea", "amalthea", "ananke", "ariel", "carme", "dione", "dysnomia", "elara", "epimetheus", "galatea",
+      "gonggong", "halimede", "haumea", "himalia", "iapetus", "leda", "lysithea", "metis", "mimas", "miranda",
+      "naiad", "nereid", "oberon", "orcus", "pan", "prometheus", "proteus", "quaoar", "rhea", "sedna",
+      "setebos", "sinope", "stephano", "tethys", "titania", "trinculo", "umbriel"
     ]
   ],
   // Name a Greek or Roman god
   13: [
     [
-      "aphrodite", "apollo", "ares", "artemis", "athena", "hades", "hera", "hermes", "poseidon", "zeus"
+      "anteros", "aphrodite", "apollo", "ares", "artemis", "athena", "hades", "hera", "hermes", "jupiter",
+      "mars", "neptune", "poseidon", "pothos", "venus", "zeus"
     ],
     [
-      "dionysus", "persephone"
+      "demeter", "dionysus", "eros", "hephaestus", "hestia", "persephone"
     ],
     [
-      "atlas", "chaos", "cronus", "cupid", "demeter", "eros", "gaia", "hephaestus", "heracles", "hestia",
-      "jupiter", "mars", "neptune", "saturn", "uranus", "venus"
+      "amphitrite", "ate", "atropos", "bacchus", "calliope", "chaos", "clio", "clotho", "cronus", "cupid",
+      "deimos", "diana", "dike", "dione", "eirene", "erato", "euterpe", "gaia", "harmonia", "helios",
+      "heracles", "himeros", "hyperion", "iapetus", "juno", "lachesis", "leto", "liber", "maia", "melpomene",
+      "mercury", "metis", "minerva", "mors", "nereus", "nox", "oceanus", "pan", "phobos", "pluto",
+      "polyhymnia", "proteus", "psyche", "saturn", "somnus", "terpsichore", "tethys", "thalia", "theia", "thetis",
+      "triton", "urania", "uranus", "vulcan"
     ],
     [
-      "amphitrite", "atropos", "bacchus", "calliope", "ceres", "clio", "clotho", "deimos", "diana", "erato",
-      "euterpe", "faunus", "harmonia", "hecate", "helios", "hyperion", "iapetus", "iris", "janus", "juno",
-      "lachesis", "leto", "liber", "maia", "mercury", "minerva", "mors", "nemesis", "nereus", "nike",
-      "nox", "nyx", "oceanus", "pan", "phobos", "pluto", "proteus", "selene", "somnus", "tethys",
-      "theia", "thetis", "triton", "vesta", "vulcan"
+      "aeolus", "aether", "aristaeus", "asclepius", "asteria", "atlas", "aurora", "bellona", "boreas", "carna",
+      "ceres", "coeus", "concordia", "crius", "dispater", "eos", "erebus", "eris", "faunus", "fides",
+      "flora", "fortuna", "glaucus", "hebe", "hecate", "hemera", "hypnos", "iris", "janus", "juventas",
+      "libitina", "luna", "mithras", "mnemosyne", "morpheus", "nemesis", "nike", "nyx", "ops", "orcus",
+      "pales", "pallas", "pax", "pomona", "pontus", "priapus", "prometheus", "quirinus", "salus", "selene",
+      "sol", "spes", "sylvanus", "tartarus", "tellus", "thanatos", "themis", "tyche", "vertumnus", "vesta",
+      "victoria", "zephyrus"
     ]
   ],
   // Name a board game
   14: [
     [
-      "checkers", "chess", "clue", "monopoly", "scrabble"
+      "battleship", "checkers", "chess", "clue", "jenga", "kolowisawale", "monopoly", "morabaraba", "risk", "scrabble",
+      "sorry"
     ],
     [
-      "risk", "settlersofcatan"
+      "azul", "carcassonne", "codenames", "connectfour", "othello", "tickettoride"
     ],
     [
-      "aggravation", "applestoapples", "backgammon", "battleship", "bingo", "blokus", "boggle", "candyland", "cardsagainsthumanity", "chutesandladders",
-      "cluedo", "connect4", "connectfour", "cranium", "dominoes", "dungeonsanddragons", "gameoflife", "guesswho", "hungryhippos", "jenga",
-      "kerplunk", "life", "mastermind", "mousetrap", "operation", "othello", "ouija", "payday", "perfection", "pictionary",
-      "scattergories", "snakesandladders", "sorry", "stratego", "taboo", "telestrations", "tickettoride", "trivialpursuit", "trouble", "twister",
-      "yahtzee"
+      "7wonders", "7wondersduel", "aggravation", "applestoapples", "arkhamhorror", "avalon", "axisandallies", "backgammon", "balderdash", "bananagrams",
+      "bang", "bao", "battleline", "battleshipjunior", "betrayal", "betrayalathouseonthehill", "bingo", "boggle", "bohnanza", "bopit",
+      "brassbirmingham", "calico", "candyland", "carcassonnehuntersandgatherers", "cardsagainsthumanity", "carrom", "castlesofburgundy", "catanjunior", "charades", "chinesecheckers",
+      "chroniclesofcrime", "chutesandladders", "chutesandladdersjunior", "cluedo", "connect4", "connectfourjunior", "cootie", "cosmicencounter", "coup", "cranium",
+      "cribbage", "dama", "decrypto", "diplomacy", "dobble", "dominion", "dominoes", "draughts", "dungeonsanddragons", "dutchblitz",
+      "eldritchhorror", "escaperoomthegame", "exitthegame", "explodingkittens", "farkle", "fluxx", "forbiddendesert", "forbiddenisland", "frustration", "gameoflife",
+      "ghostblitz", "go", "greatwesterntrail", "guesswho", "guesswhoextra", "halma", "hanabi", "hangman", "headbanz", "herdmentality",
+      "hotels", "hungryhippos", "hungryhungryhippos", "janggi", "jengatetris", "justone", "kerplunk", "kingoftokyo", "labyrinth", "liarsdice",
+      "life", "loveletter", "mafia", "mahjong", "makruk", "mancala", "mansionsofmadness", "mastermind", "monopolydeal", "monopolygamerjunior",
+      "monopolyjunior", "mousetrap", "munchkin", "munchkinzombies", "mysterium", "onenightultimatewerewolf", "onenightwerewolf", "operation", "operationjunior", "ouija",
+      "outburst", "oware", "pandemic", "pandemicreignofcthulhu", "passthepigs", "payday", "perfection", "perudo", "phase10", "pictionary",
+      "pieface", "qbitz", "raceforthegalaxy", "resistance", "reversi", "risklegacy", "rummikub", "rushhour", "santorini", "scattergories",
+      "scrabblejunior", "secrethitler", "sequence", "settlersofcatan", "sevenwonders", "sheriffofnottingham", "simon", "skipbo", "skullking", "skyjo",
+      "smallworld", "snakesandladders", "sorryjunior", "spotit", "stratego", "sushigoparty", "tablut", "taboo", "tacocatgoatcheesepizza", "telestrations",
+      "themind", "theresistance", "throwthrowburrito", "tickettoridejunior", "ticktacktoe", "tictactoe", "trivia", "trivialpursuit", "trouble", "tsuro",
+      "twister", "unlock", "uno", "unstableunicorns", "upwords", "warhammer", "warofthering", "wavelength", "werewolf", "witsandwagers",
+      "yahtzee", "yahtzeejunior", "zombicide"
     ],
     [
-      "azul", "balderdash", "carcassonne", "carrom", "codenames", "cribbage", "dominion", "gloomhaven", "go", "mahjong",
-      "mancala", "munchkin", "pandemic", "passthepigs", "reversi", "root", "rummikub", "sequence", "sevenwonders", "smallworld",
-      "terraformingmars", "twilightimperium", "wingspan"
+      "abalone", "abande", "advancedsquadleader", "ageofsteam", "agricola", "alquerque", "amazons", "americanmahjong", "arimaa", "arknova",
+      "ashtachamma", "baolakiswahili", "battletech", "blokus", "bloodbowl", "brasslancashire", "breakthrough", "burmesechess", "carromboard", "cascadia",
+      "caverna", "caylus", "chakkayer", "chaturanga", "connect6", "corintho", "crokinole", "dakon", "dayakattai", "descent",
+      "dixit", "duneimperium", "dvonn", "empireofthesun", "everdell", "fidchell", "foodchainmagnate", "foxandgeese", "frosthaven", "gaiaproject",
+      "gipf", "gloomhaven", "goa", "goita", "gomoku", "gonu", "hanafuda", "hansa", "havannah", "hereistand",
+      "heroquest", "hex", "hive", "hnefatafl", "imperialassault", "ingenious", "jaipur", "jankenpon", "kalah", "kingdomino",
+      "koikoi", "konane", "latrunculi", "linesofaction", "lordsofwaterdeep", "lostcities", "ludo", "makrukthaichess", "mehen", "ninemensmorris",
+      "nyout", "onitama", "orleans", "pallanguzhi", "pandemiclegacy", "panzergeneral", "parcheesi", "patchwork", "pathsofglory", "patolli",
+      "pente", "powergrid", "puertorico", "quoridor", "qwirkle", "railroadtycoon", "riichimahjong", "root", "royalgameofur", "sagrada",
+      "schottentotten", "scythe", "seasons", "senet", "shisima", "shogi", "shutthebox", "sittuyin", "spacehulk", "spiritisland",
+      "splendor", "squadleader", "sungka", "sushigo", "tak", "takenoko", "talisman", "teenpatti", "terraformingmars", "terramystica",
+      "threekingdomschess", "throughtheages", "tigrisandeuphrates", "troyes", "tsoro", "twilightimperium", "twilightstruggle", "twixt", "tzolkin", "urgame",
+      "viticulture", "warhammerquest", "wingspan", "wyrmspan", "xiangqi", "yinsh", "yutnori", "zertz", "zigzag"
     ]
   ],
   // Name a painter
   15: [
     [
-      "davinci", "monet", "picasso", "vangogh"
+      "dali", "davinci", "dekooning", "frankenthaler", "krasner", "michelangelo", "monet", "motherwell", "picasso", "pollock",
+      "rembrandt", "vangogh", "warhol"
     ],
     [
-      "dali"
+      "botticelli", "edvardmunch", "kahlo", "matisse", "mfhussain", "munch", "raphael"
     ],
     [
-      "botticelli", "diegorivera", "edvardmunch", "georgiaokeeffe", "grantwood", "hokusai", "kahlo", "klimt", "matisse", "michelangelo",
-      "munch", "pollock", "raphael", "rembrandt", "warhol"
+      "abindranathtagore", "artemisia", "augusterenoir", "balthus", "basquiat", "bellini", "benton", "bierstadt", "blake", "bonnard",
+      "braque", "bronzino", "burnejones", "caillebotte", "canaletto", "candidoportinari", "caravaggio", "cezanne", "chagall", "constable",
+      "corot", "correggio", "daumier", "david", "degas", "derain", "diebenkorn", "diegorivera", "duchamp", "eakins",
+      "edgardegas", "edouardmanet", "edwardhopper", "ernst", "fraangelico", "franciscogoya", "fuseli", "gainsborough", "gauguin", "gentileschi",
+      "georgesseurat", "georgiaokeeffe", "gericault", "giacometti", "giorgione", "goya", "grantwood", "hartley", "hogarth", "hokusai",
+      "homer", "hopper", "ingres", "jaminiroy", "jeanmichelbasquiat", "johns", "joseclementeorozco", "kandinsky", "klimt", "landseer",
+      "lautrec", "leger", "magritte", "manet", "mantegna", "marcchagall", "markrothko", "michelangelobuonarroti", "millais", "mondrian",
+      "morisot", "murillo", "okeeffe", "oswaldoguayasamin", "parmigianino", "paulgauguin", "pietmondrian", "pissarro", "pontormo", "remington",
+      "renemagritte", "renoir", "reynolds", "ribera", "rockwell", "rossetti", "rothko", "rousseau", "rubens", "sandrobotticelli",
+      "seurat", "signac", "sisley", "stubbs", "tiepolo", "titian", "toulouselautrec", "turner", "twombly", "tyebmehta",
+      "uccello", "vandyck", "velazquez", "vermeer", "vigee", "vlaminck", "vuillard", "wassilykandinsky", "waterhouse", "wyeth",
+      "zurbaran"
     ],
     [
-      "banksy", "basquiat", "bruegel", "caravaggio", "cezanne", "chagall", "constable", "degas", "dekooning", "elgreco",
-      "frankenthaler", "gauguin", "goya", "hockney", "hopper", "kandinsky", "magritte", "manet", "mondrian", "okeeffe",
-      "renoir", "rothko", "rubens", "seurat", "titian", "turner", "vandyck", "velazquez", "vermeer", "whistler"
+      "aiweiwei", "angyeon", "arp", "banksy", "baselitz", "basilblackshaw", "benenwonwu", "bosch", "boucher", "bruegel",
+      "carracci", "cassatt", "chardin", "chunkyungja", "church", "claude", "cole", "colinmiddleton", "courbet", "delacroix",
+      "domenichino", "durer", "elanatsui", "elgreco", "emin", "eviehone", "fragonard", "francisbacon", "gerarddillon", "giotto",
+      "girodet", "gorky", "greuze", "gros", "guardi", "guercino", "guoxi", "haring", "hiroshige", "hirst",
+      "hockney", "holbein", "hughieodonoghue", "hunt", "irmastern", "jackbyeats", "jangseungeop", "jeongseon", "johnlavery", "kehindewiley",
+      "kiefer", "kimdeuksin", "kimhongdo", "kimtschangyeul", "kimwhanki", "klee", "kline", "koons", "kusama", "labille",
+      "lebrun", "leejungseob", "leeufan", "lichtenstein", "lorrain", "louislebrocquy", "lowry", "mainiejellett", "maryswanzy", "masaccio",
+      "millet", "miro", "modigliani", "moran", "mucha", "nahyeseok", "nanoreid", "nash", "newman", "norahmcguinness",
+      "parksookeun", "patrickscott", "paulhenry", "pierodellafrancesca", "polke", "poussin", "qibaishi", "raeburn", "rauschenberg", "reni",
+      "richter", "rodericoconor", "romney", "ruscha", "russell", "sargent", "schiele", "seankeating", "shinsaimdang", "shinyunbok",
+      "stella", "still", "sutherland", "takashimurakami", "tanguy", "thiebaud", "tintoretto", "utagawahiroshige", "vasari", "veronese",
+      "watteau", "whistler", "williamleech", "williamorpen", "yayoikusama"
     ]
   ],
   // Name an ice cream flavor
   16: [
     [
-      "chocolate", "cookiesandcream", "mintchocolatechip", "strawberry", "vanilla"
+      "butterpecan", "chocolate", "cookiedough", "cookiesandcream", "mintchocolatechip", "neapolitan", "rockyroad", "strawberry", "vanilla"
     ],
     [
-      "cookiedough", "rockyroad"
+      "blackcherry", "caramel", "coffee", "matcha", "pistachio", "rumraisin"
     ],
     [
-      "banana", "birthdaycake", "blackcherry", "blueberry", "brownie", "butterpecan", "cakebatter", "caramel", "caramelswirl", "cherry",
-      "chocolatechip", "chocolatefudgebrownie", "chocolatepeanutbutter", "cinnamon", "coconut", "coffee", "coffeechip", "cookie", "cookieandcream", "darkchocolate",
-      "doublechocolate", "frenchvanilla", "fudge", "fudgebrownie", "fudgeripple", "hazelnut", "honey", "lemon", "mango", "matcha",
-      "mint", "mintchip", "mocha", "neapolitan", "orange", "orangesherbet", "oreo", "peach", "peanutbutter", "pistachio",
-      "pralinesandcream", "rainbowsherbet", "raspberry", "rumraisin", "saltedcaramel", "whitechocolate"
+      "almond", "andesmint", "applepie", "baileys", "banana", "bananafoster", "bananasplit", "birthdaycake", "biscoff", "blackraspberry",
+      "blueberry", "bluemoon", "brownbreadicecream", "brownie", "browniebatter", "bubblegum", "butterbrickle", "butterfinger", "butterscotch", "butterscotchripple",
+      "cakebatter", "campfire", "candycane", "caramelswirl", "cheesecake", "cherry", "cherrychocolatechunk", "cherrygarcia", "cherryvanilla", "chocolatechip",
+      "chocolatechipcookiedough", "chocolatefudgebrownie", "chocolatemint", "chocolatepeanutbutter", "chunkymonkey", "churro", "cinnamon", "cinnamonroll", "coconut", "coffeechip",
+      "coffeetoffee", "confetti", "cookie", "cookieandcream", "cookiebutter", "cookiemonster", "cottoncandy", "darkchocolate", "doublechocolate", "eggnog",
+      "espresso", "falooda", "frenchvanilla", "frozenyogurt", "fudge", "fudgebrownie", "fudgeripple", "funfetti", "gelato", "ginger",
+      "gingerbread", "grahamcracker", "grasshopper", "greentea", "gulabjamun", "hazelnut", "heathbar", "honey", "honeycomb", "honeylavender",
+      "injeolmi", "irishcream", "jackfruit", "javachip", "kesarpista", "keylimepie", "kitkat", "koreanmelon", "kulfi", "lavender",
+      "lemon", "lemonsorbet", "limesherbet", "mandm", "mango", "mangosorbet", "mangostickyrice", "maple", "maplewalnut", "marshmallow",
+      "mint", "mintchip", "mintoreo", "mocha", "mochaalmondfudge", "moosetracks", "orange", "orangesherbet", "oreo", "paan",
+      "peach", "peanutbutter", "peanutbuttercup", "peanutbutterfudge", "peanutbutterswirl", "pecan", "peppermint", "phishfood", "pinacolada", "pineapplesherbet",
+      "pralinesandcream", "pumpkin", "rainbow", "rainbowsherbet", "raspberry", "raspberrysherbet", "redbean", "reeses", "roastedsoybean", "saltedcaramel",
+      "seasaltandcaramel", "sherbet", "sitaphal", "smores", "snickers", "sorbet", "sprinkles", "strawberrycheesecake", "superman", "sweetcream",
+      "sweetredbean", "tendercoconut", "tiramisu", "toffee", "toffeecrunch", "tuttifrutti", "twix", "ubecheesecake", "vanillabean", "walnut",
+      "whitechocolate"
     ],
     [
-      "blackraspberry", "blacksesame", "bubblegum", "butterbrickle", "cheesecake", "cottoncandy", "eggnog", "ginger", "greentea", "honeycomb",
-      "lavender", "lychee", "moosetracks", "redbean", "taro", "tiramisu", "ube"
+      "amarena", "applecider", "avocado", "bacio", "bacon", "baklava", "balsamicstrawberry", "basil", "beet", "blackcurrant",
+      "blackgarlic", "bourbon", "cajeta", "calamansi", "cardamom", "carrot", "carrotcake", "cassata", "cola", "cornflake",
+      "creamsoda", "cucumber", "dates", "dondurma", "dulcedeleche", "durian", "earlgrey", "elderflower", "fig", "genmaicha",
+      "gianduja", "goatcheese", "goatcheeseandfig", "grape", "guava", "halva", "hibiscus", "horchata", "huckleberry", "jasmine",
+      "lavenderhoney", "lemongrass", "lychee", "maltedmilk", "mastic", "mazapan", "mochi", "nocciola", "oliveoil", "orangeblossom",
+      "pandan", "papaya", "passionfruit", "peargorgonzola", "pomegranate", "pumpkinpie", "queso", "rootbeer", "rose", "rosemary",
+      "rosewater", "saffron", "sakura", "soursop", "spumoni", "stracciatella", "sweetcorn", "sweetpotato", "tahini", "tamarind",
+      "taro", "tartufo", "tequilalime", "thyme", "wasabi", "yuzu", "zuppainglese"
     ]
   ],
   // Name a scientist
   17: [
     [
-      "curie", "darwin", "einstein", "galileo", "newton", "tesla"
+      "avicenna", "curie", "darwin", "edison", "einstein", "franklin", "galen", "galileo", "hawking", "hippocrates",
+      "newton", "tesla"
     ],
     [
-      "edison", "hawking"
+      "archimedes", "bohr", "faraday", "kepler", "mariecurie", "mendel", "pasteur"
     ],
     [
-      "ampere", "archimedes", "bell", "bohr", "boyle", "carlsagan", "celsius", "copernicus", "dalton", "ellenochoa",
-      "euclid", "faraday", "fleming", "franklin", "galen", "gregormendel", "hertz", "hippocrates", "janegoodall", "joule",
-      "kelvin", "kepler", "maejemison", "marconi", "mariecurie", "maxwell", "mendel", "mendeleev", "morse", "ohm",
-      "pasteur", "pauling", "pythagoras", "rutherford", "salk", "turing", "volta", "watt", "wright", "wrightbrothers"
+      "akirayoshino", "aldrin", "alexanderfleming", "alhazen", "ampere", "antoinelavoisier", "aristotle", "armstrong", "averroes", "bell",
+      "benjaminfranklin", "benz", "born", "boyle", "brahe", "burnell", "carlsagan", "carver", "cassini", "celsius",
+      "copernicus", "cvraman", "dalton", "democritus", "diesel", "dirac", "dmitrimendeleev", "edwinhubble", "ellenochoa", "eratosthenes",
+      "ernestwalton", "erwinschrodinger", "euclid", "fermi", "feynman", "fleming", "gagarin", "gellmann", "georgeboole", "goddard",
+      "goodall", "gregormendel", "halley", "heisenberg", "herschel", "hertz", "hidekiyukawa", "higgs", "hipparchus", "hubble",
+      "ivanpavlov", "jagadishchandrabose", "jamesclerkmaxwell", "janegoodall", "jemison", "johanneskepler", "johntyndall", "jonassalk", "joule", "kelvin",
+      "korolev", "lavoisier", "leavitt", "lovelace", "maejemison", "marconi", "maxplanck", "maxwell", "mendeleev", "messier",
+      "morse", "nicolauscopernicus", "ohm", "oppenheimer", "pauli", "pauling", "pavlov", "penrose", "planck", "ptolemy",
+      "pythagoras", "richardfeynman", "robertboyle", "robertoppenheimer", "rubin", "rutherford", "sagan", "salk", "sallyride", "schrodinger",
+      "siemens", "thales", "thorne", "turing", "tuyouyou", "tychobrahe", "volta", "vonbraun", "watson", "watt",
+      "weinberg", "wernerheisenberg", "westinghouse", "williamrowanhamilton", "williamthomson", "wright", "wrightbrothers"
     ],
     [
-      "aristotle", "avicenna", "avogadro", "benz", "crick", "cvraman", "diesel", "fermi", "feynman", "goodall",
-      "heisenberg", "hooke", "hubble", "lavoisier", "leeuwenhoek", "linnaeus", "lovelace", "oppenheimer", "pavlov", "planck",
-      "ptolemy", "rosalindfranklin", "sagan", "schrodinger", "siemens", "tuyouyou", "watson", "westinghouse"
+      "abdussalam", "agassiz", "audubon", "avogadro", "barish", "berzelius", "cannon", "cantor", "carson", "cavendish",
+      "chandrasekhar", "choisoondal", "crick", "davy", "dawkins", "dionysiuslardner", "dobzhansky", "euler", "fedelmundo", "feifeili",
+      "fermat", "fibonacci", "fisher", "gauss", "georgejohnstonestoney", "georgewashingtoncarver", "godel", "gould", "haldane", "hantaronagaoka",
+      "harvey", "heojun", "hidekishirakawa", "hideyonoguchi", "hilbert", "hodgkin", "homibhabha", "hooke", "hopper", "humboldt",
+      "hutton", "huxley", "huygens", "hwangwoosuk", "hypatia", "jangyeongsil", "jenner", "johnjoly", "johnstewartbell", "katherinejohnson",
+      "kathleenlonsdale", "khwarizmi", "kikunaeikeda", "kimvnarry", "kitasatoshibasaburo", "lamarck", "lamarr", "landau", "leesanghee", "leeuwenhoek",
+      "leoesaki", "linnaeus", "lister", "lovelock", "lyell", "maathai", "makotokobayashi", "margulis", "mariaorosa", "maryward",
+      "masatoshikoshiba", "mayr", "mcclintock", "meghnadsaha", "meitner", "muir", "nicholascallan", "nobellaureatetuyouyou", "noether", "noguchi",
+      "normanborlaug", "oberth", "omarkhayyam", "osamushimomura", "payne", "pierrecurie", "poincare", "priestley", "rachelcarson", "ramanujan",
+      "razi", "riemann", "rosalindfranklin", "ryojinoyori", "sakharov", "salimali", "sanger", "satoshiomura", "satyendranathbose", "schwinger",
+      "shinyayamanaka", "sinitirotomonaga", "subrahmanyanchandrasekhar", "subrahmanyanchandrashekhar", "suhnampyo", "susumutonegawa", "syukuromanabe", "takaakikajita", "tomonaga", "toshihidemaskawa",
+      "umetarosuzuki", "verghesekurien", "vesalius", "vincentbarry", "wegener", "weiss", "williamparsons", "woojangchoon", "yoshinoriohsumi"
     ]
   ],
   // Name a type of pasta
   18: [
     [
-      "fettuccine", "lasagna", "macaroni", "penne", "ravioli", "spaghetti"
+      "fettuccine", "fusilli", "lasagna", "linguine", "macaroni", "penne", "ravioli", "sacchettoni", "sorrentinos", "spaghetti",
+      "tufoli"
     ],
     [
-      "angelhair", "farfalle"
+      "angelhair", "farfalle", "gnocchi", "orzo", "rigatoni", "tortellini"
     ],
     [
-      "bowtie", "elbowmacaroni", "elbows", "fettucine", "fettucini", "fusilli", "glassnoodles", "gnocchi", "lasagne", "linguine",
-      "orzo", "ramen", "ricenoodles", "rigatoni", "rotini", "shells", "soba", "spirals", "tortellini", "udon",
-      "wagonwheels", "ziti"
+      "acinidipepe", "agnolini", "agnolotti", "alfabeto", "alphabetpasta", "anolini", "bavette", "canederli", "cannelloni", "capellini",
+      "cappellacci", "cappelletti", "caramelle", "cascatelli", "casoncelli", "castellane", "cavatappi", "cellentani", "cellophanenoodles", "chitarra",
+      "conchiglie", "conchiglioni", "coralli", "corallini", "culurgioni", "dandannoodles", "ditali", "ditalini", "eggnoodles", "elbowmacaroni",
+      "elbows", "fagottini", "farfalline", "fazzoletti", "fettuccelle", "fettucine", "fettucini", "fideo", "fideos", "filini",
+      "fregula", "funghini", "fusillibucati", "fusillilunghi", "gemelli", "glassnoodles", "gomiti", "gramigna", "hokkiennoodles", "japchae",
+      "laksanoodles", "lasagne", "lasagnette", "linguettine", "mafaldine", "manicotti", "margheritine", "meegoreng", "mezzelune", "mezzemaniche",
+      "mi", "mostaccioli", "noodles", "occhidipernice", "paccheri", "pansotti", "passatelli", "pastina", "pennelisce", "pennericce",
+      "pennerigate", "pho", "phonoodles", "piombi", "pizzoccheri", "ptitim", "quadrefiore", "quadrettini", "radiatori", "ramen",
+      "ravioloni", "riccioli", "ricenoodles", "rotelle", "rotini", "sacchetti", "sedani", "sedanini", "shells", "soba",
+      "spaghettialchitarra", "spaghettini", "spaghettoni", "spatzle", "spirali", "spirals", "stelle", "tagliarini", "tagliatelle", "testaroli",
+      "tonnarelli", "torchio", "tortelli", "tortelloni", "tortiglioni", "trottole", "tubetti", "tubettini", "tuffoli", "udon",
+      "vermicelli", "wagonwheels", "ziti"
     ],
     [
-      "agnolotti", "bucatini", "cannelloni", "capellini", "cavatappi", "conchiglie", "ditalini", "gemelli", "manicotti", "mostaccioli",
-      "orecchiette", "paccheri", "pappardelle", "pastina", "pennerigate", "radiatori", "rotelle", "tagliatelle", "tortelloni", "vermicelli"
+      "anelli", "anellini", "barbine", "bauletti", "bigoli", "boccoli", "bombolotti", "bowtie", "bucatini", "busiate",
+      "caccavelle", "calamarata", "calamaratadup", "campanelle", "candele", "cappellidachef", "cavatelli", "cavatellidup", "cencioni", "chowmein",
+      "cicioneddos", "cjarsons", "corzetti", "couscous", "crestedigallo", "crestidigallo", "culurgiones", "ditalone", "fagioloni", "fedelini",
+      "ferrazzuoli", "festoni", "fileja", "fiorentine", "fiori", "fregola", "garganelli", "gnocchisardi", "gnudi", "jiaozi",
+      "jumboshells", "khinkali", "kluski", "lagane", "lanterne", "lasagnotte", "lomein", "lumache", "lumaconi", "maccheroncelli",
+      "maccheroni", "mafalde", "malloreddus", "maltagliati", "mandala", "manti", "marille", "marubini", "matriciani", "meepok",
+      "mezzani", "mezzepenne", "mezzibombardoni", "nuvole", "occhidilupo", "orecchiette", "orecchiettedipuglia", "paccheridup", "padthainoodles", "pansoti",
+      "pappardelle", "pastaalceppo", "pelmeni", "pennoni", "perciatelli", "picagge", "picchiarelli", "pierogi", "pillus", "pipe",
+      "quadrucci", "reginette", "rustiche", "sagnarelle", "sagne", "sagneapezzi", "sagnencannulate", "scialatelli", "scialatielli", "shirataki",
+      "somen", "spaetzle", "spaghettialla", "spaghettiallachitarra", "stelline", "stringozzi", "strozzapreti", "sufilindeu", "tagliolini", "tajarin",
+      "tortellacci", "trenette", "tripoline", "trofiette", "umbricelli", "wonton", "zitidup"
     ]
   ],
   // Name a Shakespeare play
@@ -474,408 +799,686 @@ const HIGH_SCHOOL_RARITIES = {
       "hamlet", "macbeth", "othello", "romeoandjuliet"
     ],
     [
-      "amidsummernightsdream", "thetempest"
+      "amidsummernightsdream", "juliuscaesar", "kinglear", "lear", "thetempest", "twelfthnight"
     ],
     [
-      "asyoulikeit", "caesar", "dream", "henryv", "juliuscaesar", "kinglear", "lear", "merchant", "midsummernight", "muchado",
-      "muchadoaboutnothing", "richardiii", "romeo", "shrew", "themerchantofvenice", "thetamingoftheshrew", "titus", "twelfthnight", "wintertale"
+      "antonyandcleopatra", "asyoulikeit", "caesar", "coriolanus", "dream", "henryv", "merchant", "midsummernight", "muchado", "muchadoaboutnothing",
+      "richardiii", "romeo", "shrew", "themerchantofvenice", "thetamingoftheshrew", "thewinterstale", "titus", "titusandronicus", "wintertale"
     ],
     [
-      "antonyandcleopatra", "coriolanus", "cymbeline", "loveslabourslost", "measureformeasure", "pericles", "thecomedyoferrors", "thewinterstale", "titusandronicus", "troilusandcressida"
+      "allswellthatendswell", "henry4", "henry5", "henry6", "henry8", "henryiv", "henryivpart1", "henryivpart2", "henryvi", "henryviii",
+      "henryvipart1", "henryvipart2", "henryvipart3", "kingjohn", "loveslabourslost", "measureformeasure", "merrywivesofwindsor", "richard2", "richard3", "richardii",
+      "thecomedyoferrors", "themerrywivesofwindsor", "thetwogentlemenofverona", "troilusandcressida", "twogentlemenofverona"
     ]
   ],
   // Name a breakfast food
   20: [
     [
-      "bacon", "bread", "cereal", "egg", "eggs", "jam", "milk", "oatmeal", "orangejuice", "pancakes",
-      "toast", "waffles"
+      "bacon", "bagel", "cereal", "egg", "eggs", "eggsencocotte", "eggsroyale", "fruit", "muffin", "oatmeal",
+      "pancakes", "sausage", "toast", "waffles", "yogurt"
     ],
     [
-      "breakfastburrito", "frenchtoast"
+      "boiledegg", "boxty", "breakfastburrito", "eggsandtoast", "frenchtoast", "fullirishbreakfast", "granola", "hashbrowns", "omelet", "sodabread"
     ],
     [
-      "bagel", "biscuit", "boiledegg", "breakfastpotatoes", "breakfasttacos", "butter", "chiapudding", "donut", "eggsandtoast", "eggsandwich",
-      "englishmuffin", "englishmuffinsandwich", "friedpotatoes", "fruit", "fruitsalad", "granola", "grits", "hash", "hashbrowns", "homefries",
-      "juice", "muffin", "omelet", "overeasyeggs", "overmediumeggs", "overnightoats", "poachedegg", "poptarts", "sandwich", "sausage",
-      "sausagebiscuit", "sausagegravyandbiscuits", "sausagelinks", "sausagepatty", "scrambledeggs", "steelcutoats", "sunnysideupeggs", "yogurt"
+      "acaibowl", "alooparatha", "avocadotoast", "baconeggandcheese", "bagelandlox", "baghrir", "bananabread", "baozi", "barmbrack", "bearclaw",
+      "biscuit", "biscuits", "biscuitsandgravy", "blueberrymuffin", "boiledeggs", "bread", "breakfastpizza", "breakfastpotatoes", "breakfastsandwich", "breakfasttaco",
+      "breakfasttacos", "buburayam", "butter", "canadianbacon", "champorado", "chapati", "chiapudding", "chocolatemilk", "cinnamonroll", "cinnamontoast",
+      "coffee", "coffeecake", "congee", "cornedbeefhash", "cottagecheese", "creamcheese", "crepes", "croissant", "croquemadame", "croquemonsieur",
+      "danish", "dimsum", "donut", "donutholes", "doughnut", "eggbake", "eggmcmuffin", "eggsandwich", "eggsbenedict", "eggsflorentine",
+      "englishmuffin", "englishmuffinsandwich", "foul", "friedegg", "friedeggs", "friedpotatoes", "fruitsalad", "fryup", "fulmedames", "granolabar",
+      "grapefruit", "greekyogurt", "grits", "gyeranbap", "gyeranppang", "ham", "hardboiledeggs", "hash", "hashbrown", "hashbrownpatty",
+      "homefries", "honey", "hotchocolate", "injera", "irishbreakfastbap", "irishporridge", "irishpotatocakes", "jam", "jianbing", "jook",
+      "juice", "kayatoast", "khachapuri", "khinkali", "koreanstreettoast", "labneh", "manakish", "mantou", "maplesyrup", "mcmuffin",
+      "migas", "milk", "msemen", "muesli", "nasilemak", "nutella", "omelette", "orangejuice", "overeasy", "overeasyeggs",
+      "overmediumeggs", "overnightoats", "painauchocolat", "pandesal", "pandulce", "parfait", "pastries", "pastry", "peanutbutter", "peanutbuttertoast",
+      "poachedegg", "poptart", "poptarts", "porridge", "potatofarl", "proteinshake", "roti", "sandwich", "sausagebiscuit", "sausagegravy",
+      "sausagegravyandbiscuits", "sausagelinks", "sausagepatty", "scone", "scrambledeggs", "smoothie", "smoothiebowl", "spam", "steakandeggs", "steamedbuns",
+      "steelcutoats", "stickybun", "sunnysideup", "sunnysideupeggs", "syrup", "tamale", "tatertots", "tea", "toasterstrudel", "ulsterfry",
+      "waakye", "zaatarbread"
     ],
     [
-      "acaibowl", "breakfastsandwich", "chapati", "congee", "croissant", "eggsbenedict", "eggsroyale", "frittata", "huevosrancheros", "lox",
-      "muesli", "quiche", "roti", "shakshuka", "steamedbuns", "tamale"
+      "aebleskiver", "arepa", "arepadehuevo", "atole", "baconbap", "baconbutty", "bakedbeans", "beansontoast", "beignets", "birchermuesli",
+      "blackpudding", "blintz", "blintzes", "breakfastcasserole", "breakfastenchiladas", "breakfasttostada", "bubbleandsqueak", "centuryeggcongee", "champurrado", "chickenandwaffles",
+      "chilaquiles", "churros", "conchas", "congeewithcenturyegg", "congyoubing", "danbing", "dhokla", "doenjangjjigae", "dosa", "doujiang",
+      "dutchbaby", "eggsinpurgatory", "eggtoast", "eggybread", "ensaymada", "frittata", "fullbreakfast", "fullenglish", "gamjajorim", "germanpancakes",
+      "gimbap", "goetta", "gukbap", "gyeranjjim", "gyeranmari", "haejangguk", "halfboiledeggs", "hobakjuk", "hoecakes", "huevosdivorciados",
+      "huevosrancheros", "idli", "jeonbokjuk", "johnnycakes", "juk", "kedgeree", "kimchifriedrice", "kippers", "latkes", "lecheflan",
+      "lox", "loxbagel", "marmitetoast", "mazamorra", "meduvada", "menemen", "misalpav", "miyeokguk", "mollete", "natto",
+      "painperdu", "pancontomate", "pannekoek", "paratha", "poachedeggs", "poffertjes", "poha", "pooribhaji", "puto", "puttu",
+      "quiche", "riceporridge", "roticanai", "roujiamo", "scrapple", "shakshuka", "shengjianbao", "siopao", "smokedsalmon", "smokedsalmonbagel",
+      "smorrebrod", "softboiledeggs", "soymilk", "ssalbap", "strata", "stroopwafel", "stuffedparatha", "sundaegukbap", "tamagoyaki", "tamales",
+      "thepla", "toadinthehole", "toastgil", "tostada", "tteok", "tteokguk", "upma", "uttapam", "vegemitetoast", "whitepudding",
+      "xiaolongbao", "yachaegimbap", "youtiao", "yukgaejang"
     ]
   ],
   // Name a US president
   21: [
     [
-      "abe", "abraham", "abrahamlincoln", "barack", "barackobama", "biden", "donald", "donaldjtrump", "donaldtrump", "franklindroosevelt",
-      "franklinroosevelt", "georgewashington", "honestabe", "jackkennedy", "jefferson", "joebiden", "johnfkennedy", "johnkennedy", "josephbiden", "josephrbiden",
-      "kennedy", "roosevelt", "theodoreroosevelt", "thomasjefferson", "trump"
+      "biden", "bush", "clinton", "jefferson", "kennedy", "reagan", "roosevelt", "trump"
     ],
     [
-      "grovercleveland", "taft", "williamhowardtaft", "williamtaft"
+      "adams", "carter", "ford", "madison", "nixon", "truman"
     ],
     [
-      "adams", "andrewjackson", "bill", "billclinton", "bush", "bushjr", "bushsr", "calvin", "carter", "cleveland",
-      "clinton", "dubya", "dwight", "dwightdeisenhower", "dwighteisenhower", "ford", "georgebush", "georgehwbush", "georgewbush", "gerald",
-      "geraldford", "gwb", "gwbush", "harding", "harrystruman", "harrytruman", "herbert", "herberthoover", "hoover", "hst",
-      "jackson", "jamesearlcarter", "jameskpolk", "jamesmadison", "jamesmonroe", "jimmy", "jimmycarter", "jimmycarterjr", "joe", "johnadams",
-      "johnson", "lyndon", "lyndonbjohnson", "lyndonjohnson", "madison", "monroe", "nixon", "reagan", "richard", "richardnixon",
-      "ronald", "ronaldreagan", "teddy", "theodore", "truman", "ulysses", "ulyssessgrant", "warrenharding", "wilson", "woodrow",
-      "woodrowwilson"
+      "abe", "abraham", "abrahamlincoln", "andrewjackson", "andrewjohnson", "andrewjohnsonjr", "barack", "barackhobama", "barackhusseinobama", "barackobama",
+      "bill", "billclinton", "bush41", "bush43", "bushjr", "bushsr", "calvin", "calvincoolidge", "cleveland", "coolidge",
+      "donald", "donaldjohntrump", "donaldjtrump", "donaldtrump", "dubya", "dwight", "dwightdavideisenhower", "dwightdeisenhower", "dwighteisenhower", "franklindroosevelt",
+      "franklinroosevelt", "georgebush", "georgebushjr", "georgebushsr", "georgehwbush", "georgewashington", "georgewbush", "gerald", "geraldford", "geraldrford",
+      "gwb", "gwbush", "harrison", "harrystruman", "harrytruman", "herbert", "herbertclarkhoover", "herberthoover", "hiramulyssesgrant", "honestabe",
+      "hoover", "hst", "jackkennedy", "jackson", "jamesearlcarter", "jamesmadison", "jamesmonroe", "jimmy", "jimmycarter", "jimmycarterjr",
+      "joe", "joebiden", "johnadams", "johncalvincoolidge", "johnfitzgeraldkennedy", "johnfkennedy", "johnkennedy", "johnqadams", "johnquincyadams", "johnson",
+      "josephbiden", "josephrbiden", "jqadams", "lyndon", "lyndonbainesjohnson", "lyndonbjohnson", "lyndonjohnson", "mckinley", "monroe", "richard",
+      "richardmnixon", "richardnixon", "ronald", "ronaldreagan", "ronaldwilsonreagan", "ronaldwreagan", "taft", "teddy", "thebushes", "theodore",
+      "theodoreroosevelt", "thomasjefferson", "thomaswoodrowwilson", "ulysses", "ulyssessgrant", "williamhowardtaft", "williamjclinton", "williamjeffersonclinton", "williamtaft", "wilson",
+      "woodrow", "woodrowwilson"
     ],
     [
-      "andrewjohnson", "arthur", "benjaminharrison", "buchanan", "calvincoolidge", "chesteraarthur", "chesterarthur", "coolidge", "fillmore", "franklinpierce",
-      "garfield", "harrison", "hayes", "jamesbuchanan", "jamesgarfield", "johnquincyadams", "johntyler", "martinvanburen", "mckinley", "millardfillmore",
-      "pierce", "rutherfordbhayes", "taylor", "tyler", "vanburen", "williamhenryharrison", "williammckinley", "zacharytaylor"
+      "arthur", "benharrison", "benjaminharrison", "buchanan", "fillmore", "franklinpierce", "garfield", "grover", "grovercleveland", "harding",
+      "hayes", "jamesabramgarfield", "jamesagarfield", "jamesbuchanan", "jamesgarfield", "jameskpolk", "johntyler", "pierce", "rutherford", "rutherfordbhayes",
+      "rutherfordhayes", "stephengrovercleveland", "taylor", "tyler", "vanburen", "warrengharding", "warrenharding", "williamharrison", "williamhenryharrison", "williammckinley"
     ]
   ],
   // Name a superhero
   22: [
     [
-      "batman", "captainamerica", "flash", "hulk", "ironman", "spiderman", "superman", "thor", "wonderwoman"
+      "americachavez", "batman", "blackpanther", "captainamerica", "deadpool", "flash", "hulk", "ironman", "spiderman", "superman",
+      "thor", "wolverine", "wonderwoman"
     ],
     [
-      "antman", "deadpool"
+      "animalman", "antman", "aquaman", "batwoman", "blackwidow", "bluemarvel", "captainmarvel", "doctorstrange", "elastigirl", "frozone",
+      "greenlantern", "hawkeye", "humantorch", "missmartian", "mrfantastic", "mrincredible", "powergirl", "redhood", "redrobin", "robin",
+      "spoiler", "steel", "storm", "sunspot", "superboy", "thething", "vision", "wasp"
     ],
     [
-      "aquaman", "batgirl", "batwoman", "blackpanther", "blackwidow", "captainmarvel", "cyclops", "doctorstrange", "elastigirl", "falcon",
-      "frozone", "gambit", "greenlantern", "groot", "hawkeye", "humantorch", "invincible", "kamalakhan", "mrfantastic", "mrincredible",
-      "msmarvel", "punisher", "redhood", "redrobin", "robin", "rocket", "rogue", "scarletwitch", "shangchi", "shazam",
-      "starlord", "storm", "superboy", "supergirl", "thething", "vision", "wasp", "wolverine"
+      "batgirl", "beastboy", "cloak", "cyclops", "dagger", "daredevil", "falcon", "firestar", "gambit", "ghostrider",
+      "globherman", "groot", "hellboy", "hellcat", "hulkling", "invincible", "justice", "kamalakhan", "kamenrider", "kazar",
+      "mockingbird", "moongirl", "namorita", "nightthrasher", "nightwing", "patriot", "photon", "prodigy", "punisher", "quasar",
+      "raven", "rescue", "rocket", "rogue", "sailormoon", "scarletwitch", "shangchi", "shannatheshedevil", "shazam", "spawn",
+      "speed", "speedball", "starfire", "starlord", "stature", "supergirl", "tokusatsuheroes", "ultraman", "usagent", "warmachine",
+      "whitetiger", "wiccan"
     ],
     [
-      "americachavez", "beastboy", "blackcanary", "blade", "bluebeetle", "boostergold", "cyborg", "daredevil", "doctorfate", "ghostrider",
-      "greenarrow", "hellboy", "ironfist", "jessicajones", "kamenrider", "lukecage", "missmartian", "moonknight", "nightwing", "plasticman",
-      "powergirl", "raven", "sailormoon", "silversurfer", "spawn", "starfire", "steel", "sunspot", "ultraman", "zatanna"
+      "alanscott", "atom", "atomsmasher", "blackcanary", "blade", "bluebeetle", "bluedevil", "boostergold", "cable", "captainvietnam",
+      "colossus", "cyborg", "cyclone", "damage", "deadman", "doctorfate", "doctormidnite", "domino", "elektra", "elongatedman",
+      "firestorm", "greenarrow", "havok", "hawkman", "hourman", "iceman", "icon", "ironfist", "ironheart", "jaimereyes",
+      "jaygarrick", "jessequick", "jessicajones", "jubilee", "krrish", "libertybelle", "lukecage", "metamorpho", "milesmorales", "moonknight",
+      "msmarvel", "namor", "nightcrawler", "nova", "obsidian", "phantomstranger", "plasticman", "psylocke", "ragman", "raypalmer",
+      "ryanchoi", "shaktimaan", "silversurfer", "spidergwen", "squirrelgirl", "starman", "staticshock", "swampthing", "tedkord", "wildcat",
+      "zatanna"
     ]
   ],
   // Name a Disney movie
   23: [
     [
-      "aladdin", "bambi", "beautyandthebeast", "cinderella", "dumbo", "frozen", "moana", "thelionking"
+      "aladdin", "bambi", "beautyandthebeast", "cinderella", "dumbo", "findingnemo", "frozen", "littlemermaid", "moana", "pinocchio",
+      "tarzan", "thelionking", "thelittlemermaid", "toystory", "up"
     ],
     [
-      "atlantis", "treasureplanet"
+      "coco", "encanto", "hercules", "liloandstitch", "mulan", "pocahontas", "tangled"
     ],
     [
-      "101dalmatians", "aliceinwonderland", "brave", "cars", "coco", "encanto", "fantasia", "findingnemo", "hercules", "incredibles",
-      "insideout", "junglebook", "ladyandthetramp", "liloandstitch", "littlemermaid", "luca", "monstersinc", "mulan", "peterpan", "pinocchio",
-      "pocahontas", "ratatouille", "raya", "robinhood", "sleepingbeauty", "snowwhite", "soul", "tangled", "tarzan", "theincredibles",
-      "thejunglebook", "thelittlemermaid", "toystory", "turningred", "up", "walle", "wish", "zootopia"
+      "101dalmatians", "aliceinwonderland", "bighero6", "bolt", "brave", "brotherbear", "cars", "fantasia", "hunchbackofnotredame", "incredibles",
+      "insideout", "junglebook", "ladyandthetramp", "luca", "monstersinc", "peterpan", "ratatouille", "raya", "sleepingbeauty", "snowwhite",
+      "soul", "theincredibles", "thejunglebook", "turningred", "walle", "wish", "wreckitralph", "zootopia"
     ],
     [
-      "aristocats", "bighero6", "blackcauldron", "bolt", "brotherbear", "emperorsnewgroove", "foxandthehound", "greatmousedetective", "homeontherange", "hunchbackofnotredame",
-      "meettherobinsons", "oliverandcompany", "wreckitralph"
+      "aristocats", "atlantis", "blackcauldron", "chickenlittle", "emperorsnewgroove", "foxandthehound", "greatmousedetective", "homeontherange", "robinhood", "swordinthestone",
+      "treasureplanet"
     ]
   ],
   // Name an app or website
   24: [
     [
-      "amazon", "facebook", "google", "instagram", "netflix", "snapchat", "spotify", "tiktok", "twitter", "youtube"
+      "amazon", "applemaps", "canva", "capcut", "chatgpt", "discord", "dropbox", "excel", "facebook", "facetime",
+      "gmail", "google", "googledocs", "googledrive", "googlephotos", "googlesheets", "googleslides", "googletranslate", "imessage", "instagram",
+      "microsoftword", "netflix", "notion", "onedrive", "outlook", "powerpoint", "reddit", "snapchat", "spotify", "teams",
+      "tiktok", "twitter", "viu", "weatherchannel", "whatsapp", "wikipedia", "youtube"
     ],
     [
-      "discord", "reddit"
+      "alltrails", "archiveorg", "asana", "bitbucket", "brainly", "calm", "coursera", "desmos", "duolingo", "edx",
+      "evernote", "figma", "fitbit", "forest", "geogebra", "github", "gitlab", "goodreads", "headspace", "imdb",
+      "jira", "khanacademy", "komoot", "linkedin", "metacritic", "miro", "mondaycom", "myfitnesspal", "obsidian", "photomath",
+      "pinterest", "projectgutenberg", "quizlet", "roblox", "rottentomatoes", "stackoverflow", "strava", "telegram", "ticktick", "todoist",
+      "trello", "udemy", "wolframalpha", "zoom"
     ],
     [
-      "airbnb", "applemaps", "applemusic", "bereal", "bumble", "canva", "capcut", "chatgpt", "doordash", "duolingo",
-      "ebay", "etsy", "excel", "facetime", "gmail", "googledocs", "googledrive", "googlemaps", "googlephotos", "googlesheets",
-      "googleslides", "googletranslate", "hinge", "imessage", "linkedin", "lyft", "messenger", "microsoftword", "myspace", "outlook",
-      "paypal", "peacock", "pinterest", "powerpoint", "quizlet", "roblox", "shazam", "soundcloud", "steam", "tinder",
-      "tumblr", "uber", "venmo", "vine", "vsco", "weatherchannel", "whatsapp", "wikipedia", "zoom"
+      "advertsie", "airbnb", "anpostapp", "applemusic", "arxiv", "baemin", "baidu", "boardsie", "bookingcom", "breakingnewsie",
+      "bubbleforjypnation", "bugsmusic", "bumble", "careem", "citymapper", "codecademy", "codepen", "codewars", "coupang", "coupangeats",
+      "daftie", "daum", "deliveroo", "devpost", "disneyplus", "donedeal", "doordash", "ebay", "etsy", "exercism",
+      "expedia", "flightradar24", "freecodecamp", "gasbuddy", "geniemusic", "geocaching", "gojek", "googlemaps", "grab", "grubhub",
+      "hackernews", "hackerrank", "hinge", "hotstar", "hulu", "imo", "imomessenger", "instacart", "iqiyi", "jiocinema",
+      "joara", "jsfiddle", "justeat", "kakao", "kakaomap", "kakaopay", "kakaot", "karrot", "kayak", "leaptopup",
+      "leetcode", "linemanga", "lyft", "melon", "mercadolibre", "messenger", "meteireannapp", "moovit", "munpia", "musinsa",
+      "myhomeie", "nate", "naver", "naverblog", "navercafe", "navermap", "olx", "openstreetmap", "opentable", "papago",
+      "paypal", "peacock", "producthunt", "rakuten", "replit", "resy", "ridi", "rome2rio", "rteplayer", "semanticscholar",
+      "shazam", "signal", "skyscanner", "slack", "snow", "soundcloud", "steam", "storyful", "thejournalie", "tinder",
+      "toss", "transit", "tripadvisor", "tumblr", "tving", "twitch", "uber", "venmo", "ventusky", "vlive",
+      "w3schools", "watcha", "wavve", "wechat", "weverse", "windy", "worldmapper", "yandex", "yogiyo", "zee5",
+      "zepeto"
     ],
     [
-      "baidu", "bandcamp", "clubhouse", "coursera", "crunchyroll", "desmos", "disneyplus", "dropbox", "figma", "geogebra",
-      "github", "gojek", "goodreads", "grab", "hulu", "itchio", "kakao", "khanacademy", "letterboxd", "mercadolibre",
-      "naver", "notion", "onedrive", "parler", "photomath", "rakuten", "signal", "slack", "stackoverflow", "teams",
-      "telegram", "trello", "twitch", "wechat", "yandex"
+      "anghami", "antennapod", "bandcamp", "bandlab", "bereal", "bilibili", "bluesky", "boardgamearena", "boomplay", "chesscom",
+      "clubhouse", "crunchyroll", "dailymotion", "deezer", "diaspora", "digg", "douyin", "dstv", "flickr", "foundryvtt",
+      "friendica", "friendster", "gab", "gamejolt", "hoopla", "imslp", "itchio", "jiosaavn", "kakaotalk", "kbin",
+      "kik", "letterboxd", "libby", "lichess", "line", "mastodon", "moddb", "musescore", "mxplayer", "myspace",
+      "nexusmods", "niconico", "overcast", "parler", "peertube", "periscope", "pixelfed", "pocketcasts", "raindropio", "roll20",
+      "rumble", "showmax", "storygraph", "tabletopia", "threads", "ultimateguitar", "viber", "vimeo", "vine", "vk",
+      "vsco", "weibo", "writefreely", "wynk", "yikyak", "youku"
     ]
   ],
   // Name a candy
   25: [
     [
-      "hersheybar", "hersheysbar", "hersheyskisses", "jellybeans", "kitkat", "lollipop", "mandms", "reeses", "reesespeanutbuttercup", "skittles",
-      "snickers", "starburst", "twix"
+      "botanricecandy", "hersheys", "jellybeans", "jollyrancher", "kitkat", "koalasmarch", "lollipop", "mandms", "nerds", "reeses",
+      "skittles", "snickers", "starburst", "twix", "whiterabbitcandy"
     ],
     [
-      "jollyrancher", "nerds"
+      "airheads", "butterfinger", "dovechocolate", "gummybears", "milkyway", "sourpatchkids", "tootsieroll"
     ],
     [
-      "airheads", "airheadsxtremes", "babybottlepop", "butterfinger", "candycorn", "candynecklace", "chocolatebar", "crunchbar", "dots", "dovebar",
-      "gobstopper", "gummybears", "gummyworms", "heathbar", "hersheys", "hottamales", "jawbreaker", "juniormints", "laffytaffy", "licorice",
-      "lifesavers", "mikeandike", "milkduds", "milkyway", "nerdsgummyclusters", "nerdsrope", "payday", "pez", "poprocks", "pushpop",
-      "redvines", "reesespieces", "ringpop", "rockcandy", "rolo", "smarties", "sourpatchkids", "swedishfish", "sweettarts", "tootsiepop",
-      "tootsieroll", "twizzlers", "warheads"
+      "100grand", "3musketeers", "abcchocolate", "aftereight", "airheadsxtremes", "almondjoy", "altoids", "andesmints", "apollochocolate", "atomicfireball",
+      "babybottlepop", "babyruth", "baklava", "bigleaguechew", "blacklicorice", "blowpop", "breathsavers", "brittle", "bubblegum", "bubblicious",
+      "butterscotch", "butterscotchdiscs", "cajeta", "candybuttons", "candycane", "candycigarettes", "candycorn", "candynecklace", "caramel", "certs",
+      "chikki", "chocolatebar", "chocopie", "cinnamonbears", "circuspeanuts", "cottoncandy", "crunchbar", "datecandy", "dots", "doublemint",
+      "dovebar", "dulcedelechecandy", "dumdums", "everlastinggobstopper", "fudge", "fundip", "ghanachocolate", "gobstoppers", "goobers", "gulabjamun",
+      "gummyworms", "hadjibeyturkishdelight", "halva", "heathbar", "hersheybar", "hersheysbar", "hersheyskisses", "hottamales", "hubbabubba", "icebreakers",
+      "jalebi", "jawbreaker", "juicyfruit", "jujubees", "jujubes", "juniormints", "kopiko", "laffytaffy", "licorice", "lifesavers",
+      "lokum", "malangcow", "mars", "marshmallow", "meijichocolate", "mentos", "mikeandike", "milkduds", "mounds", "mychew",
+      "nerdsgummyclusters", "nerdsrope", "nougat", "nowandlater", "orbitz", "payday", "peanutbrittle", "peanutmms", "peeps", "peppermint",
+      "peppermintpatty", "pez", "pixiestix", "pixystix", "poprocks", "pushpop", "raisinets", "redvines", "reesespeanutbuttercup", "reesespeanutbuttercups",
+      "reesespieces", "ringpop", "rockcandy", "rolo", "runts", "saltwatertaffy", "sesamesnaps", "skorbar", "smarties", "snocaps",
+      "swedishfish", "sweetarts", "sweettarts", "taffy", "tamarindcandy", "thinmints", "tictac", "toffee", "tootsiepop", "trident",
+      "twizzlers", "warheads", "waxlips", "werthers", "whiterabbit", "whoppers", "wrigleys", "yorkpeppermintpatty"
     ],
     [
-      "100grand", "3musketeers", "almondjoy", "babyruth", "bitohoney", "charlestonchew", "dovechocolate", "hichew", "koalasmarch", "kopiko",
-      "mounds", "neccowafers", "peeps", "pocky", "raisinets", "skorbar", "werthers", "whiterabbit", "whiterabbitcandy", "whoppers"
+      "aero", "aerobar", "aniseedballs", "bonbon", "bounty", "cadbury", "cadburycremeegg", "cadburydairymilk", "cajetalollipop", "caramello",
+      "cherryheads", "cherryripe", "chupachups", "cremeegg", "crunch", "crunchie", "curlywurly", "dairymilk", "dasik", "delarosa",
+      "dragee", "ferrerorocher", "flake", "fruitpastilles", "galaxy", "gangjeong", "ghirardelli", "gobstopper", "godiva", "haribo",
+      "heath", "hichew", "hodugwaja", "honeybutterchips", "humbugs", "jellybabies", "kinder", "kinderbueno", "kinderegg", "kinderjoy",
+      "kindersurprise", "kkwabaegi", "krackel", "lemonheads", "lindor", "lindt", "liquoriceallsorts", "maltesers", "marsbar", "marzipan",
+      "mazapan", "meiji", "mrgoodbar", "nestlecrunch", "ohhenry", "pannedalmonds", "patedefruit", "peardrops", "pepero", "pocky",
+      "praline", "pulparindo", "redhots", "sherbetlemons", "skor", "sourbelts", "sourgummyworms", "sourworms", "timtam", "toblerone",
+      "toxicwaste", "trolli", "tunnocks", "tunnocksteacake", "turkishdelight", "violetcrumble", "winegums", "wispa", "yakgwa", "yeot",
+      "yeotgangjeong", "yorkie", "yugwa"
     ]
   ],
   // Name a fast food restaurant
   26: [
     [
-      "burgerking", "chickfila", "mcdonalds", "subway", "tacobell", "wendys"
+      "burgerking", "chickfila", "dominos", "dunkin", "kentuckyfriedchicken", "mcdonalds", "pizzahut", "starbucks", "subway", "tacobell",
+      "wendys"
     ],
     [
-      "innout", "raisingcanes"
+      "5guys", "chipotle", "firehouse", "fiveguys", "innout", "pandaexpress", "popeyes", "quiznos", "shakeshack", "sonic"
     ],
     [
-      "5guys", "arbys", "buffalowildwings", "canes", "caneschicken", "cava", "chipotle", "churchschicken", "cookout", "dairyqueen",
-      "dominos", "dunkin", "dunkindonuts", "firehouse", "firehousesubs", "fiveguys", "freddysfrozencustard", "innoutburger", "jackinthebox", "kentuckyfriedchicken",
-      "krispykreme", "littlecaesars", "moes", "moessouthwestgrill", "noodlesandcompany", "pandaexpress", "panera", "panerabread", "papajohns", "pizzahut",
-      "popeyes", "portillos", "potbelly", "qdoba", "shakeshack", "sheetz", "sonic", "starbucks", "sweetgreen", "tacojohns",
-      "timhortons", "wawa", "whataburger", "whichwich"
+      "abrakebabra", "apachepizza", "arbys", "aubonpain", "auntieannes", "baskinrobbins", "blazepizza", "blimpie", "bojangleschicken", "bonchon",
+      "bongoussebapburger", "boojum", "bostonmarket", "brueggers", "buffalowildwings", "camilethai", "canes", "caneschicken", "carlsjr", "carvel",
+      "cava", "checkers", "cheogajipchicken", "churchschicken", "cicis", "cinnabon", "cocoichibanya", "coldstone", "cookout", "culvers",
+      "dairyqueen", "deltaco", "dunkindonuts", "eddierockets", "eggdrop", "einsteinbros", "elpolloloco", "fazolis", "firehousesubs", "fourstarpizza",
+      "freddysfrozencustard", "godfatherspizza", "goldenchick", "goldencorral", "goldstarchili", "hansot", "hardees", "hillbillysfamilyrestaurants", "hungryhowies", "hungrylion",
+      "innoutburger", "isaactoast", "itsu", "jackinthebox", "jambajuice", "jawstteokbokki", "jerseymikes", "jetspizza", "jimmyjohns", "johnnyrockets",
+      "krispykreme", "krystal", "leon", "littlecaesars", "marcos", "marcospizza", "modpizza", "moes", "moessouthwestgrill", "nobrandburger",
+      "noodlesandcompany", "orangejulius", "panera", "panerabread", "papajohns", "papamurphys", "peiwei", "pelicanachicken", "pfchangs", "pieology",
+      "pjscoffee", "pollocampero", "portillos", "potbelly", "pretamanger", "qdoba", "raisingcanes", "ritas", "roundtablepizza", "runza",
+      "sbarropizza", "schlotzskys", "sheetz", "sinjeontteokbokki", "skylinechili", "smoothieking", "sukiya", "supermacs", "sweetgreen", "tacojohns",
+      "tgifridays", "timhortons", "tropicalsmoothie", "wasabi", "wawa", "wetzelspretzels", "whataburger", "whichwich", "whitecastle", "wingstop",
+      "yoshinoya", "yupdduk", "zaxbys"
     ],
     [
-      "blimpie", "bojangles", "bonchon", "carlsjr", "checkers", "cocoichibanya", "culvers", "deltaco", "elpolloloco", "hardees",
-      "jerseymikes", "jimmyjohns", "jollibee", "longjohnsilvers", "pjscoffee", "pollocampero", "quiznos", "rallys", "steaknshake", "whitecastle",
-      "wingstop", "yoshinoya", "zaxbys"
+      "aandw", "andysfrozencustard", "aw", "backyardburgers", "bbqchicken", "beefys", "bhc", "bigboy", "bobsburgers", "bojangles",
+      "braums", "bucees", "burgerkingkorea", "captaind", "captainds", "chatime", "chickenexpress", "chowking", "churchs", "cicispizza",
+      "crackerbarrel", "dennys", "dennysjapan", "dintaifung", "fatburger", "firstkitchen", "freddys", "freshnessburger", "fuddruckers", "godfathers",
+      "gongcha", "goobne", "gotoking", "greenwich", "greggs", "gusto", "gyukaku", "habitburger", "haidilao", "hamazushi",
+      "hanamaruudon", "harveys", "hidakaya", "huddlehouse", "ichiran", "ihop", "ippudo", "jacks", "koi", "krystalburgers",
+      "kurasushi", "kyochon", "longjohnsilvers", "lotteriajapan", "maidrite", "manginasal", "manginaw", "marrybrown", "marugameseimen", "matsuya",
+      "maxs", "mcdonaldskorea", "momstouch", "nandos", "nathans", "nathansfamous", "nenechicken", "oldchangkee", "ootoya", "parisbaguette",
+      "pelicana", "pepperlunch", "pollotropical", "pret", "rallys", "redribbon", "ringerhut", "royalhost", "saizeriya", "sbarro",
+      "smashburger", "sonicdrivein", "steaknshake", "sushiro", "swisschalet", "tacobueno", "tacocabana", "tacotime", "tenya", "teriyakimadness",
+      "texaschicken", "tigersugar", "touslesjours", "tubbys", "wafflehouse", "whataburgerjr", "wimpy", "zippys"
     ]
   ],
   // Name a Pokemon
   27: [
     [
-      "bulbasaur", "charizard", "charmander", "eevee", "pikachu", "squirtle"
+      "arbok", "beedrill", "bellsprout", "bulbasaur", "butterfree", "charizard", "charmander", "clefable", "clefairy", "cloyster",
+      "dewgong", "diglett", "dodrio", "doduo", "dragonair", "drowzee", "dugtrio", "eevee", "ekans", "electabuzz",
+      "electrode", "exeggcute", "exeggutor", "farfetchd", "gloom", "golbat", "goldeen", "golduck", "golem", "graveler",
+      "grimer", "hitmonchan", "hitmonlee", "horsea", "hypno", "jigglypuff", "jynx", "kabutops", "kadabra", "kakuna",
+      "kangaskhan", "kingler", "krabby", "lickitung", "machoke", "magmar", "magneton", "mankey", "meowth", "metapod",
+      "mewtwo", "mrmime", "muk", "omastar", "paras", "parasect", "persian", "pidgeot", "pidgeotto", "pikachu",
+      "pinsir", "poliwag", "poliwhirl", "poliwrath", "primeape", "rapidash", "raticate", "rhydon", "sandshrew", "sandslash",
+      "seadra", "seaking", "seel", "shellder", "slowbro", "snorlax", "squirtle", "starmie", "staryu", "tangela",
+      "tauros", "tentacool", "tentacruel", "venomoth", "venonat", "victreebel", "vileplume", "voltorb", "weepinbell", "weezing",
+      "wigglytuff"
     ],
     [
-      "ditto", "magikarp", "mewtwo", "snorlax"
+      "absol", "aggron", "altaria", "ampharos", "aron", "azumarill", "bagon", "banette", "bayleef", "beldum",
+      "blastoise", "blaziken", "braixen", "breloom", "brionne", "buizel", "buneary", "camerupt", "carvanha", "charmeleon",
+      "chesnaught", "chespin", "chikorita", "chimchar", "cinderace", "combee", "combusken", "crocalor", "croconaw", "cyndaquil",
+      "dartrix", "delphox", "dewott", "ditto", "dragonite", "drizzile", "dusclops", "dusknoir", "duskull", "electivire",
+      "emboar", "empoleon", "espeon", "feebas", "fennekin", "feraligatr", "flaaffy", "floatzel", "floragato", "flygon",
+      "froakie", "frogadier", "froslass", "fuecoco", "gabite", "gallade", "garchomp", "gengar", "gible", "glalie",
+      "gliscor", "greninja", "grookey", "grotle", "groudon", "grovyle", "gyarados", "hariyama", "heracross", "houndoom",
+      "houndour", "infernape", "inteleon", "ivysaur", "kingdra", "kirlia", "kyogre", "lairon", "larvitar", "latias",
+      "latios", "leafeon", "litten", "lopunny", "lucario", "luxio", "luxray", "magikarp", "magmortar", "makuhita",
+      "mamoswine", "mareep", "marill", "marshtomp", "mawile", "medicham", "meganium", "meowscarada", "metagross", "metang",
+      "mew", "milotic", "monferno", "mudkip", "numel", "oshawott", "pignite", "piplup", "popplio", "prinplup",
+      "psyduck", "pupitar", "quagsire", "quaquaval", "quaxly", "quaxwell", "quilava", "quilladin", "raboot", "raichu",
+      "ralts", "regice", "regirock", "registeel", "rillaboom", "riolu", "roselia", "roserade", "rotom", "rowlet",
+      "sableye", "salamence", "samurott", "sceptile", "scizor", "scorbunny", "serperior", "servine", "sharpedo", "shelgon",
+      "shinx", "shroomish", "shuppet", "skarmory", "skeledirge", "slaking", "slakoth", "sneasel", "snivy", "snorunt",
+      "sobble", "spiritomb", "sprigatito", "staraptor", "steelix", "sudowoodo", "swablu", "swampert", "tepig", "thwackey",
+      "togekiss", "torchic", "torkoal", "torracat", "torterra", "totodile", "trapinch", "treecko", "turtwig", "typhlosion",
+      "tyranitar", "umbreon", "venusaur", "vespiquen", "vibrava", "vigoroth", "wailmer", "wailord", "wartortle", "weavile",
+      "wooper"
     ],
     [
-      "abra", "arcanine", "blastoise", "caterpie", "charmeleon", "decidueye", "dragonite", "dratini", "eelektross", "espeon",
-      "flareon", "fuecoco", "garchomp", "gardevoir", "gastly", "gengar", "glaceon", "greninja", "grookey", "growlithe",
-      "gyarados", "haunter", "hooh", "incineroar", "ivysaur", "jigglypuff", "jolteon", "leafeon", "litten", "lucario",
-      "lugia", "lunala", "machop", "magnemite", "marowak", "meowth", "mew", "mimikyu", "necrozma", "ninetales",
-      "oddish", "pidgey", "popplio", "porygon", "primarina", "psyduck", "quaxly", "raichu", "rattata", "rhyhorn",
-      "rowlet", "scorbunny", "slowpoke", "sobble", "solgaleo", "sprigatito", "sylveon", "togepi", "umbreon", "vaporeon",
-      "venusaur", "vulpix", "wartortle", "weedle", "zubat", "zygarde"
+      "abomasnow", "abra", "aerodactyl", "aipom", "alakazam", "ambipom", "anorith", "arcanine", "arceus", "ariados",
+      "armaldo", "articuno", "azelf", "azurill", "baltoy", "barboach", "bastiodon", "beautifly", "bellossom", "bibarel",
+      "bidoof", "blissey", "bonsly", "bronzong", "bronzor", "budew", "burmy", "cacnea", "cacturne", "carnivine",
+      "cascoon", "castform", "caterpie", "chansey", "chatot", "cherrim", "cherubi", "chimecho", "chinchou", "chingling",
+      "clamperl", "claydol", "cleffa", "corphish", "corsola", "cradily", "cranidos", "crawdaunt", "cresselia", "croagunk",
+      "crobat", "cubone", "decidueye", "delcatty", "delibird", "donphan", "drapion", "dratini", "drifblim", "drifloon",
+      "dunsparce", "dustox", "elekid", "entei", "exploud", "flareon", "forretress", "furret", "gardevoir", "gastly",
+      "gastrodon", "geodude", "girafarig", "glaceon", "glameow", "gorebyss", "granbull", "growlithe", "grumpig", "gulpin",
+      "happiny", "haunter", "heatran", "hippopotas", "hippowdon", "hitmontop", "honchkrow", "hooh", "hoothoot", "hoppip",
+      "huntail", "igglybuff", "illumise", "incineroar", "jolteon", "jumpluff", "kabuto", "kecleon", "koffing", "kricketot",
+      "kricketune", "lanturn", "lapras", "ledian", "ledyba", "lickilicky", "lileep", "linoone", "lombre", "lotad",
+      "loudred", "ludicolo", "lugia", "lunatone", "luvdisc", "machamp", "machop", "magby", "magcargo", "magnemite",
+      "mantine", "mantyke", "marowak", "masquerain", "meditite", "mesprit", "mightyena", "miltank", "mimejr", "mimikyu",
+      "minun", "misdreavus", "mismagius", "moltres", "mothim", "murkrow", "natu", "nincada", "ninetales", "ninjask",
+      "noctowl", "nosepass", "nuzleaf", "octillery", "oddish", "omanyte", "onix", "pachirisu", "pelipper", "phanpy",
+      "phione", "pichu", "pidgey", "piloswine", "pineco", "plusle", "ponyta", "poochyena", "porygon", "porygon2",
+      "porygonz", "primarina", "probopass", "purugly", "qwilfish", "raikou", "rampardos", "rattata", "rayquaza", "regigigas",
+      "relicanth", "remoraid", "rhyhorn", "rhyperior", "scyther", "sealeo", "seedot", "sentret", "seviper", "shedinja",
+      "shellos", "shieldon", "shiftry", "shuckle", "silcoon", "skiploom", "skitty", "skorupi", "skuntank", "slowpoke",
+      "slugma", "smeargle", "smoochum", "snover", "snubbull", "solrock", "spheal", "spinarak", "spinda", "spoink",
+      "stantler", "staravia", "starly", "stunky", "suicune", "sunflora", "sunkern", "surskit", "swalot", "swellow",
+      "swinub", "sylveon", "taillow", "tangrowth", "teddiursa", "togepi", "toxicroak", "tropius", "tyrogue", "unown",
+      "ursaring", "uxie", "vaporeon", "volbeat", "vulpix", "walrein", "weedle", "whiscash", "whismur", "wingull",
+      "wobbuffet", "wormadam", "wurmple", "wynaut", "xatu", "yanma", "yanmega", "zangoose", "zapdos", "zigzagoon",
+      "zubat"
     ],
     [
-      "aerodactyl", "alakazam", "arbok", "arceus", "articuno", "beedrill", "bellsprout", "butterfree", "celebi", "chansey",
-      "chespin", "chikorita", "chimchar", "clefable", "clefairy", "cloyster", "cubone", "cyndaquil", "dewgong", "dialga",
-      "diglett", "dodrio", "doduo", "dragonair", "drowzee", "dugtrio", "ekans", "electabuzz", "electrode", "exeggcute",
-      "exeggutor", "farfetchd", "fennekin", "froakie", "geodude", "giratina", "gloom", "golbat", "goldeen", "golduck",
-      "golem", "graveler", "grimer", "groudon", "hitmonchan", "hitmonlee", "horsea", "hypno", "jirachi", "jynx",
-      "kabuto", "kabutops", "kadabra", "kakuna", "kangaskhan", "kingler", "koffing", "krabby", "kyogre", "kyurem",
-      "lapras", "lickitung", "machamp", "machoke", "magmar", "magneton", "mankey", "metapod", "moltres", "mrmime",
-      "mudkip", "muk", "omanyte", "omastar", "onix", "oshawott", "palkia", "paras", "parasect", "persian",
-      "pidgeot", "pidgeotto", "pinsir", "piplup", "poliwag", "poliwhirl", "poliwrath", "ponyta", "primeape", "rapidash",
-      "raticate", "rayquaza", "reshiram", "rhydon", "sandshrew", "sandslash", "scyther", "seadra", "seaking", "seel",
-      "shellder", "slowbro", "snivy", "starmie", "staryu", "tangela", "tauros", "tentacool", "tentacruel", "tepig",
-      "torchic", "totodile", "treecko", "turtwig", "venomoth", "venonat", "victreebel", "vileplume", "voltorb", "weepinbell",
-      "weezing", "wigglytuff", "zapdos", "zekrom"
+      "accelgor", "amoonguss", "archen", "archeops", "audino", "axew", "beartic", "bisharp", "blitzle", "boldore",
+      "bouffalant", "braviary", "carracosta", "celebi", "chandelure", "cinccino", "cobalion", "cofagrigus", "conkeldurr", "cottonee",
+      "crustle", "cubchoo", "darkrai", "darmanitan", "darumaka", "deerling", "deino", "deoxys", "dialga", "drilbur",
+      "druddigon", "ducklett", "duosion", "dwebble", "eelektrik", "eelektross", "emolga", "escavalier", "eternatus", "excadrill",
+      "ferroseed", "ferrothorn", "foongus", "fraxure", "frillish", "galvantula", "garbodor", "genesect", "gigalith", "giratina",
+      "golett", "golurk", "gothita", "gothitelle", "gothorita", "gurdurr", "haxorus", "herdier", "hydreigon", "jellicent",
+      "jirachi", "joltik", "karrablast", "keldeo", "klang", "klink", "klinklang", "koraidon", "krokorok", "krookodile",
+      "kyurem", "lampent", "landorus", "larvesta", "leavanny", "liepard", "lilligant", "lillipup", "litwick", "lunala",
+      "lycanroc", "manaphy", "mandibuzz", "meloetta", "mienfoo", "mienshao", "minccino", "miraidon", "munna", "musharna",
+      "necrozma", "palkia", "palpitoad", "panpour", "pansage", "pansear", "patrat", "pawniard", "petilil", "pidove",
+      "purrloin", "reshiram", "reuniclus", "roggenrola", "rufflet", "sandile", "sawk", "sawsbuck", "scolipede", "scrafty",
+      "scraggy", "seismitoad", "sewaddle", "shaymin", "shelmet", "sigilyph", "simipour", "simisage", "simisear", "solgaleo",
+      "solosis", "stoutland", "swadloon", "swanna", "swoobat", "terrakion", "throh", "thundurus", "timburr", "tirtouga",
+      "tornadus", "tranquill", "trubbish", "tympole", "tynamo", "unfezant", "vanillish", "vanillite", "vanilluxe", "venipede",
+      "victini", "virizion", "volcarona", "vullaby", "watchog", "whimsicott", "whirlipede", "woobat", "xerneas", "yamask",
+      "yveltal", "zacian", "zamazenta", "zebstrika", "zekrom", "zoroark", "zorua", "zweilous", "zygarde"
     ]
   ],
   // Name a video game
   28: [
     [
-      "amongus", "callofduty", "fortnite", "gta", "mario", "minecraft", "pokemon", "roblox", "valorant", "zelda"
+      "amongus", "animalcrossingnewhorizons", "assassinscreedshadows", "battlefield6", "borderlands4", "callofduty", "callofdutymodernwarfare", "callofdutywarzone", "deathstranding2", "donkeykongbananza",
+      "easportsfc", "eldenring", "fallguys", "fifa", "fifa23", "fortnite", "fortnitebattleroyale", "ghostofyotei", "grandtheftautov", "gta",
+      "halo", "helldivers2", "justdance", "kingdomcomedeliverance", "leagueoflegends", "lethalcompany", "maddennfl", "mario", "mariokart8", "mariokartworld",
+      "marioparty", "minecraft", "monsterhunterwilds", "nba2k", "overwatch", "pacman", "palworld", "pokemon", "pokemonblue", "pokemongo",
+      "pokemongold", "pokemonred", "pokemonscarlet", "pokemonviolet", "reddeadredemption", "reddeadredemption2", "roblox", "seaofthieves", "silenthillf", "skyrim",
+      "sonic", "splitfiction", "subnautica", "supermariowonder", "supersmashbrosultimate", "tearsofthekingdom", "tetris", "thelegendofzelda", "theouterworlds2", "valorant",
+      "wiifit", "wiisports", "zelda"
     ],
     [
-      "geometrydash", "pacman", "tetris"
+      "animalcrossing", "candycrushsaga", "linksawakening", "linktothepast", "pokemoncrystal", "pokemondiamond", "pokemonemerald", "pokemonlegendsarceus", "pokemonruby", "pokemonsapphire",
+      "pokemonsilver", "pokemonyellow", "skywardsword", "stardewvalley", "supermariobros", "supermarioodyssey", "terraria", "twilightprincess", "windwaker"
     ],
     [
-      "2048", "angrybirds", "animalcrossing", "animalcrossingnewhorizons", "apexlegends", "brawlstars", "callofdutymobile", "callofdutywarzone", "candycrushsaga", "clashofclans",
-      "clashroyale", "donkeykong", "donkeykongbananza", "dota", "easportsfc", "eldenring", "fallguys", "fallout", "fifa", "fifa23",
-      "flappybird", "fortnitebattleroyale", "freefire", "fruitninja", "grandtheftautov", "guitarhero", "halo", "justdance", "kirby", "leagueoflegends",
-      "maddennfl", "mariokart", "mariokart8", "mariokartworld", "marioparty", "mobilelegends", "nba2k", "osu", "overwatch", "palworld",
-      "pokemonblue", "pokemongo", "pokemongold", "pokemonred", "pokemonscarlet", "pokemonviolet", "pubgmobile", "reddeadredemption", "reddeadredemption2", "rocketleague",
-      "skyrim", "sonic", "splatoon", "stardewvalley", "stumbleguys", "subnautica", "subwaysurfers", "supermariobros", "supermarioodyssey", "supermariowonder",
-      "supersmashbrosultimate", "tearsofthekingdom", "templerun", "terraria", "thesims", "undertale", "wiifit", "wiisports", "wordle"
+      "2048", "8ballpool", "adventurecapitalist", "afkarena", "agario", "ageofempires", "aion", "alanwake", "alanwake2", "altosadventure",
+      "angrybirds", "animalcrossingpocketcamp", "apexlegends", "archeage", "asphalt9", "assassinscreed", "assassinscreedbrotherhood", "assassinscreedii", "assassinscreedodyssey", "assassinscreedvalhalla",
+      "asteroids", "astrobot", "auditiononline", "awayout", "baldursgate3", "battlefield", "bayonetta", "bejeweled", "bioshock", "bitlife",
+      "blackdesertonline", "blackmythwukong", "bladeandsoul", "blockblast", "bloodborne", "boombeach", "borderlands", "borderlands2", "borderlands3", "brawlhalla",
+      "brawlstars", "breathofthewild", "browndust", "burnout", "callofdutymobile", "castlevania", "celeste", "centipede", "citiesskylines", "civilization",
+      "clairobscurexpedition33", "clashmini", "clashofclans", "clashroyale", "closers", "coinmaster", "colorswitch", "commandandconquer", "contra", "control",
+      "cookieclicker", "cookierun", "cookierunkingdom", "cookierunovenbreak", "counterstrike", "crazyarcade", "crossyroad", "csrracing", "cuttherope", "cyberpunk2077",
+      "dancedancerevolution", "darksouls", "darksouls2", "darksouls3", "davethediver", "deadcells", "deadspace", "deathstranding", "destiny2", "devilmaycry",
+      "devilmaycry5", "diablo", "diabloimmortal", "djmaxrespect", "donkeykong", "doodlejump", "doom", "dota", "dota2", "dragonage",
+      "dragonballlegends", "dragonquest", "dreamleaguesoccer", "dungeonfighteronline", "eafcmobile", "egginc", "elderscrolls", "elsword", "epicseven", "eveonline",
+      "evony", "ez2onrebootr", "factorio", "fallout", "fallout3", "fallout4", "falloutnewvegas", "farcry", "farcry3", "farcry5",
+      "fategrandorder", "fifamobile", "finalfantasy", "finalfantasy14", "finalfantasy16", "finalfantasy7remake", "finalfantasyviiiremake", "fireemblemheroes", "fishdom", "flappybird",
+      "flowfree", "forza", "freefire", "frogger", "fruitninja", "gachaclub", "gachalife", "gardenscapes", "gearsofwar", "genshinimpact",
+      "geometrydash", "ghostoftsushima", "ghostrecon", "godofwar", "godofwarragnarok", "golfclash", "grandchase", "grandtheftauto", "grandtheftauto3", "grandtheftautoiv",
+      "grandtheftautosanandreas", "grandtheftautovicecity", "granturismo", "guardiantales", "guildwars2", "guitarhero", "hades", "hades2", "halflife", "halo2",
+      "halo3", "halo4", "hayday", "hearthstone", "helixjump", "hillclimbracing", "hogwartslegacy", "holeio", "hollowknight", "hollowknightsilksong",
+      "homescapes", "honkaiimpact", "honkaistarrail", "honorofkings", "horizonzerodawn", "idleminer", "ittakestwo", "jakanddaxter", "jetpackjoyride", "kartrider",
+      "kartriderdrift", "kingdomhearts", "kirby", "lanoire", "lastwar", "left4dead", "legendsofruneterra", "libraryofruina", "limbuscompany", "lineage",
+      "lineageii", "lobotomycorporation", "lordsmobile", "luigismansion", "mabinogi", "madden", "maddenmobile", "mafia", "mafia2", "magictiles",
+      "mahjong", "mariokart", "mariokarttour", "marvelsnap", "masseffect", "megabonk", "megaman", "mergedragons", "mergemansion", "metalgearsolid",
+      "metalgearsolid3", "metroid", "mobcontrol", "mobilelegends", "monsterhunter", "monsterhunterrise", "monsterhunterworld", "monsterlegends", "monumentvalley", "mortalkombat",
+      "mytalkingtom", "nba2kmobile", "needforspeed", "needforspeednolimits", "nierautomata", "nomanssky", "o2jam", "oblivion", "oldschoolrunescape", "overcooked",
+      "oxygennotincluded", "paperio", "papermario", "papersplease", "persona", "persona5", "persona5royal", "pianotiles", "planetcoaster", "plantsvszombies",
+      "pokemonmasters", "pokemonpearl", "pokemonplatinum", "pokemontcgpocket", "pokemonunite", "pong", "popthelock", "portal", "pou", "pubg",
+      "pubgmobile", "pumpitup", "quake", "ragnarokmeternallove", "ragnarokonline", "raidshadowlegends", "rainbowsixsiege", "ratchetandclank", "realracing3", "residentevil",
+      "residentevil2", "residentevil4", "residentevilvillage", "returnal", "rimworld", "riseofkingdoms", "riskofrain2", "rockband", "rocketleague", "royalmatch",
+      "runescape", "saintsrow", "sanabi", "satisfactory", "schedule1", "sekiro", "sevenknights", "silenthill", "silenthill2", "simcity",
+      "simsfreeplay", "skultheheroslayer", "slaythespire", "sleepingdogs", "slitherio", "smashbros", "solitaire", "sonicthehedgehog", "soulcalibur", "soulworker",
+      "spaceinvaders", "spiderman", "splatoon", "splintercell", "starcraft", "starfield", "stateofsurvival", "stellarblade", "streetfighter", "stumbleguys",
+      "subwaysurfers", "suddenattack", "sudoku", "summonerswar", "supermariorun", "supersmashbros", "talesofarise", "talkingtom", "teamfortress2", "tekken",
+      "templerun", "tera", "theelderscrollsonline", "thefirstdescendant", "thelastofus", "thesims", "thesimsmobile", "thewitcher", "thewitcher3", "thiswarofmine",
+      "tocaboca", "tonyhawk", "toonblast", "totalwar", "township", "treeofsavior", "twodots", "uncharted", "undertale", "vampiresurvivors",
+      "vindictus", "warframe", "warzone", "watchdogs", "whiteoutsurvival", "wildrift", "witcher3", "wordle", "wordscapes", "wordsofwonders",
+      "wordswithfriends", "worldofwarcraft", "worldofwarcraftclassic", "xcom", "zombietsunami"
     ],
     [
-      "aceattorney", "animalwell", "assassinscreedshadows", "balatro", "banjokazooie", "battlefield6", "bindingofisaac", "bioshock", "bloodborne", "borderlands4",
-      "castlevania", "celeste", "chronotrigger", "civilization", "counterstrike", "cuphead", "cyberpunk2077", "darksouls", "deadcells", "deathstranding2",
-      "diablo", "discoelysium", "doom", "dota2", "earthbound", "enterthegungeon", "factorio", "finalfantasy", "finalfantasyvii", "fireemblem",
-      "firewatch", "ghostofyotei", "hades", "halflife", "helldivers2", "hollowknight", "humanfallflat", "inscryption", "ittakestwo", "jakanddaxter",
-      "kingdomcomedeliverance", "kingdomhearts", "lethalcompany", "megaman", "metroid", "monsterhunterwilds", "outerwilds", "overcooked", "persona5", "persona5royal",
-      "portal", "ratchetandclank", "rimworld", "riskofrain2", "seaofthieves", "sekiro", "shovelknight", "silenthillf", "slaythespire", "slycooper",
-      "splitfiction", "spyro", "starcraft", "superhot", "teamfortress2", "theouterworlds2", "thestanleyparable", "unpacking", "whatremainsofedithfinch", "witcher3",
-      "worldofwarcraft"
+      "1942", "7daystodie", "999", "abzu", "aceattorney", "advancewars", "afterburner", "alchemyclassic", "alexkidd", "alteredbeast",
+      "amongusvr", "animalwell", "antichamber", "archero", "arenaofvalor", "arksurvivalevolved", "armoredcore", "ashorthike", "babaisyou", "badland",
+      "balatro", "balloonfight", "banjokazooie", "banjotooie", "batenkaitos", "battlezone", "beatsaber", "berzerk", "beyondtwosouls", "bindingofisaac",
+      "bloonstd6", "bloonstowerdefense", "bomberman", "bonk", "bosconian", "braid", "breathoffire", "bubblebobble", "burgertime", "chronocross",
+      "chronotrigger", "citizensleeper", "clucluland", "comixzone", "commando", "conker", "crashbandicoot", "crazytaxi", "cultofthelamb", "cuphead",
+      "danganronpa", "darius", "darkestdungeon", "darkpictures", "daytonausa", "dayz", "deadtrigger", "deathsdoor", "defender", "detroitbecomehuman",
+      "device6", "devilscrush", "digdug", "discoelysium", "donkeykongjr", "dontstarve", "doodlegod", "dorfromantik", "dragonslair", "drawsomething",
+      "driveahead", "duckhunt", "earthbound", "earthwormjim", "eccothedolphin", "elderscrollsonline", "elitedangerous", "enterthegungeon", "excitebike", "fantasyzone",
+      "farmville", "fearandhunger", "fez", "fifasoccer", "finalfantasyxiv", "fireemblem", "fireemblemawakening", "firewatch", "flicksoccer", "flipdiving",
+      "fruitmerge", "fruitninjahalfbrick", "ftl", "ftlfasterthanlight", "fzero", "galaga", "gauntlet", "gettingoverit", "ghostsngoblins", "ghosttrick",
+      "ghoulsnghosts", "goldenaxe", "goldeneye007", "goldensun", "gonehome", "gorillatag", "gradius", "grandia2", "greenhell", "gris",
+      "guildofdungeoneering", "gungeon", "gunstarheroes", "halflifealyx", "hangon", "harrypotterwizardsunite", "haydaypop", "headsup", "heavyrain", "hellblade",
+      "hifirush", "hitwicket", "hoteldusk", "houseofthedead", "humanfallflat", "hyperlightdrifter", "iceclimber", "idleheroes", "iffound", "illusionofgaia",
+      "ingress", "inscryption", "inside", "intothebreach", "jellydefense", "jetforcegemini", "jetpack", "jetsetradio", "jobsimulator", "journey",
+      "joust", "judgment", "jumpking", "jurassicworldalive", "katamari", "kentuckyroutezero", "kerbalspaceprogram", "kidicarus", "kingdomrush", "kirbyairride",
+      "kirbysuperstar", "legendofmana", "liesofp", "lifeforce", "lifeisstrange", "likeadragon", "limbo", "limbomobile", "littlealchemy", "littlenightmares",
+      "lostark", "lufia", "lunarlander", "machinarium", "majorasmask", "maplestory", "mappy", "marblemadness", "mariobros", "metaphorrefantazio",
+      "metroiddread", "metroidprime", "minimetro", "missilecommand", "moderncombat", "monsterhunternow", "nightinthewoods", "nightsintodreams", "noita", "norco",
+      "okami", "oriandtheblindforest", "oriandthewillofthewisps", "outerwilds", "outrun", "oxenfree", "pacman256", "paperboy", "papertoss", "parasiteeve",
+      "pathofexile", "pathologic2", "peggle", "peglin", "pentiment", "perfectcream", "perfectdark", "persona3reload", "phantasystar", "pikmin",
+      "pilotwings", "pizzatower", "plagueinc", "poleposition", "popeye", "professorlayton", "projectzomboid", "psychonauts", "punchout", "qbert",
+      "quizup", "rainworld", "rallyx", "rampage", "rayman", "realboxing", "realcricket", "recroom", "reigns", "returnoftheobradinn",
+      "riskofrain", "robotron", "rodeostampede", "roguelegacy", "rollingthunder", "rtype", "runsausagerun", "rushroyale", "ruzzle", "salamander",
+      "samusreturns", "scorehero", "secretofevermore", "secretofmana", "segarally", "shadowgun", "shenmue", "shiningforce", "shinobi", "shovelknight",
+      "skiesofarcadia", "skyforce", "slycooper", "smashbrosmelee", "songpop", "sonicdash", "sonicforces", "sonsoftheforest", "spaceharrier", "spaceteam",
+      "spelunky", "spyro", "starcitizen", "starfox", "starfox64", "stargate", "starocean", "stickmanhook", "streetsofrage", "suikagame",
+      "suikoden", "superhot", "superliminal", "supermeatboy", "supermetroid", "survivorio", "tacticsogre", "talesofsymphonia", "talesofvesperia", "telltalewalkingdead",
+      "tempest", "terranigma", "tetrisblitz", "tetrismobile", "thebindingofisaac", "thecaseofthegoldenidol", "thedarksidedetective", "thedarksidedetectiveafumbleinthedark", "thedivision", "theforest",
+      "thelittleacre", "thelongdark", "themessenger", "theroom", "thestanleyparable", "thetalosprinciple", "thewitness", "thewolfamongus", "theworldendswithyou", "threes",
+      "thunderforce", "timesplitters", "tinytower", "tinywings", "toejamandearl", "tombofthemask", "topeleven", "toweroffantasy", "triviacrack", "tron",
+      "tunic", "unpacking", "untildawn", "untitledgoosegame", "valheim", "valkyrieprofile", "vectorman", "viewtifuljoe", "virtuacop", "virtuafighter",
+      "vrchat", "warioland", "warioware", "watermelongame", "waverace", "whatremainsofedithfinch", "wildarms", "wonderboy", "wordbrain", "wordfeud",
+      "wutheringwaves", "xenoblade", "xevious", "yakuza", "yoshisisland", "yoshisstory", "ys", "zeldaocarinaoftime", "zenlesszonezero", "zeroescape",
+      "zuma"
     ]
   ],
   // Name a cheese
   29: [
     [
-      "cheddar", "creamcheese", "mozzarella", "parmesan", "swiss"
+      "cheddar", "cottagecheese", "creamcheese", "mozzarella", "parmesan", "pepperjack", "provolone", "swiss"
     ],
     [
-      "bluecheese", "goatcheese"
+      "bluecheese", "brie", "camembert", "feta", "gouda", "gruyere", "montereyjack", "ricotta"
     ],
     [
-      "agedcheddar", "american", "babybel", "brie", "camembert", "cheddarjack", "cheesecurds", "cheesewhiz", "colby", "colbyjack",
-      "cottagecheese", "feta", "freshmozzarella", "gouda", "gruyere", "mildcheddar", "montereyjack", "muenster", "pepperjack", "provolone",
-      "queso", "quesoblanco", "ricotta", "romano", "sharpcheddar", "smokedgouda", "stringcheese", "velveeta", "whitecheddar"
+      "agedcheddar", "agedgouda", "akkawi", "american", "anthotyro", "asadero", "asiago", "babybel", "bocconcini", "bra",
+      "brillatsavarin", "brynza", "cambozola", "canastra", "cancoillotte", "canestrato", "casciottadurbino", "cashelblue", "castelmagno", "chaumes",
+      "cheddarjack", "cheesecurds", "cheesewhiz", "chihuahuacheese", "ciliegine", "coalho", "colby", "colbyjack", "cornishyarg", "cotija",
+      "coulommiers", "crescenza", "danishblue", "derby", "dubliner", "edam", "emmental", "fioresardo", "fontina", "fourmedambert",
+      "freshmozzarella", "fromageblanc", "goatcheese", "gorgonzola", "granapadano", "graviera", "havarti", "idiazabal", "irishcheddar", "jarlsberg",
+      "kashkaval", "kasseri", "kefalotyri", "leerdammer", "maasdam", "manouri", "mascarpone", "mildcheddar", "minascheese", "mizithra",
+      "montasio", "morbier", "muenster", "nabulsi", "oaxaca", "ossauiraty", "paneer", "panela", "pecorinoromano", "pecorinosardo",
+      "pecorinotoscano", "piave", "pontleveque", "portsalut", "queso", "quesoblanco", "quesofresco", "requeijao", "ricottasalata", "romano",
+      "sagederby", "saintagur", "saintalbray", "saintandre", "saintnectaire", "saintpaulin", "samso", "sharpcheddar", "sirene", "smokedgouda",
+      "stinkingbishop", "stracciatella", "stringcheese", "sulguni", "toma", "tortadelcasar", "urda", "vasterbotten", "velveeta", "whitecheddar"
     ],
     [
-      "agedgouda", "asadero", "asiago", "bocconcini", "burrata", "cotija", "danishblue", "edam", "emmental", "fontina",
-      "gorgonzola", "granapadano", "halloumi", "havarti", "jarlsberg", "labneh", "manchego", "mascarpone", "munster", "oaxaca",
-      "paneer", "pecorino", "pecorinoromano", "quesofresco", "ricottasalata", "roquefort", "stilton"
+      "aaruul", "abbayedebelloc", "abbayedetamie", "abbayedetimadeuc", "abertam", "acceglio", "affidelice", "allgauer", "alpkase", "ambraditalamello",
+      "anari", "appenzeller", "ardrahan", "arseniko", "ballylisktriplerose", "bastardodelgrappa", "batzos", "beaufort", "beemster", "bergkase",
+      "beyazpeynir", "bleudebresse", "bleudetermignon", "boerenkaas", "boulettedavesnes", "boursin", "bundz", "burrata", "butterkase", "byaslag",
+      "cabecou", "cabrales", "caerphilly", "cahillsirishportercheddar", "caisnatire", "calcagno", "cambazola", "cantal", "carredelest", "carrigaline",
+      "casizolu", "casoperuto", "castelrosso", "cathare", "chaource", "chechil", "cheshire", "chevre", "chhena", "chhurpi",
+      "civil", "clonmore", "comte", "coolattincheddar", "coolea", "cooleeney", "corleggy", "cotswold", "coutances", "crozierblue",
+      "crucolo", "crutin", "danbo", "delicedebourgogne", "dolcelatte", "doublegloucester", "durrus", "epoisses", "esrom", "explorateur",
+      "faisselle", "fromagerdaffinois", "fynbo", "galbanino", "galotyri", "gaperon", "gjetost", "gorgonzolapiccante", "grana", "granopadano",
+      "gravyera", "gubbeen", "guda", "halloumi", "hegartyscheddar", "hermelin", "imeretian", "kalaadi", "kalari", "katikidomokou",
+      "kaymak", "killeengoatcheese", "knockanore", "kopanisti", "kostromskoy", "kurut", "labneh", "ladotyri", "lancashire", "langres",
+      "limburger", "liptauer", "livarot", "lor", "mahon", "majorero", "manchego", "maroilles", "metsovone", "milleens",
+      "mimolette", "montdescats", "morlaccodelgrappa", "munster", "nadughi", "niva", "oldamsterdam", "olivetcendre", "olomouckesyrecky", "padraccio",
+      "parmigianoreggiano", "pavedauge", "pecorino", "pecorinodicarmasciano", "pecorinosiciliano", "picon", "provatura", "provolonedelmonaco", "quargel", "quark",
+      "quartirololombardo", "quesodebola", "raclette", "reblec", "reblochon", "redleicester", "ricottaforte", "robiola", "rochebarron", "roncal",
+      "roquefort", "rosacamuna", "roucoulons", "rubing", "rushan", "saganaki", "salva", "sbrinz", "scamorza", "sfela",
+      "sheridans15fieldscheddar", "shropshireblue", "silter", "skyr", "stilton", "sttola", "taleggio", "teifi", "teleme", "templegall",
+      "tetedemoine", "tilsit", "tomedarles", "tomme", "tommedesavoie", "tommedesbauges", "tommedujura", "tommedurevard", "tulum", "vacherin",
+      "vacherinfribourgeois", "vacherinmontdor", "valtellinacasera", "venaco", "vieuxboulogne", "wensleydale", "wicklowban", "wicklowblue", "xynomizithra"
     ]
   ],
   // Name a dinosaur
   30: [
     [
-      "stegosaurus", "trex", "triceratops", "tyrannosaurus", "velociraptor"
+      "brachiosaurus", "brontosaurus", "pterodactyl", "stegosaurus", "trex", "triceratops", "tyrannosaurus", "velociraptor"
     ],
     [
-      "brachiosaurus", "spinosaurus"
+      "abelisaurus", "achillobator", "allosaurus", "ankylosaurus", "atrociraptor", "barosaurus", "camarasaurus", "cryolophosaurus", "dicraeosaurus", "diplodocus",
+      "edmontonia", "euoplocephalus", "kentrosaurus", "majungasaurus", "mamenchisaurus", "monolophosaurus", "nodosaurus", "parasaurolophus", "pinacosaurus", "polacanthus",
+      "rapetosaurus", "saichania", "spinosaurus"
     ],
     [
-      "allosaurus", "ankylosaurus", "brontosaurus", "dilophosaurus", "dimetrodon", "diplodocus", "gallimimus", "parasaurolophus", "plesiosaurus", "pteranodon",
-      "pterodactyl"
+      "acrocanthosaurus", "albertosaurus", "apatosaurus", "appalachiosaurus", "archaeopteryx", "argentinosaurus", "australovenator", "baryonyx", "becklespinax", "bistahieversor",
+      "carcharodontosaurus", "carnotaurus", "ceratosaurus", "compsognathus", "concavenator", "corythosaurus", "daspletosaurus", "deinonychus", "dilong", "dilophosaurus",
+      "dimetrodon", "dryptosaurus", "edmontosaurus", "eotyrannus", "fukuiraptor", "gallimimus", "giganotosaurus", "gorgosaurus", "lithronax", "maiasaura",
+      "mapusaurus", "megalosaurus", "megaraptor", "meraxes", "microraptor", "mosasaurus", "neovenator", "pachycephalosaurus", "plateosaurus", "plesiosaurus",
+      "proceratosaurus", "protoceratops", "pteranodon", "siats", "styracosaurus", "teratophoneus", "troodon", "tyrannotitan", "utahraptor"
     ],
     [
-      "albertosaurus", "apatosaurus", "archaeopteryx", "argentinosaurus", "baryonyx", "camarasaurus", "carnotaurus", "ceratosaurus", "coelophysis", "compsognathus",
-      "corythosaurus", "deinonychus", "dracorex", "dreadnoughtus", "edmontosaurus", "giganotosaurus", "iguanodon", "maiasaura", "megalosaurus", "microraptor",
-      "mosasaurus", "nigersaurus", "oviraptor", "pachycephalosaurus", "patagotitan", "plateosaurus", "protoceratops", "styracosaurus", "tarbosaurus", "therizinosaurus",
-      "troodon", "utahraptor"
+      "aeolosaurus", "alamosaurus", "alioramus", "anchisaurus", "antetonitrus", "atlasaurus", "bagualosaurus", "coelophysis", "dracorex", "dreadnoughtus",
+      "eoraptor", "gnathovorax", "guanlong", "herrerasaurus", "iguanodon", "ingentia", "irritator", "jobaria", "koreaceratops", "koreanosaurus",
+      "kosmoceratops", "ledumahadi", "lessemsaurus", "lufengosaurus", "malawisaurus", "massospondylus", "melanorosaurus", "nasutoceratops", "nigersaurus", "opisthocoelicaudia",
+      "ouranosaurus", "oviraptor", "pachyrhinosaurus", "pantydraco", "patagotitan", "regaliceratops", "saltasaurus", "saturnalia", "sauroposeidon", "shingopana",
+      "sinoceratops", "spinophorosaurus", "staurikosaurus", "suchomimus", "supersaurus", "tarbosaurus", "thecodontosaurus", "therizinosaurus", "yunnanosaurus", "yutyrannus"
     ]
   ],
   // Name a Harry Potter character
   31: [
     [
-      "draco", "dumbledore", "hagrid", "harry", "hermione", "ron", "snape", "voldemort"
+      "draco", "dumbledore", "hagrid", "harry", "hedwig", "hermione", "ron", "snape", "voldemort"
     ],
     [
-      "dobby", "sirius"
+      "dobby", "fred", "george", "ginny", "luna", "lupin", "neville", "sirius"
     ],
     [
-      "aragog", "argusfilch", "arthur", "arthurweasley", "bellatrix", "buckbeak", "cedric", "cho", "crabbe", "crookshanks",
-      "dudley", "fawkes", "filch", "fred", "fredweasley", "fudge", "george", "georgeweasley", "ginny", "goyle",
-      "grindelwald", "hedwig", "james", "lily", "lockhart", "lucius", "luna", "lupin", "mcgonagall", "molly",
-      "mollyweasley", "moody", "nagini", "narcissa", "neville", "ollivander", "percyweasley", "pettigrew", "petunia", "petuniadursley",
-      "quirrell", "scabbers", "umbridge", "vernon", "vernondursley"
+      "aragog", "argusfilch", "arthur", "bellatrix", "bill", "buckbeak", "cedric", "charlie", "cho", "crabbe",
+      "crookshanks", "dudley", "fawkes", "filch", "fleur", "fredweasley", "fudge", "gellertgrindelwald", "georgeweasley", "goyle",
+      "greyback", "grindelwald", "griphook", "james", "kingsley", "kreacher", "krum", "lily", "lockhart", "lucius",
+      "mcgonagall", "molly", "moody", "narcissa", "ollivander", "peeves", "percy", "petunia", "quirrell", "scabbers",
+      "slughorn", "tonks", "umbridge", "vernon"
     ],
     [
-      "aberforth", "ariana", "bagman", "bill", "billweasley", "binns", "charlie", "charlieweasley", "corneliusfudge", "crouch",
-      "fang", "fenrirgreyback", "filiusflitwick", "firenze", "fleur", "flitwick", "gellert", "gellertgrindelwald", "grawp", "greyback",
-      "griphook", "hooch", "kingsley", "kingsleyshacklebolt", "kreacher", "krum", "norbert", "peeves", "percy", "pince",
-      "pomfrey", "pomonasprout", "regulus", "riddle", "ritaskeeter", "scrimgeour", "shacklebolt", "skeeter", "slughorn", "sprout",
-      "sybilltrelawney", "tonks", "trelawney", "winky", "xenophilius"
+      "arthurweasley", "bagman", "bane", "billweasley", "binns", "charlieweasley", "crouch", "filiusflitwick", "firenze", "flitwick",
+      "grawp", "hooch", "mollyweasley", "nagini", "percyweasley", "pettigrew", "petuniadursley", "pince", "pomfrey", "pomonasprout",
+      "ritaskeeter", "skeeter", "sprout", "sybilltrelawney", "trelawney", "vernondursley", "winky", "xenophilius"
     ]
   ],
   // Name a type of tree
   32: [
     [
-      "birch", "maple", "oak", "palm", "pine", "willow"
+      "apple", "birch", "blackwalnut", "cedar", "copperbeech", "elm", "europeanbeech", "maple", "oak", "palm",
+      "pine", "redwood", "shagbarkhickory", "willow"
     ],
     [
-      "redwood"
+      "ash", "aspen", "beech", "cherry", "fir", "spruce", "sycamore", "walnut"
     ],
     [
-      "apple", "ash", "aspen", "beech", "blackwalnut", "bluespruce", "cedar", "cherry", "coastredwood", "coconutpalm",
-      "cottonwood", "douglasfir", "elm", "fig", "fir", "giantsequoia", "hazel", "holly", "japanesemaple", "lemon",
-      "magnolia", "mangrove", "mulberry", "olive", "orange", "paperbirch", "peachtree", "pecan", "ponderosapine", "redcedar",
-      "redmaple", "redoak", "silverbirch", "spruce", "sugarmaple", "sycamore", "walnut", "weepingwillow", "whiteoak", "whitepine",
+      "acacia", "alder", "americanbeech", "americanelm", "americansweetgum", "arborvitae", "atlanticwhitecedar", "balsamfir", "banyan", "blackspruce",
+      "blackwillow", "blueatlascedar", "bluespruce", "boxelder", "buroak", "butternut", "butternuthickory", "californiasycamore", "candlenut", "cedaroflebanon",
+      "chestnut", "chestnutoak", "chineseelm", "chinesesweetgum", "coastredwood", "concolorfir", "corkoak", "cottonwood", "cypress", "dawnredwood",
+      "dogwood", "douglasfir", "easterncottonwood", "easternhemlock", "easternredbud", "easternredcedar", "englishoak", "englishwalnut", "eucalyptus", "fig",
+      "fraserfir", "giantsequoia", "grandfir", "greenash", "hawthorn", "hazel", "hemlock", "hickory", "holly", "incensecedar",
+      "italiancypress", "jackfruittree", "japanesemaple", "japanesestewartia", "japaneseumbrellapine", "juniper", "kentuckycoffeetree", "koreanpine", "kousadogwood", "larch",
+      "lemon", "leylandcypress", "linden", "liveoak", "loblollypine", "locust", "lodgepolepine", "lombardypoplar", "longleafpine", "magnolia",
+      "mahogany", "montereycypress", "mountainash", "mulberry", "noblefir", "norfolkislandpine", "northernredoak", "norwaymaple", "norwayspruce", "olive",
+      "orange", "paperbirch", "pecan", "peepal", "persianironwood", "pinoak", "pitchpine", "ponderosapine", "poplar", "pussywillow",
+      "quakingaspen", "redcedar", "redmaple", "redoak", "redpine", "riverbirch", "sassafras", "scarletoak", "scotspine", "silverbirch",
+      "silvermaple", "sitkaspruce", "slipperyelm", "stonepine", "strawberrytree", "sugarmaple", "sugarpine", "tamarack", "teak", "umbrellapine",
+      "weepingwillow", "westernhemlock", "westernredbud", "westernredcedar", "whiteash", "whiteoak", "whitepine", "whitespruce", "yellowbirch", "yellowbuckeye",
       "yew"
     ],
     [
-      "acacia", "alder", "arborvitae", "balsamfir", "banyan", "baobab", "boxelder", "bristleconepine", "cedaroflebanon", "chestnut",
-      "corkoak", "cypress", "dawnredwood", "dogwood", "easternhemlock", "eucalyptus", "fraserfir", "ginkgo", "hawthorn", "hemlock",
-      "hickory", "italiancypress", "jacaranda", "juniper", "kapok", "larch", "linden", "locust", "lodgepolepine", "mahogany",
-      "neem", "norwaymaple", "norwayspruce", "poplar", "riverbirch", "sandalwood", "sassafras", "sequoia", "shagbarkhickory", "silvermaple",
-      "tamarack", "teak", "westernhemlock", "westernredcedar", "yellowbirch"
+      "accoladeelm", "afghanpine", "aleppopine", "americanchestnut", "americanlinden", "anisemagnolia", "apricottree", "argan", "baldcypress", "balsa",
+      "bananatree", "baobab", "basswood", "blackcherry", "blackgum", "blacklocust", "blackthorn", "bodhitree", "bottletree", "breadfruit",
+      "bristleconepine", "buckeye", "cabbagepalm", "camphor", "canaryislandpine", "carob", "catalpa", "ceiba", "cherryblossom", "chinesetallowtree",
+      "coconutpalm", "cootamundrawattle", "crabapple", "datepalm", "deodar", "dragontree", "ebony", "elder", "empresstree", "fanpalm",
+      "flametree", "floweringdogwood", "ginkgo", "gumtree", "hedgeapple", "honeylocust", "hornbeam", "horsechestnut", "irishyew", "iroko",
+      "ironwood", "jacaranda", "japaneseblackpine", "japaneseredpine", "joshuatree", "kapok", "katsura", "kauri", "koreanash", "koreanboxwood",
+      "koreanfir", "koreanhornbeam", "koreanmaple", "koreanmountainash", "koreanspruce", "koreanstewartia", "lignumvitae", "londonplane", "lostfranklinia", "mangrove",
+      "mesquite", "mexicanfanpalm", "monkeypuzzle", "moringa", "nankingcherry", "neem", "osageorange", "palmetto", "paloverde", "paulownia",
+      "pawpaw", "peachtree", "peartree", "persimmon", "plumtree", "pohutukawa", "poinciana", "prairiefirefloweringcrabapple", "purplefountainweepingbeech", "purpleleafplum",
+      "queenpalm", "redbud", "rimu", "rosewood", "rowan", "royalpalm", "rubbertree", "rubyhorsechestnut", "russianolive", "sabalpalm",
+      "saltree", "sandalwood", "sawleafzelkova", "scarlethawthorn", "sequoia", "sheatree", "snowdriftcrabapple", "sourwood", "southernmagnolia", "spanishoak",
+      "staghornsumac", "starmagnolia", "sugartymecrabapple", "sumac", "sweetgum", "tamarind", "thornlesshoneylocust", "totara", "treeofheaven", "tulippoplar",
+      "tuliptree", "tupelo", "weepingbottlebrush", "whitebeam", "yellowwood"
     ]
   ],
   // Name a gemstone
   33: [
     [
-      "diamond", "emerald", "ruby", "sapphire"
+      "amethyst", "diamond", "emerald", "opal", "pearl", "ruby", "sapphire", "topaz"
     ],
     [
-      "amethyst", "opal"
+      "agate", "aquamarine", "garnet", "jade", "peridot", "quartz", "turquoise"
     ],
     [
-      "agate", "aquamarine", "blackopal", "coral", "garnet", "hematite", "jade", "pearl", "peridot", "pyrite",
-      "quartz", "rosequartz", "smokyquartz", "tigerseye", "topaz", "turquoise"
+      "amber", "beryl", "bloodstone", "calcite", "carnelian", "chalcedony", "chrysoberyl", "chrysoprase", "citrine", "coral",
+      "dioptase", "fluorite", "hematite", "jasper", "jet", "kunzite", "labradorite", "lapislazuli", "malachite", "moldavite",
+      "morganite", "obsidian", "onyx", "pyrite", "rosequartz", "smokyquartz", "sunstone", "tigerseye", "tourmaline"
     ],
     [
-      "alexandrite", "amber", "azurite", "beryl", "bloodstone", "calcite", "carnelian", "citrine", "fluorite", "iolite",
-      "jadeite", "jasper", "jet", "kunzite", "labradorite", "lapislazuli", "malachite", "moldavite", "moonstone", "morganite",
-      "obsidian", "onyx", "redberyl", "sodalite", "spinel", "sunstone", "tanzanite", "tourmaline", "zircon"
+      "alexandrite", "apatite", "benitoite", "blackopal", "bytownite", "cancrinite", "cassiterite", "cerussite", "charoite", "cinnabar",
+      "demantoid", "diaspore", "dumortierite", "hauyne", "iolite", "jadeite", "kornerupine", "marcasite", "microcline", "millerite",
+      "mimetite", "monazite", "moonstone", "nepheline", "neptunite", "oligoclase", "orthoclase", "padparadscha", "paraiba", "poudretteite",
+      "redberyl", "rhodolite", "scapolite", "scheelite", "serendibite", "sodalite", "spessartine", "sphene", "spinel", "sugilite",
+      "tanzanite", "tsavorite", "ulexite", "vanadinite", "zircon"
     ]
   ],
   // Name a chemical element
   34: [
     [
-      "carbon", "gold", "helium", "hydrogen", "iron", "nitrogen", "oxygen", "silver"
+      "calcium", "carbon", "chlorine", "copper", "gold", "helium", "hydrogen", "iron", "lead", "neon",
+      "nitrogen", "oxygen", "silver", "sodium"
     ],
     [
-      "neon", "uranium"
+      "aluminum", "lithium", "magnesium", "mercury", "nickel", "platinum", "potassium", "silicon", "sulfur", "tin",
+      "uranium", "zinc"
     ],
     [
-      "aluminum", "argon", "calcium", "chlorine", "copper", "fluorine", "iodine", "lead", "lithium", "magnesium",
-      "mercury", "nickel", "phosphorus", "platinum", "potassium", "silicon", "sodium", "sulfur", "tin", "zinc"
+      "argon", "arsenic", "barium", "beryllium", "boron", "bromine", "cesium", "chromium", "cobalt", "fluorine",
+      "iodine", "krypton", "manganese", "phosphorus", "plutonium", "radium", "radon", "thorium", "titanium", "tungsten",
+      "xenon"
     ],
     [
-      "americium", "antimony", "arsenic", "barium", "beryllium", "bismuth", "boron", "bromine", "cadmium", "californium",
-      "cerium", "cesium", "chromium", "cobalt", "einsteinium", "europium", "francium", "gallium", "germanium", "indium",
-      "iridium", "krypton", "lanthanum", "manganese", "molybdenum", "neodymium", "niobium", "nobelium", "oganesson", "osmium",
-      "palladium", "plutonium", "polonium", "radium", "radon", "rubidium", "rutherfordium", "scandium", "selenium", "strontium",
-      "technetium", "tellurium", "thorium", "titanium", "tungsten", "vanadium", "xenon", "yttrium", "zirconium"
+      "antimony", "astatine", "bismuth", "cadmium", "cerium", "gallium", "germanium", "hafnium", "indium", "iridium",
+      "lanthanum", "molybdenum", "niobium", "osmium", "palladium", "polonium", "rhenium", "rhodium", "rubidium", "ruthenium",
+      "scandium", "selenium", "strontium", "tantalum", "technetium", "tellurium", "thallium", "vanadium", "yttrium", "zirconium"
     ]
   ],
   // Name a type of bread
   35: [
     [
-      "baguette", "rye", "sourdough", "wheat", "wheatbread", "white", "whitebread"
+      "bagel", "baguette", "epibread", "miche", "naan", "pita", "rosetta", "rye", "sourdough", "wheat",
+      "white"
     ],
     [
-      "naan", "pita"
+      "brioche", "cheesenaan", "ciabatta", "cinnamonraisinbread", "cinnamonswirlbread", "cranberrywalnutbread", "focaccia", "garlicnaan", "honeywheatbread", "olivebread",
+      "potatobread", "pretzel", "pretzelbread", "pumpernickel", "seededbread", "sevengrainbread", "stuffednaan", "wholeryebread"
     ],
     [
-      "bagel", "bananabread", "breadstick", "brioche", "bun", "ciabatta", "cornbread", "corntortilla", "crescentrolls", "croissant",
-      "dinnerroll", "dinnerrolls", "flatbread", "flourtortilla", "focaccia", "frenchbread", "garlicbread", "hamburgerbun", "hawaiianrolls", "hoagieroll",
-      "hotdogbun", "milkbread", "monkeybread", "muffin", "multigrain", "potatobread", "pretzel", "pretzelbread", "pumpernickel", "pumpkinbread",
-      "roll", "ryebread", "sandwichbread", "softpretzel", "subroll", "texastoast", "wholegrain", "wholewheat", "wonderbread", "zucchinibread"
+      "anpan", "appam", "arepa", "bammy", "bananabread", "banhmi", "bao", "baozi", "barbari", "batard",
+      "batchloaf", "bazlama", "bhakri", "bialy", "birote", "biscuit", "bloomer", "bolillo", "bolodocaco", "borek",
+      "borodinsky", "boule", "breadstick", "broa", "broademilho", "bun", "bungeoppang", "cachapa", "challah", "chapati",
+      "cobloaf", "cocobread", "concha", "cornbread", "corntortilla", "cottageloaf", "crescentrolls", "croissant", "danpatppang", "dinnerroll",
+      "dinnerrolls", "dosa", "dutchcrunch", "englishmuffin", "ensaimada", "ensaymada", "epi", "festivalbread", "ficelle", "flatbread",
+      "flourtortilla", "frenchbread", "garlicbread", "gozleme", "grissini", "gyeranppang", "hamburgerbun", "harddoughbread", "hawaiianrolls", "hoagieroll",
+      "hoppang", "hotdogbun", "idlibread", "irishbrownbread", "irishsodabread", "irishsodafarl", "kaiserroll", "khachapuri", "khubz", "kifli",
+      "kkwabaegi", "koreancreamcheesegarlicbread", "koreanmilkbread", "kulchabread", "langos", "lavash", "laxoox", "lepinja", "malawah", "mantou",
+      "matzo", "melbatoast", "milkbread", "missiroti", "monay", "monkeybread", "muffin", "multigrain", "oatmealbread", "painaulevain",
+      "painbrie", "paindecampagne", "paindemie", "paindepices", "painperdu", "painviennois", "pampushky", "pandecoco", "pandemuerto", "pandesal",
+      "pandeube", "pandulce", "panecarasau", "panedialtamura", "panetoscano", "paoalentejano", "paodemilho", "paodequeijo", "paofrances", "paratha",
+      "parkerhouserolls", "parotta", "pide", "pikelet", "pogaca", "prata", "pullmanloaf", "pumpkinbread", "puri", "roll",
+      "roti", "rumaliroti", "rusk", "ryebread", "saltbread", "sandwichbread", "sangak", "scallionpancake", "schiacciata", "sevengrain",
+      "shotispuri", "simit", "softpretzel", "somun", "ssoboroppang", "steamedbun", "subroll", "taftoon", "taralli", "telera",
+      "tennisroll", "texastoast", "thepla", "tigerbread", "tortilla", "waterfordblaa", "wheatbread", "whitebread", "wholegrain", "wholewheat",
+      "wonderbread", "youtiao", "zopf", "zucchinibread"
     ],
     [
-      "anpan", "arepa", "bannock", "bao", "bhatura", "bialy", "biscuit", "bolillo", "challah", "chapati",
-      "englishmuffin", "frybread", "injera", "irishsodabread", "johnnycake", "kaiserroll", "khachapuri", "lavash", "matzo", "melbatoast",
-      "oatmealbread", "pandebono", "paratha", "parkerhouserolls", "puri", "roti", "tortilla"
+      "aishbaladi", "akkiroti", "akkirotti", "ambasha", "amritsarikulcha", "babka", "baghrir", "bajraroti", "bakarkhani", "baladi",
+      "bap", "barabrith", "barmbrack", "barmcake", "batbout", "bhatura", "brotchen", "castella", "chickpeabread", "chipa",
+      "chorek", "christmaswafer", "civraxiu", "cob", "coccoi", "coppiaferrarese", "couronne", "crescentina", "crescia", "crispbread",
+      "crumpet", "eishmerahrah", "farinata", "filone", "flatbrod", "fougasse", "harcha", "idli", "jowarroti", "karelianpie",
+      "karjalanpiirakka", "kesra", "knackebrod", "korvapuusti", "kulcha", "kulich", "lachhaparatha", "laffa", "lahmacun", "lardycake",
+      "laugenbrot", "lavashbread", "lefse", "limpa", "lobiani", "mahamri", "makkidiroti", "malabarparotta", "manakish", "mandazi",
+      "markook", "matnakash", "melonpan", "michetta", "msemen", "murtabak", "painauxnoix", "pandoro", "paneguttiau", "panesiciliano",
+      "panettone", "paska", "pathiri", "piadaromagnola", "piadina", "pirozhki", "ploughmansloaf", "pulla", "ragiroti", "rieska",
+      "roticanai", "rotijala", "rotijohn", "rotiprata", "rugbrd", "rugbrod", "saimairoti", "schuttelbrot", "sfincione", "shaobing",
+      "sheermal", "shokupan", "splittin", "stollen", "stottiecake", "svartbrod", "taftan", "tandoorbread", "tannourbread", "teacake",
+      "testaroli", "thalipeeth", "tigella", "tinloaf", "tonispuri", "tourte", "tunnbrod", "vinschgauer", "zwieback"
     ]
   ],
   // Name a soft drink
   36: [
     [
-      "cocacola", "drpepper", "fanta", "mountaindew", "pepsi", "sprite"
+      "7up", "appyfizz", "cocacola", "drpepper", "fanta", "gingerale", "mountaindew", "paperboat", "pepsi", "roohafza",
+      "sevenup", "sprite"
     ],
     [
-      "ramune", "rootbeer"
+      "clubsoda", "creamsoda", "minutemaid", "ramune", "rootbeer", "snapple", "tonicwater"
     ],
     [
-      "7up", "arizonatea", "aw", "awrootbeer", "bajablast", "barqs", "bubly", "canadadry", "cherrycoke", "cherrysoda",
-      "clubsoda", "codered", "cokezero", "cola", "creamsoda", "crush", "dietcoke", "dietdrpepper", "dietpepsi", "drpeppercherry",
-      "fantaorange", "faygo", "gingerale", "gingerbeer", "grapecrush", "grapesoda", "icedtea", "jarritos", "lacroix", "lemonade",
-      "lemonlime", "melloyello", "minutemaid", "mrpibb", "mugrootbeer", "orangecrush", "orangesoda", "pepsimax", "pepsizero", "polar",
-      "seltzer", "sevenup", "sierramist", "snapple", "sparklingwater", "spindrift", "spritezero", "squirt", "starry", "sunkist",
-      "sunkistorange", "sweettea", "tonicwater", "vanillacoke"
+      "aguafresca", "aloeveraking", "arizonatea", "aw", "awrootbeer", "bajablast", "bandung", "barqs", "bigred", "bionade",
+      "birchbeer", "bissap", "bongbonggrapejuice", "bubly", "bundaberg", "calpico", "calpis", "canadadry", "cheerwine", "cherrycoke",
+      "cherrysoda", "chichamorada", "chinotto", "cidona", "clublemon", "clubmate", "cluborange", "clubrockshandy", "codered", "cokezero",
+      "cola", "crush", "dadsrootbeer", "demisoda", "dietcoke", "dietdrpepper", "dietpepsi", "drpeppercherry", "fantagrape", "fantalemon",
+      "fantaorange", "fantapineapple", "fantashokata", "fantastrawberry", "faygo", "faygoredpop", "fevertree", "finchesorange", "footballspecial", "fresca",
+      "gingerbeer", "grapecrush", "grapesoda", "guaranaantarctica", "icedtea", "incakola", "inkakola", "jarritos", "joltcola", "kas",
+      "kolachampagne", "kolanutdrink", "kolareal", "kompot", "kvas", "kvass", "lacroix", "lemonade", "lemonlime", "limca",
+      "lucozade", "maaza", "malta", "maltagoya", "maltaindia", "materva", "mccol", "melloyello", "milo", "mirinda",
+      "misttwst", "morningrice", "mrpibb", "mugrootbeer", "orangecrush", "orangesoda", "oronaminc", "ovaltine", "pepsimax", "pepsizero",
+      "pocarisweat", "polar", "postobon", "sacsacorangejuice", "sarsaparilla", "schweppes", "seagrams", "seltzer", "sierramist", "slice",
+      "sobolo", "solo", "soyamilk", "sparklingwater", "spindrift", "sprecher", "spritecranberry", "spriteremix", "spritezero", "squirt",
+      "starry", "sunkist", "sunkistorange", "surge", "sweettea", "tamarinddrink", "tango", "tanora", "tehbotol", "thumbsup",
+      "thumsup", "tingsoda", "tkredlemonade", "vanillacoke", "vault", "virgils", "vita500", "vitasoy", "yakult", "zobo"
     ],
     [
-      "bigred", "birchbeer", "bundaberg", "cheerwine", "chinotto", "dadsrootbeer", "fevertree", "fresca", "incakola", "inkakola",
-      "irnbru", "kvass", "lucozade", "misttwst", "moxie", "orangina", "sarsaparilla", "schweppes", "seagrams", "shasta",
-      "slice", "solo", "sprecher", "surge", "thumsup", "ting", "vernors", "virgils"
+      "ale8one", "aquarius", "bigcola", "bigk", "bitterkas", "bovonto", "boylan", "bubbleup", "cclemon", "cedrata",
+      "celray", "chilsungcider", "cocacolalife", "colombiana", "crystalpepsi", "culturepop", "dandelionandburdock", "drbrowns", "eggcream", "estehmanis",
+      "fantamelon", "faxekondi", "frooti", "guarana", "gus", "hansens", "hansons", "irnbru", "izze", "jarritosguava",
+      "jarritosmandarin", "jarritostamarind", "jonessoda", "josta", "julebrus", "kasnaranja", "lilt", "lottechilsung", "mexicancoke", "milkis",
+      "moxie", "olipop", "pepsiblue", "pimento", "poppi", "pran", "rccola", "reeds", "ribena", "royalcrown",
+      "sanpellegrinoaranciata", "shasta", "sidralmundet", "sikhye", "solosuper", "spuma", "sucodecaju", "sujeonggwa", "tahitiantreat", "tamarindsoda",
+      "ting", "tizer", "vernors", "vimto", "yeos", "zevia"
     ]
   ],
   // Name a breakfast cereal
   37: [
     [
-      "cheerios", "cinnamontoastcrunch", "cornflakes", "frootloops", "frostedflakes", "luckycharms"
+      "applejacks", "cheerios", "cinnamontoastcrunch", "cocoapuffs", "cornflakes", "frootloops", "frostedflakes", "luckycharms", "weetabixminis"
     ],
     [
-      "capncrunch", "reesespuffs"
+      "honeybunchesofoats", "raisinbran", "reesespuffs", "ricekrispies"
     ],
     [
-      "applecinnamoncheerios", "applejacks", "berrykix", "booberry", "branflakes", "capncrunchs", "chex", "chocolatecheerios", "chocolatechex", "cinnamonchex",
-      "cinnamonlife", "cocoakrispies", "cocoapebbles", "cocoapuffs", "cookiecrisp", "cornchex", "cornpops", "countchocula", "creamofwheat", "crunchberries",
-      "frankenberry", "frostedcheerios", "frostedminiwheats", "fruitypebbles", "goldencrisp", "granola", "honeybunches", "honeybunchesofoats", "honeynutcheerios", "honeynutchex",
-      "honeysmacks", "kelloggskrave", "kix", "life", "lifecereal", "miniwheats", "multigraincheerios", "oopsallberries", "peanutbuttercrunch", "pebbles",
-      "postraisinbran", "quakerlife", "quakeroats", "raisinbran", "ricechex", "ricekrispies", "shreddedwheat", "smacks", "trix", "wheatchex"
+      "allbran", "alpen", "applecinnamoncheerios", "berrykix", "booberry", "branflakes", "capncrunch", "capncrunchs", "cerelac", "champorado",
+      "chex", "chocolatecheerios", "chocolatechex", "chocos", "cinnamonchex", "cinnamonlife", "cocoakrispies", "cocoapebbles", "cocopops", "congee",
+      "cookiecrisp", "cookiecrunch", "cornchex", "cornpops", "countchocula", "cracklinoatbran", "creamofwheat", "crunchberries", "crunchynut", "curiouslycinnamon",
+      "farina", "frankenberry", "frootloopsmarshmallow", "frostedcheerios", "frostedkrispies", "frostedminiwheats", "fruitbrute", "fruitypebbles", "goldencrisp", "goldengrahams",
+      "goldenmorn", "goldenoreoos", "granola", "grapenuts", "greatgrains", "honeybunches", "honeycomb", "honeynutcheerios", "honeynutchex", "honeysmacks",
+      "honeystars", "kelloggskrave", "kix", "kokokrunch", "kokopops", "krave", "life", "lifecereal", "maltomeal", "marshmallowfrootloops",
+      "milletporridge", "milocereal", "miniwheats", "muesli", "multigraincheerios", "nesquikcereal", "nestum", "oatmealsquares", "oopsallberries", "peanutbuttercrunch",
+      "pebbles", "porridgeoats", "postraisinbran", "postsugarcrisp", "puffedrice", "puffins", "quakerlife", "quakeroats", "ricebubbles", "ricechex",
+      "semolinaporridge", "shreddedwheat", "shreddies", "smacks", "specialk", "sugarpops", "sugarsmacks", "trix", "wafflecrisp", "weetabix",
+      "weetbix", "weetos", "wheatchex", "wheaties"
     ],
     [
-      "allbran", "alphabits", "cracklinoatbran", "fruitbrute", "goldengrahams", "goldenoreoos", "grapenuts", "greatgrains", "honeycomb", "kokopops",
-      "maltomeal", "marshmallowfrootloops", "muesli", "oatmealsquares", "postsugarcrisp", "puffedrice", "puffins", "shreddies", "specialk", "sugarpops",
-      "sugarsmacks", "wafflecrisp", "weetabix", "weetabixminis", "weetbix", "wheaties"
+      "alphabits", "applezings", "banananutcheerios", "blueberrycheerios", "catalinacrunch", "champion", "cinnaboncereal", "cinnamongrahams", "cocoablasts", "donutshop",
+      "dulcedelechecheerios", "eggocereal", "fiberone", "fruitycheerios", "goldennuggets", "justright", "kaboom", "kashicinnamonharvest", "kashigo", "magicspoon",
+      "naturespath", "nesquik", "nutrigrain", "oreoos", "peanutbuttercheerios", "poptartscereal", "product19", "pumpkinspicecheerios", "pumpkinspicecrunch", "pumpkinspicelife",
+      "quisp", "readybrek", "shreddiesfrosted", "strawberrycheerios", "sugarcrisp", "sultanabran", "threewishes", "total", "weetabixbanana", "weetabixchocolate",
+      "yogurtburstcheerios"
     ]
   ],
   // Name an NBA team
@@ -912,27 +1515,36 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a world capital
   40: [
     [
-      "berlin", "london", "paris", "rome", "tokyo", "washingtondc"
+      "aden", "beijing", "berlin", "london", "madrid", "moscow", "ottawa", "paris", "rome", "tokyo",
+      "washingtondc"
     ],
     [
-      "canberra", "ottawa"
+      "amsterdam", "athens", "brussels", "cairo", "canberra", "oslo", "seoul", "stockholm", "tbilisi", "vienna"
     ],
     [
-      "amsterdam", "ankara", "athens", "baghdad", "bangkok", "beijing", "belfast", "brasilia", "brussels", "buenosaires",
-      "cairo", "cardiff", "copenhagen", "damascus", "dublin", "edinburgh", "guatemalacity", "hanoi", "helsinki", "jakarta",
-      "kiev", "kingston", "kualalumpur", "kuwaitcity", "kyiv", "lisbon", "madrid", "manila", "mexicocity", "monaco",
-      "montevideo", "moscow", "newdelhi", "oslo", "panamacity", "prague", "pyongyang", "quito", "riyadh", "seoul",
-      "singapore", "stockholm", "taipei", "tehran", "vaticancity", "vienna", "warsaw"
+      "abidjan", "abudhabi", "abuja", "accra", "addisababa", "algiers", "amman", "andorralavella", "ankara", "antananarivo",
+      "asmara", "astana", "baghdad", "baku", "bamako", "bangkok", "bangui", "banjul", "basseterre", "beirut",
+      "belfast", "belgrade", "belmopan", "bissau", "bloemfontein", "bogota", "brasilia", "brazzaville", "bridgetown", "bucharest",
+      "budapest", "buenosaires", "bujumbura", "capetown", "caracas", "cardiff", "castries", "cayenne", "colombo", "conakry",
+      "copenhagen", "damascus", "daressalaam", "dhaka", "dili", "djibouti", "djibouticity", "doha", "dublin", "edinburgh",
+      "freetown", "gaborone", "guatemalacity", "hanoi", "harare", "havana", "helsinki", "islamabad", "jakarta", "jerusalem",
+      "juba", "kabul", "kampala", "kathmandu", "khartoum", "kiev", "kigali", "kingstown", "kinshasa", "kualalumpur",
+      "kuwaitcity", "kyiv", "lagos", "libreville", "lima", "lisbon", "lobamba", "luanda", "lusaka", "luxembourg",
+      "malabo", "male", "manama", "manila", "maputo", "maseru", "mbabane", "mexicocity", "monaco", "monrovia",
+      "moroni", "muscat", "nairobi", "naypyidaw", "naypyitaw", "newdelhi", "niamey", "nouakchott", "nursultan", "ouagadougou",
+      "phnompenh", "portauprince", "portlouis", "portmoresby", "portofspain", "portonovo", "prague", "praia", "pretoria", "pristina",
+      "putrajaya", "pyongyang", "quito", "rabat", "reykjavik", "riyadh", "roseau", "sanaa", "sanmarino", "santiago",
+      "santodomingo", "saotome", "singapore", "sofia", "srijayawardenepurakotte", "stgeorges", "stjohns", "taipei", "tehran", "tripoli",
+      "tunis", "vaticancity", "victoria", "vientiane", "warsaw", "wellington", "windhoek", "yaounde", "yerevan", "zagreb"
     ],
     [
-      "abudhabi", "abuja", "accra", "addisababa", "algiers", "amman", "andorralavella", "astana", "baku", "beirut",
-      "belgrade", "bern", "bogota", "bratislava", "bucharest", "budapest", "capetown", "caracas", "chisinau", "colombo",
-      "dakar", "daressalaam", "dhaka", "djibouti", "doha", "harare", "havana", "islamabad", "jerusalem", "juba",
-      "kabul", "kampala", "kathmandu", "khartoum", "kigali", "lima", "ljubljana", "lusaka", "luxembourg", "male",
-      "manama", "minsk", "muscat", "nairobi", "naypyitaw", "nursultan", "phnompenh", "portmoresby", "pretoria", "pristina",
-      "rabat", "reykjavik", "riga", "sanaa", "sanmarino", "santiago", "sarajevo", "skopje", "sofia", "tallinn",
-      "tashkent", "tbilisi", "tirana", "tripoli", "tunis", "ulaanbaatar", "vientiane", "vilnius", "wellington", "yerevan",
-      "zagreb"
+      "alofi", "apia", "ashgabat", "asuncion", "avarua", "bairiki", "bern", "bishkek", "bratislava", "charlotteamalie",
+      "chisinau", "cotonou", "dakar", "dodoma", "dushanbe", "georgetown", "hagatna", "hamilton", "hargeisa", "honiara",
+      "kingston", "lapaz", "lilongwe", "ljubljana", "lome", "majuro", "managua", "melekeok", "minsk", "mogadishu",
+      "montevideo", "nassau", "nicosia", "noumea", "oranjestad", "pagopago", "panamacity", "papeete", "paramaribo", "podgorica",
+      "portvila", "riga", "roadtown", "saipan", "sanjose", "sanjuan", "sansalvador", "sarajevo", "skopje", "southtarawa",
+      "sucre", "suva", "tallinn", "tashkent", "tegucigalpa", "thevalley", "thimphu", "tirana", "ulaanbaatar", "vaduz",
+      "valletta", "vilnius", "willemstad", "yaren"
     ]
   ],
   // Name a river
@@ -977,129 +1589,209 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a mountain
   42: [
     [
-      "everest", "mountfuji", "mountkilimanjaro"
+      "everest", "mountfuji", "mountkilimanjaro", "mountrushmore"
     ],
     [
-      "denali", "k2"
+      "denali", "k2", "montblanc", "mountelbrus", "mountetna", "mountsthelens", "mountvesuvius", "olympus"
     ],
     [
-      "grandteton", "halfdome", "matterhorn", "montblanc", "mountelbrus", "mountetna", "mountrainier", "mountrushmore", "mountsthelens", "mountvesuvius",
-      "mountwhitney", "olympus", "pikespeak"
+      "atlasmountains", "bennevis", "carrauntoohil", "chimborazo", "cotopaxi", "croaghpatrick", "drakensberg", "eiger", "errigal", "grandteton",
+      "haleakala", "halfdome", "jungfrau", "krakatoa", "lugnaquilla", "matterhorn", "maunakea", "maunaloa", "monterosa", "mountararat",
+      "mountbrandon", "mountcameroon", "mountelgon", "mounthood", "mountrainier", "mountshasta", "mountsinai", "mountwashington", "mountwhitney", "pikespeak",
+      "popocatepetl", "ruwenzori", "simienmountains", "slievedonard", "snowdon", "stromboli", "tablemountain", "uluru"
     ],
     [
-      "aconcagua", "annapurna", "aoraki", "bennevis", "chimborazo", "chooyu", "cotopaxi", "dhaulagiri", "eiger", "fitzroy",
-      "haleakala", "jungfrau", "kangchenjunga", "krakatoa", "lhotse", "makalu", "manaslu", "maunakea", "maunaloa", "mountararat",
-      "mountcook", "mounthood", "mountkenya", "mountlogan", "mountshasta", "mountsinai", "mountwashington", "nangaparbat", "popocatepetl", "snowdon",
-      "stromboli", "tablemountain", "vinson"
+      "aconcagua", "amadablam", "aneto", "annapurna", "aoraki", "baegunsan", "baekdusan", "beenkeragh", "blackelkpeak", "bukhansan",
+      "caher", "canigo", "carstenszpyramid", "cerrotorre", "challengerpoint", "chiaksan", "cuilcagh", "culebrapeak", "deogyusan", "dhaulagiri",
+      "diamondhill", "dobongsan", "ellingwoodpoint", "emeishan", "finsteraarhorn", "fitzroy", "galeras", "galtymore", "gayasan", "geumgangsan",
+      "gwanaksan", "gyejoksan", "gyeryongsan", "hallasan", "hambaeksan", "handiespeak", "hengshan", "hoverla", "huangshan", "huascaran",
+      "huashan", "humboldtpeak", "hwangsan", "irazuvolcano", "jangsan", "jirisan", "jiuhuashan", "kangchenjunga", "kebnekaise", "knockmealdown",
+      "koyasan", "lhotse", "littlebearpeak", "lushan", "machapuchare", "makalu", "manaslu", "mangertonmountain", "middlepalisade", "missourimountain",
+      "mountasama", "mountaso", "mountathabasca", "mountaugusta", "mountbierstadt", "mountcolumbia", "mountcook", "mountdamavand", "mountemei", "mounthaku",
+      "mountheng", "mounthiei", "mounthotaka", "mounthua", "mountkailash", "mountkatmai", "mountkenya", "mountkinabalu", "mountkita", "mountkoya",
+      "mountlangley", "mountlindsey", "mountlogan", "mountlu", "mountmitchell", "mountmuir", "mountnyiragongo", "mountontake", "mountputuo", "mountqingcheng",
+      "mountsaintelias", "mountsakurajima", "mountsherman", "mountsidley", "mountstanley", "mounttai", "mounttakao", "mounttasman", "mounttate", "mounttaylor",
+      "mounttsukuba", "mounttyndall", "mountunzen", "mountvictoria", "mountwudang", "mountwutai", "mountyari", "muckish", "mudeungsan", "mulhacen",
+      "mweelrea", "naejangsan", "namsan", "nangaparbat", "nephin", "odaesan", "ojosdelsalado", "paektu", "purplemountain", "putuoshan",
+      "pyramidpeak", "qingchengshan", "rasdashen", "redcloudpeak", "sanluispeak", "seoraksan", "slievebinnian", "slievegullion", "sobaeksan", "songnisan",
+      "songshan", "splitmountain", "sunlightpeak", "taebaeksan", "taishan", "tateyama", "torcmountain", "toubkal", "vinson", "volcanbaru",
+      "wetterhornpeak", "wilsonpeak", "wolchulsan", "woraksan", "wudangshan", "wutaishan"
     ]
   ],
   // Name a currency
   43: [
     [
-      "dollar", "euro", "peso", "pound", "yen"
+      "dollar", "euro", "peso", "pound", "rupee", "yen", "yuan"
     ],
     [
-      "rupee", "yuan"
+      "baht", "franc", "krona", "rand", "real", "ruble", "won"
     ],
     [
-      "baht", "bitcoin", "chineseyuan", "ether", "franc", "hongkongdollar", "japaneseyen", "koreanwon", "krona", "philippinepeso",
-      "rand", "real", "ruble", "singaporedollar", "thaibaht", "won"
+      "balboa", "birr", "bitcoin", "bolivar", "boliviano", "cedi", "centralafricancfafranc", "cfafranc", "colon", "cordoba",
+      "dalasi", "dinar", "dirham", "dong", "dram", "ether", "forint", "franccomorien", "guarani", "hryvnia",
+      "koruna", "krone", "kuna", "kwacha", "kyat", "lempira", "leone", "leu", "lev", "liberiandollar",
+      "lilangeni", "lira", "loti", "manat", "naira", "pula", "riel", "ringgit", "riyal", "rupiah",
+      "shekel", "shilling", "sol", "som", "taka", "tenge", "westafricancfafranc", "zloty"
     ],
     [
-      "bolivar", "boliviano", "colon", "dinar", "dirham", "dong", "forint", "hryvnia", "indonesianrupiah", "koruna",
-      "krone", "kuna", "lev", "lira", "malaysianringgit", "naira", "newtaiwandollar", "northkoreanwon", "pakistanirupee", "quetzal",
-      "rial", "ringgit", "riyal", "rupiah", "shekel", "shilling", "sol", "taiwandollar", "taka", "tenge",
-      "tugrik", "vietnamesedong", "zloty"
+      "afghani", "ariary", "armeniandram", "azerbaijanimanat", "bahrainidinar", "bangladeshitaka", "bhutanesengultrum", "bruneidollar", "burmesekyat", "cambodianriel",
+      "chineseyuan", "denar", "drachma", "emiratidirham", "escudo", "georgianlari", "guilder", "hongkongdollar", "indonesianrupiah", "iranianrial",
+      "iraqidinar", "japaneseyen", "jordaniandinar", "kazakhstanitenge", "kina", "kip", "koreanwon", "kuwaitidinar", "kwanza", "kyrgyzstanisom",
+      "laokip", "lari", "lebanesepound", "lek", "macanesepataca", "malaysianringgit", "maldivianrufiyaa", "mark", "mongoliantugrik", "nepaleserupee",
+      "nepalirupee", "newtaiwandollar", "ngwee", "northkoreanwon", "omanirial", "paanga", "pakistanirupee", "peseta", "pesophilippine", "philippinepeso",
+      "qataririyal", "quetzal", "rial", "rufiyaa", "saudiriyal", "singaporedollar", "somoni", "srilankanrupee", "taiwandollar", "tajikistanisomoni",
+      "thaibaht", "toman", "turkmenistanimanat", "uzbekistanisom", "vietnamesedong", "yemenirial"
     ]
   ],
   // Name a language
   44: [
     [
-      "chinese", "english", "french", "german", "japanese", "korean", "mandarin", "russian", "spanish"
+      "arabic", "chinese", "english", "franglais", "french", "german", "hinglish", "japanese", "korean", "mandarin",
+      "modernhebrew", "russian", "singlish", "spanglish", "spanish", "taglish"
     ],
     [
-      "arabic", "latin"
+      "dutch", "greek", "hebrew", "hindi", "italian", "oromo", "portuguese", "swedish", "turkish"
     ],
     [
-      "americanenglish", "americansignlanguage", "ancientgreek", "belarusian", "bosnian", "brazilianportuguese", "britishenglish", "bulgarian", "cantonese", "castilian",
-      "cherokee", "creole", "croatian", "dutch", "estonian", "greek", "hawaiian", "hebrew", "hindi", "indonesian",
-      "italian", "klingon", "kurdish", "latvian", "lithuanian", "macedonian", "maori", "modernhebrew", "navajo", "ojibwe",
-      "polish", "portuguese", "quechua", "serbian", "signlanguage", "slovak", "slovenian", "spanglish", "swedish", "tagalog",
-      "thai", "turkish", "ukrainian", "vietnamese"
+      "akan", "akkadian", "amazigh", "americanenglish", "americansignlanguage", "amharic", "ancientgreek", "apache", "aramaic", "asl",
+      "assamese", "auslan", "australianenglish", "aymara", "balinese", "belarusian", "bemba", "bengali", "berber", "biblicalhebrew",
+      "bislama", "bosnian", "brazilianportuguese", "britishenglish", "britishsignlanguage", "bsl", "bulgarian", "cajunfrench", "canadianfrench", "cantonese",
+      "castilian", "cebuano", "chichewa", "classicalarabic", "classicalchinese", "coptic", "cornish", "corsican", "cree", "creole",
+      "croatian", "czech", "danish", "dari", "egyptian", "egyptianarabic", "esperanto", "estonian", "europeanportuguese", "faroese",
+      "filipino", "finnish", "frenchsignlanguage", "frisian", "fula", "fulani", "gothic", "greenlandic", "gujarati", "gulfarabic",
+      "haitiancreole", "hakka", "hausa", "hmong", "hokkien", "hungarian", "icelandic", "igbo", "ilocano", "indianenglish",
+      "indonesian", "inuit", "irish", "irishsignlanguage", "jamaicanpatois", "javanese", "kannada", "kikuyu", "kinyarwanda", "kurdish",
+      "kyrgyz", "ladino", "lakota", "latin", "latinamericanspanish", "latvian", "levantinearabic", "lingala", "lithuanian", "louisianacreole",
+      "luganda", "luxembourgish", "macedonian", "malagasy", "malay", "malayalam", "manx", "marathi", "maya", "mexicanspanish",
+      "middleenglish", "mixtec", "ndebele", "neapolitan", "norwegian", "occitan", "odia", "ojibwe", "oldchurchslavonic", "oldenglish",
+      "oldnorse", "pali", "papiamento", "pashto", "patois", "persian", "pidgin", "piglatin", "polish", "protoindoeuropean",
+      "punjabi", "quebecois", "romanian", "romansh", "sami", "sanskrit", "sardinian", "scots", "scottishgaelic", "serbian",
+      "sesotho", "shanghainese", "shelta", "shona", "sicilian", "signlanguage", "sindhi", "sinhalese", "sioux", "slovak",
+      "slovenian", "somali", "sotho", "sumerian", "sundanese", "swahili", "tagalog", "tahitian", "taiwanese", "tajik",
+      "tamil", "telugu", "thai", "tigrinya", "tokpisin", "tswana", "turkmen", "twi", "ukrainian", "ulsterscots",
+      "urdu", "uyghur", "venetian", "vietnamese", "wolof", "wu", "xhosa", "yoruba", "yucatecmaya", "zapotec",
+      "zulu"
     ],
     [
-      "afrikaans", "akan", "amazigh", "amharic", "aramaic", "assamese", "balinese", "basque", "bengali", "berber",
-      "breton", "burmese", "catalan", "cebuano", "czech", "danish", "dari", "dothraki", "dzongkha", "elvish",
-      "esperanto", "fijian", "filipino", "finnish", "franglais", "galician", "gujarati", "haitiancreole", "hakka", "hausa",
-      "hinglish", "hmong", "hokkien", "hungarian", "icelandic", "igbo", "ilocano", "inuktitut", "irish", "jamaicanpatois",
-      "javanese", "kannada", "khmer", "kinyarwanda", "kyrgyz", "lao", "lingala", "louisianacreole", "malagasy", "malay",
-      "malayalam", "marathi", "mongolian", "nepali", "norwegian", "odia", "oromo", "pashto", "patois", "persian",
-      "pidgin", "punjabi", "romanian", "samoan", "sanskrit", "scots", "scottishgaelic", "shanghainese", "shona", "sindhi",
-      "singlish", "sinhalese", "somali", "sundanese", "swahili", "taglish", "tahitian", "taiwanese", "tajik", "tamil",
-      "telugu", "tibetan", "tokpisin", "tongan", "turkmen", "twi", "urdu", "uyghur", "welsh", "wolof",
-      "wu", "xhosa", "yiddish", "yoruba", "zulu"
+      "abkhaz", "acehnese", "afar", "afrikaans", "albanian", "altai", "armenian", "avar", "azerbaijani", "bambara",
+      "bashkir", "basque", "bavarian", "bhojpuri", "bodo", "breton", "burmese", "buryat", "catalan", "cham",
+      "chechen", "cherokee", "chokwe", "chuvash", "crimeantatar", "dagbani", "darija", "dinka", "dogri", "dothraki",
+      "dovahzul", "dzongkha", "efik", "elvish", "ewe", "fijian", "flemish", "fon", "ga", "gagauz",
+      "galician", "garo", "georgian", "guarani", "hawaiian", "herero", "highvalyrian", "himba", "huttese", "ido",
+      "interlingua", "inuktitut", "isan", "jeju", "jejueo", "kabyle", "kalenjin", "kalmyk", "kamba", "kanuri",
+      "karakalpak", "karelian", "karen", "kashmiri", "kashubian", "kazakh", "khakas", "khasi", "khmer", "khoekhoe",
+      "kikongo", "kimbundu", "kirundi", "kituba", "klingon", "komi", "konkani", "koreansignlanguage", "kurmanji", "lanna",
+      "lao", "lepcha", "limbu", "lojban", "lowgerman", "luba", "luo", "maasai", "magahi", "maithili",
+      "makonde", "maltese", "manchu", "mandinka", "manipuri", "maori", "mari", "marwari", "meitei", "mien",
+      "minangkabau", "minionese", "mizo", "mon", "mongo", "mongolian", "mordvin", "moroccanarabic", "mossi", "naga",
+      "nahuatl", "nama", "navajo", "navi", "nenets", "nepali", "newari", "newspeak", "nuer", "nyamwezi",
+      "okinawan", "ossetian", "ovambo", "plattdeutsch", "quechua", "quenya", "rajasthani", "romani", "rusyn", "ryukyuan",
+      "sakha", "samoan", "san", "santali", "serer", "shan", "sherpa", "sidamo", "silesian", "simlish",
+      "sindarin", "sinhala", "siswati", "soninke", "sorani", "sorbian", "sukuma", "swazi", "swissgerman", "tamazight",
+      "tatar", "teke", "teochew", "tharu", "tibetan", "tigre", "tiv", "tokipona", "tongan", "tshivenda",
+      "tsonga", "tulu", "tumbuka", "tuvan", "udmurt", "umbundu", "uzbek", "venda", "veps", "walloon",
+      "welsh", "yakut", "yao", "yi", "yiddish", "zhuang"
     ]
   ],
   // Name a spice or herb
   45: [
     [
-      "basil", "cinnamon", "garlic", "oregano", "pepper", "salt"
+      "achiote", "basil", "cinnamon", "garlic", "oregano", "pepper", "rosemary", "salt", "tamarind", "thyme"
     ],
     [
-      "paprika", "turmeric"
+      "cumin", "dill", "ginger", "mint", "negropepper", "nutmeg", "paprika", "parsley", "peppermint", "spearmint",
+      "turmeric"
     ],
     [
-      "bayleaf", "blackpepper", "cajunseasoning", "cayenne", "cayennepepper", "chiliflakes", "chilipowder", "chipotle", "chives", "cilantro",
-      "cloves", "coriander", "crushedredpepper", "cumin", "currypowder", "dill", "garlicpowder", "ginger", "italianseasoning", "lavender",
-      "mint", "mustard", "nutmeg", "oldbay", "onionpowder", "parsley", "peppermint", "redpepperflakes", "rosemary", "sage",
-      "smokedpaprika", "spearmint", "sweetpaprika", "thyme", "whitepepper"
+      "adobo", "aleppopepper", "alligatorpepper", "allspice", "anchochili", "anise", "aniseed", "baharat", "bayleaf", "berbere",
+      "blackcumin", "cajunseasoning", "caraway", "cardamom", "cayenne", "cayennepepper", "celerysalt", "celeryseed", "chaatmasala", "chiliflakes",
+      "chilipowder", "chipotle", "chives", "cilantro", "cloves", "coriander", "corianderseed", "creoleseasoning", "crushedredpepper", "cuminseed",
+      "currypowder", "drymustard", "dukkah", "everythingbagelseasoning", "fajitaseasoning", "fennel", "fennelseed", "fenugreek", "garammasala", "garlicpowder",
+      "garlicsalt", "gochugaru", "grainsofparadise", "guajillo", "harissa", "herbesdeprovence", "italianseasoning", "jerkseasoning", "kalonji", "korarima",
+      "lavender", "lemongrass", "lemonpepper", "mace", "madrascurry", "marjoram", "mustard", "mustardpowder", "mustardseed", "oldbay",
+      "onionpowder", "onionsalt", "panchphoron", "pasilla", "pimento", "prekese", "ranchseasoning", "raselhanout", "redpepperflakes", "saffron",
+      "sage", "sazon", "selimpepper", "smokedpaprika", "staranise", "sumac", "sweetpaprika", "tacoseasoning", "tandoorimasala", "tarragon",
+      "uda", "urfabiber", "uziza", "vanilla", "zaatar"
     ],
     [
-      "achiote", "aleppopepper", "allspice", "anchochili", "anise", "berbere", "caraway", "cardamom", "chaatmasala", "fennel",
-      "fenugreek", "garammasala", "gochugaru", "guajillo", "harissa", "herbesdeprovence", "lemongrass", "mace", "madrascurry", "marjoram",
-      "pasilla", "raselhanout", "saffron", "staranise", "sumac", "tamarind", "tandoorimasala", "tarragon", "vanilla", "zaatar"
+      "amchur", "angelica", "annatto", "asafoetida", "bayleaves", "blackcardamom", "borage", "cassia", "ceyloncinnamon", "chamomile",
+      "chervil", "cinnamonstick", "culantro", "curlyparsley", "curryleaf", "epazote", "filepowder", "flatleafparsley", "garlicchives", "greekoregano",
+      "greencardamom", "groundginger", "hibiscus", "hojasanta", "holybasil", "horseradish", "hyssop", "italianparsley", "juniper", "kaffirlimeleaf",
+      "kokum", "lemonbalm", "lemonbasil", "lemonthyme", "lemonverbena", "longpepper", "lovage", "makrutlime", "makrutlimeleaf", "mexicanoregano",
+      "nigella", "pandan", "papalo", "perilla", "pinkpeppercorn", "purplebasil", "savory", "shichimitogarashi", "sichuanpepper", "sorrel",
+      "summersavory", "sweetbasil", "thaibasil", "tonkabean", "vanillabean", "wasabi", "wintersavory"
     ]
   ],
   // Name a flower
   46: [
     [
-      "daffodil", "daisy", "lily", "rose", "sunflower", "tulip"
+      "amaranth", "carnation", "daffodil", "daisy", "gypsophila", "lavender", "lily", "rose", "sunflower", "tulip",
+      "violet"
     ],
     [
-      "lotus", "orchid"
+      "africandaisy", "beebalm", "blackeyedsusan", "blanketflower", "coralbells", "coreopsis", "delphinium", "englishdaisy", "foxglove", "gerberadaisy",
+      "hibiscus", "iris", "lotus", "marigold", "orchid", "painteddaisy", "peony", "poppy", "purpleconeflower", "shastadaisy",
+      "sweetalyssum", "sweetwilliam", "tickseed"
     ],
     [
-      "anemone", "babysbreath", "begonia", "buttercup", "callalily", "carnation", "cherryblossom", "chrysanthemum", "crocus", "dahlia",
-      "dandelion", "daylily", "easterlily", "forgetmenot", "geranium", "gladiolus", "hibiscus", "hollyhock", "hyacinth", "hydrangea",
-      "iris", "lavender", "lilac", "lilyofthevalley", "marigold", "morningglory", "pansy", "peony", "poppy", "primrose",
-      "snapdragon", "sweetpea", "tigerlily", "violet", "waterlily", "wisteria"
+      "allium", "anemone", "azalea", "babysbreath", "bachelorbutton", "begonia", "birdofparadise", "bleedingheart", "bluebell", "bougainvillea",
+      "buttercup", "calendula", "callalily", "camellia", "cardinalclimber", "celosia", "cherryblossom", "chrysanthemum", "cleome", "cockscomb",
+      "coneflower", "cowslip", "crocus", "dahlia", "dandelion", "daylily", "easterlily", "echinacea", "floweringtobacco", "forgetmenot",
+      "fouroclock", "frangipani", "fuchsia", "gaillardia", "gardenia", "geranium", "gladiolus", "globeamaranth", "gomphrena", "grapehyacinth",
+      "hollyhock", "hyacinth", "hydrangea", "impatiens", "jasmine", "kingprotea", "lantana", "lilac", "lilyofthevalley", "loveinamist",
+      "lupine", "magnolia", "monarda", "moonflower", "morningglory", "nicotiana", "nigella", "ornamentaltobacco", "pansy", "pelargonium",
+      "petunia", "phlox", "plumeria", "primrose", "rudbeckia", "salvia", "sealavender", "sedum", "snapdragon", "snowdrop",
+      "spiderflower", "stargazerlily", "statice", "strawflower", "sweetpea", "tigerlily", "waterlily", "wisteria", "ylangylang", "zinnia"
     ],
     [
-      "allium", "amaranth", "azalea", "bachelorbutton", "birdofparadise", "blackeyedsusan", "blanketflower", "bleedingheart", "bluebell", "bougainvillea",
-      "camellia", "coneflower", "coreopsis", "cosmos", "cowslip", "delphinium", "echinacea", "foxglove", "frangipani", "gardenia",
-      "gerberadaisy", "grapehyacinth", "gypsophila", "honeysuckle", "jasmine", "lupine", "magnolia", "moonflower", "petunia", "plumeria",
-      "protea", "rhododendron", "rudbeckia", "snowdrop", "stargazerlily", "sweetwilliam", "ylangylang", "zinnia"
+      "agapanthus", "alstroemeria", "amaryllis", "ammimajus", "anthurium", "appleblossom", "aster", "bishopsflower", "bluebonnet", "bupleurum",
+      "checkeredlily", "chicory", "clematis", "clover", "columbine", "cornflower", "corpseflower", "cosmos", "crownimperial", "desertmarigold",
+      "drumstickallium", "edelweiss", "eremurus", "fireweed", "foxtaillily", "freesia", "gentian", "gingerlily", "goldenrod", "guineahenflower",
+      "heather", "heliconia", "heliotrope", "hellebore", "honeysuckle", "indianpaintbrush", "irishheath", "irishladystresses", "joshuatreeflower", "kniphofia",
+      "koreanazalea", "koreanbellflower", "koreanforsythia", "koreanpasqueflower", "laceflower", "larkspur", "lisianthus", "lotusflower", "mugunghwa", "nasturtium",
+      "nightbloomingcereus", "oleander", "ornamentalallium", "passionflower", "plumblossom", "pricklypearflower", "protea", "queenanneslace", "queenofthenight", "rafflesia",
+      "ranunculus", "redhotpoker", "rhododendron", "saguaroblossom", "sakura", "stephanotis", "stock", "texasbluebonnet", "thistle", "torchlily",
+      "trillium", "trumpetvine", "verbena", "veronica", "wallflower", "wildcarrot", "wildrose", "yarrow"
     ]
   ],
   // Name a mythical creature
   47: [
     [
-      "dragon", "ghost", "unicorn", "vampire", "werewolf", "zombie"
+      "dragon", "fairy", "ghost", "goblin", "gumiho", "pontianak", "tikbalang", "unicorn", "vampire", "werewolf",
+      "zombie"
     ],
     [
-      "griffin", "phoenix"
+      "centaur", "cyclops", "griffin", "hydra", "inkanyamba", "mermaid", "minotaur", "phoenix"
     ],
     [
-      "bigfoot", "centaur", "cyclops", "dwarf", "elf", "fairy", "foxspirit", "gargoyle", "genie", "ghoul",
-      "gnome", "goblin", "golem", "hydra", "imp", "kraken", "leprechaun", "lich", "medusa", "mermaid",
-      "minotaur", "monkeyking", "mothman", "mummy", "nymph", "ogre", "pegasus", "pixie", "skinwalker", "sphinx",
-      "sunwukong", "troll", "wraith", "wyvern", "yeti"
+      "abada", "anansi", "asanbosam", "azuredragon", "banshee", "bigfoot", "blacktortoise", "boto", "cerberus", "changeling",
+      "chimera", "curupira", "dokkaebi", "dragonking", "dullahan", "dwarf", "elf", "fenghuang", "foodog", "foxspirit",
+      "fudog", "fujin", "gargoyle", "genie", "ghoul", "gnome", "golem", "grootslang", "harpy", "hulijing",
+      "imp", "inugami", "kirin", "kongamato", "kraken", "kuchisakeonna", "leprechaun", "lich", "mamiwata", "mapinguari",
+      "medusa", "monkeyking", "moonrabbit", "mummy", "nekomata", "nian", "ningyo", "nopperabo", "nyaminyami", "nymph",
+      "ogre", "pangu", "pegasus", "pixie", "popobawa", "puca", "raijin", "rokurokubi", "ryujin", "satyr",
+      "siren", "sphinx", "sunwukong", "taotie", "tokoloshe", "troll", "tsukumogami", "umibozu", "vermilionbird", "whitetiger",
+      "wraith", "wyvern", "xiezhi", "yeti", "yokai", "yukionna"
     ],
     [
-      "anansi", "azuredragon", "banshee", "basilisk", "behemoth", "cerberus", "chimera", "chupacabra", "cockatrice", "fenghuang",
-      "fenrir", "foodog", "fudog", "harpy", "hulijing", "jiangshi", "jormungandr", "kappa", "kelpie", "kitsune",
-      "leviathan", "manticore", "moonrabbit", "oni", "qilin", "roc", "satyr", "selkie", "siren", "tanuki",
-      "tengu", "thunderbird", "wendigo", "whitetiger"
+      "abhartach", "ao", "aoguang", "aossi", "apsara", "aswang", "babayaga", "baekho", "baihu", "bailongma",
+      "baisuzhen", "baize", "bakeneko", "baku", "ballybog", "bashe", "basilisk", "behemoth", "bifang", "bixi",
+      "biyiniao", "bulgae", "bunyip", "canshen", "chaofeng", "cheongryong", "cheonma", "cheonyeogwisin", "chi", "chilmi",
+      "chupacabra", "clurichaun", "cockatrice", "dalgyalgwisin", "denglong", "diting", "djinn", "dobharchu", "domovoi", "dragonturtle",
+      "eachuisce", "eoduksini", "feardearg", "feargorta", "feilian", "feilong", "fenrir", "firebird", "fomorian", "fuzhu",
+      "gancanagh", "gandharva", "garuda", "gongfu", "gui", "gwishin", "gwisin", "hippogriff", "hou", "hundun",
+      "huodou", "hyeonmu", "ifrit", "imugi", "inmyeonjo", "jackalope", "jangsanbeom", "jangseung", "jeoseung", "jiangshi",
+      "jiaolong", "jinchan", "jingwei", "jinwu", "jiufeng", "jiuweihu", "jormungandr", "jorogumo", "jueyuan", "jujak",
+      "kappa", "karakasa", "kelpie", "kitsune", "kitsunefox", "kodama", "koreandragon", "krampus", "kui", "lamassu",
+      "leshy", "leviathan", "linggui", "long", "longma", "longmu", "luan", "luduan", "makara", "manticore",
+      "merrow", "mireuk", "mogwai", "mothman", "mulgwisin", "naga", "nagini", "ninesonsofthedragon", "nixie", "nue",
+      "ogwi", "oni", "ouroboros", "oxheadandhorseface", "panhu", "panlong", "peng", "pixiu", "pulao", "qianlima",
+      "qilin", "qinglong", "qingniao", "qiongqi", "qiulong", "rakshasa", "roc", "ruishi", "samjokgu", "selkie",
+      "shen", "shenlong", "shennong", "shuihu", "simurgh", "skinwalker", "skyfox", "sleipnir", "sluagh", "suanni",
+      "sylph", "tanuki", "taowu", "tatsu", "teng", "tenghuang", "tengu", "thunderbird", "tsuchinoko", "undine",
+      "ushioni", "valkyrie", "vetala", "wangliang", "wendigo", "whitedragonhorse", "xiangliu", "xiao", "xiaotianquan", "xingtian",
+      "xuanwu", "yaksha", "yaoguai", "yazi", "yeowu", "yongwang", "yurei", "zhenniao", "zhulong", "zhuque",
+      "zouyu"
     ]
   ],
   // Name a US city
@@ -1225,64 +1917,73 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a Star Wars character
   49: [
     [
-      "c3po", "chewbacca", "darthvader", "hansolo", "leia", "lukeskywalker", "obiwankenobi", "r2d2", "yoda"
+      "bb8", "c3po", "chewbacca", "darthvader", "hansolo", "leia", "lukeskywalker", "obiwankenobi", "poedameron", "r2d2",
+      "yoda"
     ],
     [
-      "bobafett", "grogu"
+      "baylanskoll", "bd1", "bobafett", "bodeakuna", "carsonteva", "cerejunda", "darthmaul", "finn", "grandinquisitor", "greezdritus",
+      "grogu", "kyloren", "logray", "marrok", "merrin", "morganelsbeth", "ninthsister", "palpatine", "pazvizsla", "pelimotto",
+      "rey", "secondsister", "shinhati", "teebo", "thearmorer"
     ],
     [
-      "bb8", "bokatan", "bossk", "calkestis", "captainphasma", "captainrex", "darthmaul", "dindjarin", "ewok", "finn",
-      "greedo", "herasyndulla", "hux", "jabba", "jarjarbinks", "jynerso", "k2so", "kyloren", "lando", "mazkanata",
-      "moffgideon", "monmothma", "padme", "palpatine", "poedameron", "rey", "rosetico", "snoke", "watto", "wedgeantilles",
-      "wicket"
+      "admiralackbar", "admiralozzel", "admiralraddus", "ahsokatano", "antocmerrick", "bazemalbus", "bixcaleen", "bodhirook", "bokatan", "bossk",
+      "brasso", "cadbane", "calkestis", "captainphasma", "cassianandor", "chirrutimwe", "chopper", "cintakaz", "cody", "countdooku",
+      "dedrameero", "dindjarin", "echo", "ezrabridger", "firmuspiett", "galenerso", "generaldodonna", "generalgrievous", "generalmadine", "generalrieekan",
+      "generalveers", "grandmofftarkin", "greedo", "herasyndulla", "hux", "jabba", "jangofett", "jarjarbinks", "jynerso", "k2so",
+      "kananjarrus", "karisnemik", "kinoloy", "kleyamarki", "lando", "luthenrael", "lyraerso", "maarvaandor", "macewindu", "mazkanata",
+      "nutegunray", "orsonkrennic", "padme", "quigonjinn", "rex", "rosetico", "sabinewren", "snoke", "syrilkarn", "thrawn",
+      "velsartha", "watto", "wedgeantilles", "wullfyularen", "zeb"
     ],
     [
-      "4lom", "admiralackbar", "ahsokatano", "asajjventress", "bailorgana", "berulars", "cadbane", "cassianandor", "chopper", "cobbvanth",
-      "countdooku", "dengar", "draphra", "ezrabridger", "fennecshand", "generalgrievous", "grandmofftarkin", "greefkarga", "ig88", "jangofett",
-      "kananjarrus", "kitfisto", "kuiil", "macewindu", "maxrebo", "niennunb", "nutegunray", "owenlars", "previzsla", "qira",
-      "quigonjinn", "quinlanvos", "sabinewren", "salaciouscrumb", "savageopress", "sawgerrera", "shmiskywalker", "thrawn", "zeb", "zuckuss"
+      "4lom", "aaylasecura", "asajjventress", "aurrasing", "bailorgana", "banemalar", "bastilashan", "berulars", "captainrex", "carthonasi",
+      "cobbvanth", "darthmalak", "darthrevan", "dashrendar", "delmeeko", "dengar", "draphra", "embo", "ewok", "exarkun",
+      "fennecshand", "galenmarek", "giladpellaeon", "greefkarga", "hk47", "hondoohnaka", "idenversio", "ig88", "janors", "junoeclipse",
+      "kitfisto", "kuiil", "kylekatarn", "lattsrazzi", "luminaraunduli", "marajade", "marisbrood", "maxrebo", "missionvao", "moffgideon",
+      "monmothma", "niennunb", "owenlars", "plokoon", "previzsla", "princexizor", "proxy", "qira", "quinlanvos", "rahmkota",
+      "salaciouscrumb", "savageopress", "sawgerrera", "seripas", "shaakti", "shmiskywalker", "shrivsuurgav", "starkiller", "sugi", "t3m4",
+      "talonkarrde", "wicket", "zaalbar", "zuckuss"
     ]
   ],
   // Name a Lord of the Rings character
   50: [
     [
-      "aragorn", "frodo", "gandalf", "gollum", "legolas"
+      "aragorn", "frodo", "gandalf", "gimli", "gollum", "legolas", "merry", "pippin", "samwise", "sauron"
     ],
     [
-      "bilbo", "sauron"
+      "arwen", "bilbo", "boromir", "elrond", "galadriel", "saruman"
     ],
     [
-      "arwen", "balrog", "bard", "beorn", "boromir", "elrond", "galadriel", "gimli", "isildur", "merry",
-      "nazgul", "pippin", "samwise", "saruman", "shelob", "smaug", "tauriel", "witchking", "wormtongue"
+      "balin", "balrog", "bard", "beorn", "bifur", "bofur", "bombur", "celeborn", "denethor", "dori",
+      "dwalin", "eomer", "eowyn", "faramir", "fili", "gamling", "gloin", "glorfindel", "goldberry", "gothmog",
+      "haldir", "isildur", "kili", "lurtz", "nazgul", "nori", "oin", "ori", "radagast", "shelob",
+      "smaug", "tauriel", "theoden", "thorin", "thranduil", "tombombadil", "treebeard", "ugluk", "witchking", "wormtongue"
     ],
     [
-      "balin", "beren", "bifur", "bofur", "bombur", "celeborn", "celebrimbor", "denethor", "dori", "dwalin",
-      "eomer", "eowyn", "faramir", "feanor", "fili", "gilgalad", "gloin", "glorfindel", "goldberry", "gothmog",
-      "haldir", "kili", "luthien", "nori", "oin", "ori", "radagast", "theoden", "thorin", "thranduil",
-      "tombombadil", "treebeard"
+      "anarion", "barlimanbutterbur", "beren", "billferny", "billthepony", "celebrimbor", "cirdan", "earendil", "elendil", "erkenbrand",
+      "farmermaggot", "feanor", "fingolfin", "finrod", "gilgalad", "gwaihir", "hama", "hurin", "idril", "imrahil",
+      "lobelia", "luthien", "maedhros", "melkor", "morgoth", "oldmanwillow", "quickbeam", "rosiecotton", "shadowfax", "thingol",
+      "tuor", "turin", "ungoliant"
     ]
   ],
   // Name a Nintendo character
   51: [
     [
-      "bowser", "donkeykong", "kirby", "link", "luigi", "mario", "peach", "pikachu", "toad", "yoshi",
-      "zelda"
+      "bowser", "donkeykong", "kirby", "link", "luigi", "mario", "peach", "pikachu", "toad", "wario",
+      "yoshi", "zelda"
     ],
     [
-      "ganondorf", "waluigi"
+      "daisy", "foxmccloud", "ganondorf", "inkling", "lucas", "rosalina", "samus", "waluigi"
     ],
     [
-      "banjo", "bobomb", "boo", "bowserjr", "cappy", "chainchomp", "daisy", "darksamus", "diddykong", "epona",
-      "foxmccloud", "goomba", "iceclimbers", "impa", "inkling", "isabelle", "kazooie", "kingdedede", "koopatroopa", "lakitu",
-      "littlemac", "lucas", "metaknight", "navi", "ness", "pikmin", "piranhaplant", "rosalina", "samus", "shyguy",
-      "tomnook", "villager", "waddledee", "wario"
+      "birdo", "bobomb", "boo", "bowserjr", "cappy", "captainfalcon", "chainchomp", "diddykong", "falco", "goomba",
+      "ike", "isabelle", "kamek", "kingdedede", "koopatroopa", "lakitu", "littlemac", "marth", "metaknight", "ness",
+      "palutena", "pikmin", "piranhaplant", "pit", "roy", "shulk", "shyguy", "toadette", "tomnook", "villager"
     ],
     [
-      "bayonetta", "birdo", "captainfalcon", "cloud", "falco", "hero", "ike", "incineroar", "joker", "kamek",
-      "ken", "krystal", "marth", "megaman", "midna", "mrgameandwatch", "mythra", "olimar", "pacman", "palutena",
-      "pauline", "peppy", "piranha", "pit", "professoregadd", "pyra", "richter", "ridley", "rob", "roy",
-      "ryu", "sephiroth", "sheik", "shulk", "simonbelmont", "slippy", "sora", "steve", "terrybogard", "tingle",
-      "toadette", "wolfodonnell"
+      "banjo", "bayonetta", "cloud", "darksamus", "epona", "hero", "iceclimbers", "impa", "incineroar", "joker",
+      "kazooie", "ken", "krystal", "midna", "mrgameandwatch", "mythra", "navi", "olimar", "pauline", "peppy",
+      "professoregadd", "pyra", "richter", "ridley", "rob", "ryu", "sephiroth", "sheik", "simonbelmont", "slippy",
+      "sora", "steve", "terrybogard", "tingle", "waddledee", "wolfodonnell"
     ]
   ],
   // Name a Pixar movie
@@ -1305,144 +2006,216 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a card game
   53: [
     [
-      "blackjack", "gofish", "poker", "solitaire", "uno", "war"
+      "blackjack", "crazyeights", "euchre", "gofish", "hearts", "poker", "solitaire", "spades", "texasholdem", "uno",
+      "war"
     ],
     [
-      "cardsagainsthumanity", "texasholdem"
+      "applestoapples", "arkhamhorrorthecardgame", "bridge", "cardsagainsthumanity", "codenamesduet", "cribbage", "dobble", "explodingkittens", "foxintheforest", "ginrummy",
+      "herorealms", "lordoftheringsthecardgame", "magicthegathering", "marvelchampions", "monopolydeal", "oldmaid", "rummy", "saboteur", "spotit", "starrealms",
+      "sushigo", "tacocatgoatcheesepizza", "themind", "unstableunicorns"
     ],
     [
-      "applestoapples", "bridge", "bs", "crazyeights", "cribbage", "egyptianratscrew", "euchre", "explodingkittens", "fivecarddraw", "freecell",
-      "ginrummy", "hearts", "klondike", "magicthegathering", "oldmaid", "omaha", "pokemoncards", "president", "pyramid", "rummy",
-      "sevencardstud", "skipbo", "slapjack", "snap", "spades", "speed", "spidersolitaire", "spit", "spoons", "tarot",
-      "yugioh"
+      "6nimmt", "ascension", "baccarat", "belote", "bohnanza", "bs", "canasta", "cardfightvanguard", "casino", "coup",
+      "crewthequestforplanetnine", "digimoncardgame", "don", "durak", "egyptianratscrew", "fivecarddraw", "fleshandblood", "forsale", "fortyfive", "freecell",
+      "gostop", "hanabi", "highsociety", "jaipur", "keyforge", "klondike", "lorcana", "lostcities", "loveletter", "mahjong",
+      "minhwatu", "nertz", "netrunner", "nothanks", "ohhell", "omaha", "onepiececardgame", "phase10", "pinochle", "pitch",
+      "pointsalad", "pokemoncards", "pounce", "preferans", "president", "pyramid", "red7", "regicide", "schnapsen", "scout",
+      "seasaltandpaper", "seotda", "sevencardstud", "shadowverseevolve", "skipbo", "skull", "slapjack", "snap", "speed", "spidersolitaire",
+      "spit", "spoons", "tarock", "tarot", "teenpatti", "tressette", "whist", "yugioh"
     ],
     [
-      "baccarat", "briscola", "canasta", "casino", "dobble", "durak", "mahjong", "monopolydeal", "nertz", "ohhell",
-      "phase10", "pinochle", "pitch", "pounce", "rook", "schnapsen", "scopa", "skat", "spotit", "sushigo",
-      "tacocatgoatcheesepizza", "teenpatti", "unstableunicorns", "whist"
+      "allfours", "authors", "badugi", "baloot", "barbu", "basra", "blacklady", "blackmaria", "bourre", "briscola",
+      "buraco", "burako", "canastasamba", "cassino", "cinch", "cinquillo", "clag", "concentration", "cuarenta", "donkey",
+      "fantan", "faro", "germanwhist", "golf", "hanafuda", "handandfoot", "judgment", "kemps", "klaberjass", "knockoutwhist",
+      "manille", "memory", "millebornes", "mus", "napoleon", "nominationwhist", "pedro", "pig", "pisti", "pitchandcatch",
+      "pyramidpoker", "razz", "rook", "scopa", "sevens", "sheepshead", "smear", "spoilfive", "sueca", "tarneeb",
+      "threecardpoker", "tichu", "trix", "truco", "twentyfive", "whot", "wizard"
     ]
   ],
   // Name a type of music
   54: [
     [
-      "blues", "classical", "country", "hiphop", "jazz", "metal", "pop", "rap", "rock"
+      "blues", "classical", "country", "disco", "edm", "folk", "funk", "hiphop", "jazz", "kpop",
+      "metal", "pop", "punk", "rap", "rb", "reggae", "rock", "soul"
     ],
     [
-      "edm", "kpop"
+      "acousticblues", "alternative", "alternativecountry", "alternativepop", "contemporaryjazz", "countryblues", "countrypop", "countryrock", "dubstep", "electricblues",
+      "electronic", "emo", "folkpop", "folkrock", "gospel", "grunge", "house", "indie", "indiedance", "indiefolk",
+      "indiepop", "jazzfunk", "jazzfusion", "jpop", "latinjazz", "opera", "poppunk", "poprock", "reggaeton", "smoothjazz",
+      "swingjazz", "techno"
     ],
     [
-      "alternative", "americana", "bachata", "blackmetal", "bluegrass", "bollywood", "celtic", "citypop", "cumbia", "deathmetal",
-      "disco", "dubstep", "electronic", "emo", "folk", "funk", "gospel", "grunge", "hardcore", "heavymetal",
-      "house", "indie", "indiepop", "indierock", "jpop", "latin", "merengue", "opera", "polka", "poppunk",
-      "progressiverock", "psychedelicrock", "punk", "rb", "reggae", "reggaeton", "soul", "synthwave", "tango", "techno",
-      "thrashmetal", "trap"
+      "afrobeat", "afrobeats", "alternativerock", "americana", "artpop", "bachata", "banda", "baroque", "baroquepop", "bedroompop",
+      "blackmetal", "bluegrass", "bolero", "cantopop", "celtic", "celticpunk", "celticrock", "citypop", "corrido", "cumbia",
+      "dangdut", "deathmetal", "dreampop", "drumandbass", "flamenco", "ghazal", "grupera", "guajira", "hardcore", "hardrock",
+      "heavymetal", "hyperpop", "indierock", "indonesianpop", "irishfolk", "irishtraditionalmusic", "janglepop", "latin", "latinpop", "lofi",
+      "mandopop", "merengue", "newwave", "noisepop", "norteno", "polka", "progressiverock", "psychedelicrock", "regionalmexican", "romantic",
+      "salsa", "seannossinging", "ska", "soncubano", "swing", "synthpop", "synthwave", "tango", "tejano", "thaipop",
+      "thrashmetal", "trance", "trap", "tweepop", "vallenato", "vpop"
     ],
     [
-      "afrobeat", "afrobeats", "amapiano", "ambient", "bhangra", "bossanova", "carnatic", "dangdut", "drumandbass", "enka",
-      "fado", "filmi", "flamenco", "gamelan", "ghazal", "hardstyle", "hindustaniclassical", "honkytonk", "hyperpop", "industrial",
-      "lofi", "mathrock", "metalcore", "newwave", "phonk", "postrock", "qawwali", "rockabilly", "salsa", "samba",
-      "shoegaze", "ska", "soukous", "swing", "trance", "triphop", "zydeco"
+      "amapiano", "ambient", "anarchopunk", "animemusic", "arirang", "ashik", "bhangra", "blackgaze", "bluenote", "bollywood",
+      "bossanova", "breakcore", "britpop", "cailuong", "cajun", "campursari", "carnatic", "changgeuk", "cityfolk", "cpop",
+      "crustpunk", "darkwave", "dbeat", "deathcore", "djent", "doommetal", "doowop", "drill", "enka", "fado",
+      "filmi", "folkmetal", "funeraldoom", "gagok", "gamelan", "grime", "grindcore", "gugak", "guzhengmusic", "haehae",
+      "hardcorepunk", "highlife", "hindustaniclassical", "honkytonk", "idm", "industrial", "irishdancemusic", "irishrebelmusic", "irishshowbandmusic", "jeongak",
+      "jongmyojeryeak", "juju", "jungle", "kdramaost", "keroncong", "khoomei", "kindie", "klezmer", "koreanballad", "koreanhiphop",
+      "krautrock", "krb", "krock", "kroncong", "kunqu", "lukthung", "madchester", "mariachi", "mathrock", "melodicdeathmetal",
+      "metalcore", "minimalism", "minyo", "morinkhuurmusic", "motown", "mugham", "musiqueconcrete", "nhacvang", "nongak", "opm",
+      "outlawcountry", "pansori", "pekingopera", "phonk", "pinoyrock", "posthardcore", "postrock", "powermetal", "powerviolence", "ppop",
+      "progressivemetal", "qawwali", "raga", "rai", "riotgrrrl", "rockabilly", "samulnori", "sanjo", "shibuyakei", "shoegaze",
+      "sijosinging", "skatepunk", "skiffle", "sludgemetal", "stonermetal", "symphonicmetal", "technicaldeathmetal", "tpop", "triphop", "trot",
+      "twostep", "ukgarage", "vaporwave", "visualkei", "vocaloid", "witchhouse", "zydeco"
     ]
   ],
   // Name a type of soup
   55: [
     [
-      "chickennoodle", "chickensoup", "clamchowder", "tomato", "tomatosoup", "vegetable"
+      "broccolicheddar", "chickennoodle", "chili", "clamchowder", "creamofmushroom", "frenchonion", "lentil", "minestrone", "miso", "potato",
+      "splitpea", "tomato", "vegetable", "wonton"
     ],
     [
-      "frenchonion", "ramen"
+      "beefbarleysoup", "blackbeansoup", "borscht", "chickenanddumplingsoup", "chickenandricesoup", "creamofasparagussoup", "creamofbroccolisoup", "creamofcauliflowersoup", "creamofcelerysoup", "gazpacho",
+      "greenlentilsoup", "hamandbeansoup", "misosoup", "pho", "ramen", "redlentilsoup", "turkeynoodlesoup", "whitebeansoup"
     ],
     [
-      "alphabetsoup", "broccolicheddar", "butternutsquashsoup", "carrotsoup", "chickenandrice", "chickendumpling", "chickentortilla", "chickenwildrice", "chili", "cornchowder",
-      "creamofchicken", "creamofmushroom", "eggdrop", "gumbo", "hotandsoursoup", "italianweddingsoup", "lentil", "lentilsoup", "lobsterbisque", "matzoballsoup",
-      "minestrone", "miso", "misosoup", "pho", "potato", "potatoleek", "potatosoup", "pumpkinsoup", "splitpea", "tomatobasil",
-      "tortilla", "vegetablesoup", "weddingsoup", "wonton", "wontonsoup"
+      "acquacotta", "aguaditodepollo", "ajiacosantafereno", "alphabetsoup", "arrozcaldo", "avgolemono", "beefbarley", "beefstew", "birriabroth", "bisque",
+      "bouillabaisse", "bugeoguk", "butternutsquash", "butternutsquashsoup", "cabbage", "caldodecamaron", "caldodepescado", "caldodepollo", "caldoderes", "callaloo",
+      "carrotginger", "carrotsoup", "chickenandrice", "chickendumpling", "chickennoodlesoup", "chickensoup", "chickentortilla", "chickenwildrice", "chorba", "chowder",
+      "chupe", "chupedecamarones", "cioppino", "consomme", "cornchowder", "creamofchicken", "dakgaejang", "dwaejigukbap", "eforiro", "eggdrop",
+      "eggdropsoup", "eomukguk", "farinatasoup", "farrosoup", "frenchonionsoup", "fufusoup", "gomtang", "goulash", "goulashsoup", "gumbo",
+      "halaszle", "harira", "hotandsour", "hotandsoursoup", "irishbaconandcabbagesoup", "irishleekandpotatosoup", "irishnettlesoup", "irishpotatosoup", "irishseafoodchowder", "irishvegetablesoup",
+      "italianweddingsoup", "jjamppong", "kkorigomtang", "laksa", "leekandpotato", "lentilsoup", "lobsterbisque", "locrodepapa", "maafe", "maeuntang",
+      "manduguk", "matzoball", "matzoballsoup", "menudo", "moqueca", "mulligatawny", "nkatenkwan", "okrasoup", "oxtail", "pastaececi",
+      "pastaefagioli", "peaandham", "pepperpot", "potatoleek", "potatosoup", "pozole", "pozolerojo", "pozoleverde", "pumpkin", "pumpkinsoup",
+      "ribollita", "sancocho", "sancochodegallina", "shorba", "shorbatadas", "sogogimuguk", "sopadealbondigas", "sopadefideo", "sopadetortilla", "splitpeasoup",
+      "stew", "stracciatellasoup", "sundaeguk", "sundubu", "tomatobasil", "tomatosoup", "tomkha", "tomyum", "tortilla", "tortillasoup",
+      "udonsoup", "vegetablesoup", "vichyssoise", "weddingsoup", "wontonsoup", "zoni", "zuppatoscana"
     ],
     [
-      "avgolemono", "beefbarley", "bisque", "borscht", "bouillabaisse", "cioppino", "consomme", "eggdropsoup", "gazpacho", "goulash",
-      "harira", "hotandsour", "laksa", "matzoball", "menudo", "mulligatawny", "oxtail", "pastaefagioli", "peaandham", "pozole",
-      "ribollita", "sancocho", "sinigang", "tomkha", "tomyum", "tortillasoup", "udonsoup", "vichyssoise"
+      "ajiaco", "altang", "ashreshteh", "baechudoenjangguk", "bakkuttehsoup", "bakso", "banhcanh", "birdsnestsoup", "blackchickensoup", "boshintang",
+      "brownwindsor", "budaejjigae", "bulalo", "bulalosoup", "bunmam", "bunrieu", "caldoverde", "canhbun", "canhchua", "caolausoup",
+      "cawl", "cazuela", "cheonggukjangjjigae", "chueotang", "cockaleekie", "creamofcelery", "cullenskink", "dakgomtang", "doenjangjjigae", "dotorimukguk",
+      "doubleboiledsoup", "egusi", "ezogelin", "fasolada", "feijoada", "fishheadsoup", "fishmawsoup", "gaengjued", "gaengsom", "galbitang",
+      "gamjatang", "haejangguk", "herbalchickensoup", "hutieu", "jaecheopguk", "jidantong", "kadyosbaboylangka", "kaengliang", "kenchinjiru", "khaosoi",
+      "kimchijjigae", "kongnamulguk", "lapazbatchoy", "locro", "lotusrootsoup", "menestra", "mercimek", "mieayam", "miquangsoup", "misoramen",
+      "miyeokguk", "mockturtle", "mohinga", "molosoup", "mulhoe", "nilagangbaka", "oinaengguk", "okroshka", "oldfiresoup", "olgaengiguk",
+      "ozoni", "pancitmolo", "papayasoup", "pappaalpomodoro", "partanbree", "peppersoup", "porkribsoup", "pottage", "rassolnik", "rawon",
+      "samgyetang", "sanlatang", "sayurasem", "sayurlodeh", "scotchbroth", "scouse", "seolleongtang", "sharkfinsoup", "shchi", "shioramen",
+      "shirowat", "shoyuramen", "sinigang", "siraegiguk", "solyanka", "sopaazteca", "sopadelima", "sopbuntut", "sopiga", "sotobetawi",
+      "sotolamongan", "sourfishsoup", "suanlatang", "sujebi", "sundubujjigae", "sweetcornsoup", "tantanmen", "tarator", "tarhana", "tinola",
+      "tinolangmanok", "tomkhagai", "tomsaap", "tomyumgoong", "tongsui", "tonjiru", "tonkotsuramen", "toranguk", "trahana", "tteokguk",
+      "ukha", "waterzooi", "wintermelonsoup", "yayla", "yaylacorbas", "yukgaejang"
     ]
   ],
   // Name a type of cookie
   56: [
     [
-      "chocolatechip", "oatmealraisin", "peanutbutter", "sugar"
+      "chocchipcookie", "chocolatechip", "gingerbread", "macaron", "oatmealraisin", "peanutbutter", "shortbread", "snickerdoodle", "sugar"
     ],
     [
-      "macaron", "snickerdoodle"
+      "biscotti", "chocolatecrinklecookie", "doublechocolatecookie", "fortunecookie", "lemonshortbread", "lemonsugarcookie", "macaroon", "monstercookie", "oatmealchocolatechip", "oatmealcoconutcookie",
+      "oatmealcranberrycookie", "oreo", "peanutbutterblossom", "pumpkinchocolatechipcookie", "pumpkinspicecookie", "whitechocolatemacadamiacookie"
     ],
     [
-      "biscoff", "biscotti", "blackandwhite", "buttercookie", "buttercookies", "chipsahoy", "dosidos", "doublechocolate", "famousamos", "fortunecookie",
-      "gingerbread", "gingersnap", "keebler", "lemon", "macadamia", "macaroon", "molasses", "nutterbutter", "oatmeal", "oreo",
-      "samoas", "shortbread", "tagalongs", "thinmints", "timtam", "trefoils", "whitechocolatemacadamia", "whoopiepie"
+      "alfajor", "alfajores", "almondcookie", "amaretti", "anzac", "bacididama", "biscoff", "blackandwhite", "blackandwhitecookie", "blacksesamecookie",
+      "brookie", "bruttimabuoni", "buttercookie", "canestrelli", "chinesealmondcookie", "chipsahoy", "coconutcreambiscuit", "dasik", "dosidos", "doublechocolate",
+      "famousamos", "florentine", "gingersnap", "hamantaschen", "hermit", "hojichacookie", "irishshortbread", "italianrainbowcookie", "italianweddingcookie", "keebler",
+      "kimberleybiscuit", "kipferl", "krumkake", "lemon", "lemoncrinkle", "linzer", "linzercookie", "macadamia", "madeleine", "maejakgwa",
+      "mandelbrot", "matchacookie", "mexicanwedding", "mexicanweddingcookie", "mikadobiscuit", "molasses", "molassescookie", "nutterbutter", "oatmeal", "peanutbuttercookie",
+      "pecansandies", "pizzelle", "polvoron", "redbeancookie", "ricciarelli", "rosettecookie", "rugelach", "russianteacake", "samoas", "speculaas",
+      "speculoos", "spritzcookie", "stroopwafel", "sugarcookie", "tagalongs", "thinmints", "thumbprint", "thumbprintcookie", "timtam", "trefoils",
+      "walnutcookie", "whitechocolatemacadamia", "whoopiepie", "yakgwa"
     ],
     [
-      "alfajor", "alfajores", "amaretti", "anzac", "blackandwhitecookie", "cantucci", "florentine", "hermit", "lebkuchen", "linzer",
-      "maamoul", "madeleine", "mexicanwedding", "mooncake", "pfeffernusse", "pizzelle", "polvoron", "rugelach", "russianteacake", "sesamesnaps",
-      "speculaas", "speculoos", "spritz", "stroopwafel", "thumbprint"
+      "aniseedwafer", "aniseplatzchen", "baslerbrunsli", "bennewafers", "bourbonbiscuit", "bredele", "buttercookies", "cantucci", "croquants", "custardcream",
+      "digestive", "ensaymada", "fignewton", "financier", "galletasdenata", "garibaldi", "hobnob", "jammiedodger", "joefroggers", "kolaczki",
+      "kuesemprit", "ladyfinger", "languedechat", "languesdechat", "lebkuchen", "linzeraugen", "lornadoone", "mailanderli", "mintmilano", "mooncake",
+      "nastar", "navettes", "nevaditos", "nicebiscuit", "nillawafer", "oreothins", "paletsbretons", "palmier", "palmiers", "pepperidgefarmmilano",
+      "petitbeurre", "pfeffernusse", "pineappletart", "putoseco", "reginelle", "rosettes", "rosquillas", "sable", "sablebreton", "sandbakkels",
+      "savoiardi", "sesamesnaps", "snickerdoodles", "spitzbuben", "springerle", "spritz", "tuile", "vanillekipferl", "viennafinger", "zimtsterne"
     ]
   ],
   // Name a type of dance
   57: [
     [
-      "ballet", "hiphop", "salsa", "tango", "tap", "waltz"
+      "ballet", "hiphop", "jazz", "linedancing", "macarena", "salsa", "squaredance", "swing", "tango", "tap",
+      "waltz"
     ],
     [
-      "breakdance", "macarena"
+      "breakdance", "breakdancing", "chacha", "chairdance", "commercialdance", "flamenco", "foxtrot", "heelsdance", "hiphopfreestyle", "housedance",
+      "krumping", "locking", "lyricaljazz", "moonwalk", "popping", "robotdance", "rumba", "samba", "shuffledance", "streetjazz",
+      "voguing", "waacking"
     ],
     [
-      "ballroom", "cancan", "chacha", "chachaslide", "charleston", "conga", "contemporary", "dab", "disco", "electricslide",
-      "flamenco", "floss", "foxtrot", "gangnamstyle", "hula", "irishstep", "jazz", "jitterbug", "limbo", "lindyhop",
-      "linedance", "linedancing", "lyrical", "modern", "moonwalk", "poledancing", "riverdance", "robotdance", "rumba", "samba",
-      "squaredance", "swing", "therobot", "theworm", "twerk", "twist", "vogue", "zumba"
+      "afrodance", "ardah", "azonto", "bachata", "ballroom", "bellydance", "bhangra", "bollywood", "cancan", "capoeira",
+      "ceilidance", "chachaslide", "charleston", "conga", "contemporary", "contradance", "coupedecale", "dab", "dancehall", "dervishdance",
+      "disco", "electricslide", "floss", "gangnamstyle", "gwaragwara", "hula", "irishhornpipe", "irishjig", "irishreel", "irishsetdance",
+      "irishslipjig", "irishstep", "irishstepdance", "jazzfunk", "jitterbug", "jive", "khaleeji", "kompa", "kudurodance", "limbo",
+      "lindyhop", "linedance", "lyrical", "makossadance", "mapouka", "merengue", "modern", "moderndance", "ndombolo", "pasodoble",
+      "poledancing", "polka", "quickstep", "raqsbaladi", "riverdance", "seannosdance", "semba", "socadance", "soukousdance", "tarraxinha",
+      "therobot", "theworm", "twerk", "twist", "urbankiz", "vogue", "whirlingdervish", "zouklove", "zumba"
     ],
     [
-      "bachata", "bellydance", "bhangra", "bharatanatyam", "bollywood", "capoeira", "cossack", "dabke", "dandiya", "garba",
-      "haka", "housedance", "jive", "kathak", "krump", "krumping", "locking", "mashedpotato", "merengue", "pasodoble",
-      "polka", "popping", "quickstep", "shuffledance", "voguing", "waacking", "whirlingdervish"
+      "apsaradance", "baiao", "bailecito", "balboa", "bambuco", "bharatanatyam", "bihu", "bonodori", "brushdance", "buchaechum",
+      "buchaedance", "buckdancing", "bump", "bunnyhop", "butoh", "buyo", "cabbagepatch", "carimbo", "carlton", "catira",
+      "chacarera", "cheoyongmu", "chhau", "chunaengjeon", "chunaengmu", "clogging", "collegiateshag", "cossack", "cossackdance", "coverdance",
+      "cueca", "cupidshuffle", "dandiya", "dougie", "dragondance", "eastcoastswing", "fandance", "fandancing", "flatfooting", "forrouniversitario",
+      "frevo", "frug", "ganggangsullae", "garba", "ghoomar", "giddha", "gumboot", "gumbootdance", "haka", "handjive",
+      "hanryangmu", "harlemshake", "hitchhiker", "hopak", "hora", "huaynodance", "hustle", "jangguchum", "jerk", "jinjugeommu",
+      "joropo", "kabuki", "kagura", "kalbelia", "kathak", "kathakali", "kpopdance", "kuchipudi", "lavani", "lawnmower",
+      "likay", "liondance", "locomotion", "madison", "malambo", "manipuri", "maracatu", "marinera", "mashedpotato", "maskdance",
+      "maypole", "mohiniyattam", "monkey", "morrisdance", "naenae", "noh", "nongakdance", "odissi", "pantsula", "pasillo",
+      "peacockdance", "pericon", "pisadinha", "pointchoreography", "pony", "ramwong", "ribbondance", "robam", "rouf", "runningman",
+      "salpuri", "sambadegafieira", "sambaderoda", "samulnoridance", "sattriya", "seungmu", "shag", "sirtaki", "souljaboy", "sprinkler",
+      "stankyleg", "stroll", "swim", "taepyeongmu", "talchum", "tinikling", "umteyo", "watusi", "westcoastswing", "whip",
+      "wobble", "xote", "yakshagana", "yangko", "zamba"
     ]
   ],
   // Name a school subject
   58: [
     [
-      "art", "english", "geography", "gym", "history", "math", "music", "pe", "reading", "science",
-      "socialstudies", "ushistory", "worldhistory", "writing"
+      "art", "calculus", "english", "french", "geography", "gym", "history", "math", "music", "pe",
+      "science", "spanish"
     ],
     [
-      "calculus", "philosophy"
+      "algebra", "biology", "chemistry", "computerscience", "economics", "geometry", "physics"
     ],
     [
-      "algebra", "band", "biology", "ceramics", "chemistry", "choir", "civics", "coding", "computerscience", "drama",
-      "drawing", "driversed", "earthscience", "economics", "ethics", "french", "geometry", "german", "government", "graphicdesign",
-      "health", "homeeconomics", "homeroom", "journalism", "literature", "nutrition", "orchestra", "painting", "physics", "pottery",
-      "precalculus", "psychology", "recess", "religion", "sculpture", "shop", "sociology", "spanish", "spelling", "statistics",
-      "studyhall", "theater", "trigonometry", "webdesign", "yearbook"
+      "anatomy", "astronomy", "band", "choir", "civics", "coding", "drama", "earthscience", "ethics", "german",
+      "government", "health", "homeeconomics", "journalism", "latin", "literature", "mediastudies", "orchestra", "philosophy", "photography",
+      "psychology", "reading", "religion", "religiousstudies", "robotics", "shop", "socialstudies", "sociology", "spelling", "statistics",
+      "theater", "trigonometry", "ushistory", "woodshop", "worldhistory", "writing"
     ],
     [
-      "accounting", "anatomy", "anthropology", "archaeology", "astronomy", "botany", "business", "debate", "environmentalscience", "forensics",
-      "geology", "latin", "linguistics", "mediastudies", "meteorology", "microbiology", "oceanography", "pharmacology", "photography", "publichealth",
-      "religiousstudies", "robotics", "woodshop", "zoology"
+      "accounting", "ag", "agriculture", "anthropology", "apbiology", "apcalculus", "apchemistry", "aphistory", "aplang", "aplit",
+      "apphysics", "arabic", "archaeology", "asl", "autoshop", "botany", "business", "ceramics", "childdevelopment", "classics",
+      "constitutionallaw", "culinaryarts", "debate", "differentialequations", "drawing", "driversed", "ecology", "entrepreneurship", "environmentalscience", "forensics",
+      "genetics", "geology", "graphicdesign", "homeroom", "horticulture", "italian", "japanese", "korean", "linearalgebra", "linguistics",
+      "macroeconomics", "mandarin", "marketing", "metalshop", "meteorology", "microbiology", "microeconomics", "mythology", "nutrition", "oceanography",
+      "organicchemistry", "painting", "pharmacology", "politicalscience", "pottery", "precalc", "precalculus", "publichealth", "recess", "russian",
+      "sculpture", "signlanguage", "studyhall", "webdesign", "welding", "yearbook", "zoology"
     ]
   ],
   // Name a bone in the human body
   59: [
     [
-      "femur", "fibula", "humerus", "rib", "ribs", "skull", "spine", "tibia"
+      "coccyx", "femur", "fibula", "humerus", "jaw", "jawbone", "radius", "rib", "ribs", "skull",
+      "spine", "tibia", "ulna", "vertebra"
     ],
     [
-      "coccyx", "patella"
+      "clavicle", "mandible", "patella", "pelvis", "scapula", "sternum"
     ],
     [
-      "carpals", "cervical", "clavicle", "cranium", "hipbone", "jaw", "jawbone", "lumbar", "mandible", "metacarpals",
-      "metatarsals", "nasalbone", "pelvis", "phalanx", "radius", "scapula", "sternum", "tarsals", "thoracic", "ulna",
-      "vertebra"
+      "atlas", "axis", "calcaneus", "carpals", "cervical", "cranium", "frontal", "hipbone", "ilium", "ischium",
+      "lumbar", "maxilla", "metacarpals", "metatarsals", "occipital", "parietal", "phalanges", "pubis", "sacrum", "talus",
+      "tarsals", "temporal", "thoracic", "zygomatic"
     ],
     [
-      "atlas", "axis", "calcaneus", "cuboid", "ethmoid", "falserib", "floatingrib", "frontal", "hyoid", "ilium",
-      "incus", "ischium", "lacrimal", "malleus", "manubrium", "maxilla", "metacarpal", "metatarsal", "navicular", "occipital",
-      "occipitalbone", "parietal", "parietalbone", "phalanges", "pubis", "sacrum", "scaphoid", "sphenoid", "stapes", "talus",
-      "temporal", "temporalbone", "truerib", "zygomatic"
+      "acromion", "coracoid", "cuneiform", "ethmoid", "falserib", "floatingrib", "foramenmagnum", "glenoid", "greatertrochanter", "hyoid",
+      "incus", "inferiornasalconcha", "lacrimal", "malleus", "manubrium", "mastoid", "metacarpal", "metatarsal", "nasalbone", "occipitalbone",
+      "olecranon", "palatine", "parietalbone", "phalanx", "pterygoid", "scaphoid", "sellaturcica", "sesamoid", "sphenoid", "stapes",
+      "styloid", "temporalbone", "trapezium", "trapezoid", "truerib", "vomer", "xiphoidprocess", "zygomaticarch"
     ]
   ],
   // Name a European country
@@ -1451,15 +2224,15 @@ const HIGH_SCHOOL_RARITIES = {
       "france", "germany", "italy", "russia", "spain", "unitedkingdom"
     ],
     [
-      "iceland", "liechtenstein", "vaticancity"
-    ],
-    [
       "austria", "belgium", "denmark", "finland", "greece", "ireland", "netherlands", "norway", "poland", "portugal",
       "sweden", "switzerland", "turkey", "ukraine"
     ],
     [
-      "albania", "armenia", "azerbaijan", "belarus", "bosniaandherzegovina", "bulgaria", "croatia", "czechia", "estonia", "georgia",
-      "hungary", "kazakhstan", "latvia", "lithuania", "monaco", "romania", "serbia", "slovakia", "slovenia"
+      "belarus", "bulgaria", "croatia", "czechia", "hungary", "iceland", "kazakhstan", "romania", "serbia"
+    ],
+    [
+      "albania", "armenia", "azerbaijan", "bosniaandherzegovina", "cyprus", "estonia", "georgia", "kosovo", "latvia", "lithuania",
+      "luxembourg", "malta", "moldova", "monaco", "montenegro", "northmacedonia", "slovakia", "slovenia", "vaticancity"
     ]
   ],
   // Name an Asian country
@@ -1468,35 +2241,31 @@ const HIGH_SCHOOL_RARITIES = {
       "china", "india", "japan", "russia", "southkorea"
     ],
     [
-      "mongolia", "northkorea"
+      "indonesia", "israel", "northkorea", "pakistan", "philippines", "saudiarabia", "thailand", "turkey", "vietnam"
     ],
     [
-      "afghanistan", "indonesia", "iran", "iraq", "israel", "pakistan", "palestine", "philippines", "saudiarabia", "taiwan",
-      "thailand", "turkey", "vietnam"
+      "afghanistan", "bangladesh", "cambodia", "iran", "iraq", "kazakhstan", "malaysia", "mongolia", "nepal", "palestine",
+      "qatar", "singapore", "srilanka", "syria", "taiwan", "unitedarabemirates"
     ],
     [
-      "armenia", "azerbaijan", "bangladesh", "bhutan", "cambodia", "georgia", "jordan", "kazakhstan", "kuwait", "laos",
-      "lebanon", "malaysia", "maldives", "myanmar", "nepal", "oman", "qatar", "singapore", "srilanka", "syria",
-      "unitedarabemirates", "uzbekistan", "yemen"
+      "armenia", "azerbaijan", "bahrain", "bhutan", "cyprus", "georgia", "jordan", "kuwait", "kyrgyzstan", "laos",
+      "lebanon", "maldives", "myanmar", "oman", "tajikistan", "turkmenistan", "uzbekistan", "yemen"
     ]
   ],
   // Name an African country
   62: [
     [
-      "egypt", "kenya", "nigeria", "southafrica"
     ],
     [
-      "madagascar", "zimbabwe"
+      "egypt", "southafrica"
     ],
     [
-      "algeria", "democraticrepublicofthecongo", "ethiopia", "ghana", "libya", "morocco", "somalia", "sudan", "tanzania", "tunisia",
-      "uganda"
+      "algeria", "ethiopia", "ghana", "kenya", "madagascar", "morocco", "nigeria", "tanzania", "tunisia", "zimbabwe"
     ],
     [
-      "angola", "benin", "botswana", "burkinafaso", "burundi", "caboverde", "cameroon", "centralafricanrepublic", "chad", "comoros",
-      "cotedivoire", "djibouti", "equatorialguinea", "eritrea", "eswatini", "gabon", "gambia", "guinea", "guineabissau", "lesotho",
-      "liberia", "malawi", "mali", "mauritania", "mauritius", "mozambique", "namibia", "niger", "republicofthecongo", "rwanda",
-      "senegal", "seychelles", "sierraleone", "southsudan", "togo", "zambia"
+      "angola", "botswana", "burundi", "cameroon", "chad", "cotedivoire", "democraticrepublicofthecongo", "guinea", "liberia", "libya",
+      "malawi", "mali", "mozambique", "namibia", "niger", "republicofthecongo", "rwanda", "senegal", "somalia", "southsudan",
+      "sudan", "togo", "uganda", "zambia"
     ]
   ],
   // Name a US state capital
@@ -1519,48 +2288,86 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a Norse god or being
   64: [
     [
-      "loki", "odin", "thor"
+      "freya", "jormungandr", "loki", "odin", "sif", "sleipnir", "thor"
     ],
     [
-      "fenrir", "jormungandr"
+      "baldur", "fenrir", "freyr", "frigg", "heimdall", "tyr"
     ],
     [
-      "baldur", "freya", "freyr", "frigg", "heimdall", "hel", "mjolnir", "sif", "sleipnir", "tyr",
-      "valkyrie", "valkyries", "yggdrasil"
+      "aegir", "audhumla", "bestla", "bor", "bragi", "buri", "forseti", "gerd", "gullveig", "hermod",
+      "huginn", "idun", "magni", "mimir", "modi", "muninn", "nanna", "norns", "ran", "sigyn",
+      "surtr", "ullr", "valkyrie", "yggdrasil", "ymir"
     ],
     [
-      "aegir", "angrboda", "bragi", "forseti", "gungnir", "hermod", "hodr", "huginn", "idun", "magni",
-      "mani", "mimir", "modi", "muninn", "nanna", "nidhogg", "njord", "norns", "ran", "ratatoskr",
-      "sigyn", "skadi", "sol", "surtr", "svadilfari", "ullr", "vali", "vidar", "ymir"
+      "angrboda", "dagr", "eir", "fulla", "geirrod", "gleipnir", "gna", "gullinbursti", "hel", "hildisvini",
+      "hlin", "hodr", "hrungnir", "jarnsaxa", "jord", "lofn", "mani", "njord", "nott", "rind",
+      "saga", "sjofn", "skadi", "skrymir", "snotra", "sol", "svadilfari", "syn", "thrud", "thrym",
+      "utgardloki", "vali", "valkyries", "var", "vidar", "vor"
     ]
   ],
   // Name a band or music group
   65: [
     [
-      "blackpink", "bts", "imaginedragons", "metallica", "nirvana", "queen", "rollingstones", "thebeatles"
+      "acdc", "aerosmith", "blackpink", "bts", "coldplay", "eagles", "fleetwoodmac", "imaginedragons", "journey", "kiss",
+      "ledzeppelin", "metallica", "nirvana", "pinkfloyd", "queen", "rollingstones", "thebeatles", "thewho", "u2"
     ],
     [
-      "ledzeppelin", "pinkfloyd"
+      "arcticmonkeys", "bonjovi", "boyzone", "foofighters", "greenday", "gunsnroses", "linkinpark", "maroon5", "mychemicalromance", "oasis",
+      "radiohead", "redhotchilipeppers", "thechieftains", "thecorrs", "thecranberries", "thedubliners", "thescript", "thinlizzy", "twice", "westlife"
     ],
     [
-      "acdc", "aerosmith", "aespa", "aha", "aliceinchains", "arcticmonkeys", "babymonster", "backstreetboys", "beegees", "bigbang",
-      "blondie", "bonjovi", "boston", "chicago", "coldplay", "creedenceclearwaterrevival", "defleppard", "depechemode", "destinyschild", "duranduran",
-      "eagles", "earthwindandfire", "enhypen", "exo", "falloutboy", "fleetwoodmac", "foofighters", "foreigner", "fun", "girlsgeneration",
-      "greenday", "gunsnroses", "heart", "ive", "journey", "joydivision", "judaspriest", "kansas", "kingsofleon", "kiss",
-      "korn", "linkinpark", "lynyrdskynyrd", "maroon5", "motleycrue", "motorhead", "mumfordandsons", "muse", "mychemicalromance", "newjeans",
-      "neworder", "nodoubt", "nsync", "oasis", "onedirection", "panicatthedisco", "pantera", "pearljam", "pixies", "poison",
-      "radiohead", "rageagainstthemachine", "ramones", "redhotchilipeppers", "rem", "scorpions", "sexpistols", "shinee", "slayer", "soundgarden",
-      "spicegirls", "straykids", "styx", "sublime", "tearsforfears", "thebeachboys", "thechainsmokers", "theclash", "thedoors", "thejackson5",
-      "thejonasbrothers", "thelumineers", "themonkees", "theoffspring", "thepolice", "thesupremes", "thewhitestripes", "thewho", "tlc", "tool",
-      "toto", "twentyonepilots", "twice", "twistedsister", "txt", "u2", "vanhalen", "walkthemoon", "wham", "zztop"
+      "3doorsdown", "4minute", "abba", "aha", "aliceinchains", "altan", "anthrax", "ash", "aslan", "babymonster",
+      "backstreetboys", "bap", "beegees", "bellx1", "bigbang", "billlie", "blacksabbath", "blink182", "blockb", "blondie",
+      "blur", "boston", "btob", "celticthunder", "celticwoman", "cheaptrick", "chicago", "cix", "clannad", "countingcrows",
+      "creed", "creedenceclearwaterrevival", "daftpunk", "danu", "deeppurple", "defleppard", "delorentos", "depechemode", "dervish", "destinyschild",
+      "dreamtheater", "duranduran", "earthwindandfire", "everglow", "exo", "falloutboy", "fiftyfifty", "fontainesdc", "foreigner", "fun",
+      "genesis", "gillaband", "girlsgeneration", "gojira", "googoodolls", "gorillaz", "h1key", "hamsandwich", "heart", "hootieandtheblowfish",
+      "hothouseflowers", "incubus", "inhaler", "ioi", "ironmaiden", "izone", "jethrotull", "joydivision", "judaspriest", "justmustard",
+      "kansas", "kard", "keane", "kingsofleon", "kissoflife", "kneecap", "kodaline", "koolandthegang", "korn", "lankum",
+      "lifehouse", "lunasa", "lynyrdskynyrd", "marillion", "matchboxtwenty", "megadeth", "motleycrue", "motorhead", "mumfordandsons", "muse",
+      "newjeans", "neworder", "nickelback", "nodoubt", "nsync", "onedirection", "onewe", "opeth", "panicatthedisco", "pantera",
+      "paramore", "passenger", "pearljam", "picturethis", "pillowqueens", "pixies", "planxty", "poison", "pulp", "purplekiss",
+      "quietriot", "qwer", "rageagainstthemachine", "ramones", "redvelvet", "rem", "reospeedwagon", "rush", "scorpions", "seventeen",
+      "sexpistols", "shinee", "slayer", "slipknot", "snowpatrol", "somethinghappens", "soundgarden", "spicegirls", "sprints", "staind",
+      "stifflittlefingers", "straykids", "styx", "sublime", "suede", "systemofadown", "tameimpala", "tara", "tearsforfears", "the1975",
+      "theacademic", "thebangles", "thebeachboys", "theblackkeys", "theblizzards", "theboomtownrats", "thebothyband", "thechainsmokers", "theclancybrothers", "theclash",
+      "thecoronas", "thecure", "thedivinecomedy", "thedoors", "theframes", "thefray", "thefureys", "thegloaming", "thegogos", "thehighkings",
+      "theirishtenors", "thejackson5", "thejonasbrothers", "thekillers", "thelumineers", "themarywallopers", "themonkees", "themurdercapital", "theoffspring", "thepolice",
+      "thepretenders", "theriptidemovement", "therubberbandits", "thesawdoctors", "thescratch", "thesmiths", "thestoneroses", "thestrokes", "thestrypes", "thestunning",
+      "thesupremes", "thetemptations", "thethrills", "theundertones", "theverve", "thewhitestripes", "thewolfetones", "thirdeyeblind", "tlc", "tool",
+      "toto", "train", "travis", "triples", "tvxq", "twentyonepilots", "twistedsister", "vampireweekend", "vanhalen", "walkingoncars",
+      "walkthemoon", "wannaone", "weezer", "wham", "whitesnake", "wondergirls", "x1", "yes", "yevagabonds", "youngposse",
+      "zztop"
     ],
     [
-      "abba", "anthrax", "ateez", "blacksabbath", "blink182", "blur", "cheaptrick", "cocteautwins", "daftpunk", "deeppurple",
-      "evanescence", "genesis", "gorillaz", "incubus", "ironmaiden", "koolandthegang", "lesserafim", "megadeth", "mgmt", "neutralmilkhotel",
-      "paramore", "passenger", "phoenix", "pulp", "quietriot", "redvelvet", "reospeedwagon", "rush", "seventeen", "slipknot",
-      "slowdive", "suede", "systemofadown", "tameimpala", "the1975", "thebangles", "theblackkeys", "thecranberries", "thecure", "thegogos",
-      "thekillers", "thepretenders", "thesmiths", "thestoneroses", "thestrokes", "thetemptations", "vampireweekend", "weezer", "whitesnake", "wondergirls",
-      "yes"
+      "100", "10cm", "24k", "2am", "2ne1", "2pm", "adebisishank", "aespa", "afterschool", "ahouse",
+      "air", "akmu", "alltvvins", "andsoiwatchyoufromafar", "aoa", "apink", "april", "arashi", "ateez", "b1a4",
+      "babymetal", "babyvox", "badbrains", "badreligion", "badvillain", "basementjaxx", "beast", "belleandsebastian", "beoga", "bestie",
+      "bhangraboys", "bicurious", "big", "bitchfalcon", "blackflag", "boardsofcanada", "bolbbalgan4", "boynextdoor", "boysrepublic", "browneyedgirls",
+      "builttospill", "bwitched", "can", "cherishtheladies", "cherrybullet", "classy", "clc", "clon", "cnblue", "cocteautwins",
+      "cool", "cravity", "crayonpop", "crossgene", "cryingnut", "csr", "dalshabet", "davichi", "day6", "deadkennedys",
+      "dedannan", "descendents", "deulgukhwa", "devo", "dia", "dinosaurjr", "djdoc", "dkb", "dream", "dreamcatcher",
+      "drunkentiger", "dynamicduo", "emersonlakeandpalmer", "empireofthesun", "enhypen", "epex", "epikhigh", "exid", "explosionsinthesky", "faithless",
+      "felakutiandafrica70", "fightlikeapes", "finkl", "flook", "forestella", "fourmenandadog", "fromis9", "ftisland", "futurekingsofspain", "fx",
+      "gentlegiant", "gfriend", "gidle", "girlsday", "god", "godspeedyoublackemperor", "goitse", "got7", "grada", "groovearmada",
+      "gugudan", "gurriers", "gwsn", "hearts2hearts", "hellovenus", "history", "hot", "huskerdu", "hyukoh", "ikon",
+      "illit", "imfact", "infinite", "itzy", "ive", "jambinai", "jannabi", "jaurim", "jedward", "jewelry",
+      "jj72", "justice", "kara", "kep1er", "kerbdog", "kiiikiii", "kila", "kimkwangseok", "kingcrimson", "knk",
+      "koyote", "kraftwerk", "laboum", "leenalchi", "leessang", "leftfield", "legalaxie", "lesserafim", "liadan", "lightsum",
+      "loona", "lovelyz", "lucy", "malimusic", "mamamoo", "massiveattack", "mblaq", "meovv", "mgmt", "mhaol",
+      "minorthreat", "misfits", "missa", "mogwai", "monstax", "movinghearts", "mybloodyvalentine", "myname", "nacasaidigh", "nature",
+      "nct", "nell", "neu", "neutralmilkhotel", "newdad", "nflying", "ninemuses", "nmixx", "nobrain", "nofx",
+      "nuest", "ofmonstersandmen", "ohmygirl", "onlyoneof", "orangecaramel", "orbital", "p1harmony", "pavement", "phoenix", "portishead",
+      "pristin", "rainbow", "rancid", "republicofloose", "rescene", "riize", "rocketpunch", "rollerskateskinny", "rollingquartz", "royksopp",
+      "sanulrim", "saymyname", "sechskies", "secret", "seeya", "seotaijiandboys", "ses", "shinhwa", "sigurros", "silverbacks",
+      "sistar", "six", "slowdive", "socialdistortion", "socksinthefryingpan", "solas", "sonamoo", "sonicyouth", "soran", "souadmassi",
+      "spica", "standingegg", "stayc", "stocktonswing", "superjunior", "talkingheads", "tangerinedream", "television", "tempest", "the4ofus",
+      "thealteredhours", "theanswer", "theb52s", "thebonnymen", "theboyz", "thebreeders", "thechemicalbrothers", "theclockworks", "thedublincityramblers", "thedublinlegends",
+      "thefatladysings", "thefrankandwalters", "thehenrygirls", "thehu", "thekilfenoraceiliband", "theknife", "theolllam", "theprodigy", "theraines", "therapy",
+      "therattlingkind", "thereplacements", "thesultansofpingfc", "thetullaceiliband", "thevelvetunderground", "thumper", "treasure", "tribe", "turbo", "turn",
+      "tws", "txt", "underworld", "unis", "up10tion", "urbanzakapa", "vav", "victon", "villagers", "vixx",
+      "webanjo3", "wecutcorners", "weeekly", "wekimeki", "whippingboy", "winner", "wjsn", "wooah", "x", "xdinaryheroes",
+      "xikers", "yoasobi", "zerobaseone"
     ]
   ],
   // Name a singer or rapper
@@ -1851,639 +2658,1091 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a Disney character
   71: [
     [
-      "anna", "donaldduck", "elsa", "goofy", "mickeymouse", "minniemouse", "pluto", "simba", "stitch"
+      "anna", "aurora", "buzzlightyear", "cinderella", "donaldduck", "elsa", "genie", "goofy", "mickeymouse", "minniemouse",
+      "mufasa", "nala", "olaf", "ping", "pluto", "po", "pocahontas", "scar", "simba", "snowwhite",
+      "stitch", "tiana", "woody"
     ],
     [
-      "genie", "scar"
+      "aladdin", "ariel", "belle", "jasmine", "moana", "mulan", "pumbaa", "rapunzel", "timon"
     ],
     [
-      "aladdin", "antonio", "ariel", "aurora", "bagheera", "baloo", "bambi", "belle", "boo", "bopeep",
-      "bruce", "bullseye", "buzzlightyear", "camilo", "captainhook", "carlfredricksen", "chiefbogo", "chip", "cinderella", "coco",
-      "cruelladevil", "crush", "dante", "dochudson", "dolores", "dory", "drfacilier", "dug", "dumbo", "eric",
-      "esmeralda", "eve", "fixitfelix", "flash", "flower", "flynnrider", "forky", "frollo", "geppetto", "gill",
-      "hades", "hamm", "hans", "hector", "hercules", "isabela", "jafar", "jane", "jasmine", "jessie",
-      "jiminycricket", "kaa", "kevin", "kinglouie", "kristoff", "lady", "lightningmcqueen", "linguini", "lotso", "luisa",
-      "maleficent", "marlin", "marshmallow", "mater", "maximus", "megara", "merida", "miguel", "mikewazowski", "moana",
-      "mothergothel", "mowgli", "mrpotatohead", "mrspotatohead", "mufasa", "mulan", "nala", "nemo", "olaf", "pascal",
-      "peterpan", "ping", "pinocchio", "po", "pocahontas", "princecharming", "princephillip", "pua", "pumbaa", "quasimodo",
-      "queenofhearts", "rafiki", "rajah", "randall", "rapunzel", "remy", "rex", "russell", "sally", "shang",
-      "sherekhan", "slinky", "snowwhite", "sully", "sultan", "sven", "tamatoa", "tarzan", "thebeast", "thumper",
-      "tiana", "timon", "tinkerbell", "tramp", "ursula", "walle", "wendy", "whiterabbit", "woody", "zazu"
+      "abu", "alice", "am", "anastasia", "anger", "anita", "antonio", "atta", "bagheera", "baloo",
+      "bambi", "bashful", "basil", "baymax", "bernard", "bianca", "bingbong", "boo", "bopeep", "briarrose",
+      "bruce", "bruno", "bullseye", "calhoun", "camilo", "captainhook", "carlfredricksen", "cheshirecat", "chiefbogo", "chienpo",
+      "chip", "coco", "cody", "cogsworth", "copper", "crikee", "cruelladevil", "crush", "dante", "dash",
+      "diablo", "disgust", "doc", "dochudson", "dolores", "dopey", "dory", "drizella", "dug", "dumbo",
+      "ednamode", "elastigirl", "eric", "esmeralda", "eve", "evilqueen", "fairygodmother", "fauna", "fear", "fixitfelix",
+      "flash", "flik", "flora", "flounder", "flower", "flynnrider", "forky", "fred", "frollo", "frozone",
+      "gaston", "geppetto", "gill", "gogo", "grumpy", "gus", "hades", "hamm", "hans", "happy",
+      "hector", "heihei", "hercules", "hiro", "honeylemon", "hopper", "horace", "iago", "isabela", "jackjack",
+      "jafar", "jane", "jaq", "jasper", "jessie", "jiminycricket", "jock", "joy", "judyhopps", "kaa",
+      "kevin", "khan", "kida", "kinglouie", "kristoff", "kronk", "kuzco", "lady", "ladytremaine", "lightningmcqueen",
+      "lilo", "ling", "linguini", "lishang", "lotso", "lucifer", "lucky", "luisa", "lumiere", "madhatter",
+      "maleficent", "marahute", "marlin", "marshmallow", "mater", "maui", "maximus", "megara", "meilee", "merida",
+      "merryweather", "miguel", "mikewazowski", "milo", "minglee", "mirabel", "mothergothel", "mowgli", "mrincredible", "mrpotatohead",
+      "mrspotatohead", "mrspotts", "mushu", "nemo", "nickwilde", "orville", "pacha", "pascal", "patch", "peg",
+      "penny", "perdita", "peterpan", "pinocchio", "pongo", "princecharming", "princeflorian", "princephillip", "pua", "quasimodo",
+      "queenofhearts", "rafiki", "rajah", "ralph", "randall", "ratigan", "remy", "rex", "riley", "roger",
+      "russell", "sadness", "sally", "sebastian", "shang", "sherekhan", "si", "sleepy", "slinky", "sneezy",
+      "stefan", "sully", "sultan", "sven", "syndrome", "tamatoa", "tarzan", "thebeast", "thehuntsman", "thumper",
+      "tinkerbell", "tod", "tramp", "trusty", "ursula", "vanellope", "violet", "walle", "wasabi", "wendy",
+      "whiterabbit", "yao", "yzma", "zazu"
     ],
     [
-      "abu", "alice", "archimedes", "baymax", "bruno", "cheshirecat", "clopin", "cogsworth", "flounder", "gaston",
-      "heihei", "hiro", "iago", "judyhopps", "kronk", "kuzco", "lilo", "lumiere", "madammim", "madhatter",
-      "maui", "merlin", "mirabel", "mrspotts", "mushu", "nickwilde", "ralph", "robinhood", "sebastian", "tefiti",
-      "vanellope", "yzma"
+      "archdeacon", "athena", "baloobear", "beagleboys", "bloat", "bonkers", "broadway", "bronx", "brooklyn", "bubbles",
+      "calliope", "cerberus", "chipanddale", "chipndalerescuerangers", "clio", "clopin", "coral", "daisyduck", "darkwingduck", "deb",
+      "demona", "dewey", "djali", "donkarnage", "drfacilier", "elisamaza", "erato", "euterpe", "famulan", "fatcat",
+      "felix", "flintheartglomgold", "gadgethackwrench", "gargoyles", "goliath", "gooftroop", "gosalyn", "gummibears", "gurgle", "gusgus",
+      "gyrogearloose", "hakon", "hera", "hudson", "huey", "hugo", "hydra", "jaqandgus", "kiara", "kion",
+      "kitcloudkicker", "kovu", "launchpadmcquack", "laverne", "lexington", "louie", "magicadespell", "mamacoco", "maxgoof", "meg",
+      "megavolt", "mei", "melpomene", "molly", "montereyjack", "negaduck", "nessus", "painandpanic", "peach", "pegasus",
+      "peglegpete", "pepita", "persephone", "phil", "philoctetes", "phoebe", "pj", "polyhymnia", "princenaveen", "quackerjack",
+      "raja", "rebeccacunningham", "scroogemcduck", "talespin", "tefiti", "teka", "terpsichore", "thalia", "urania", "victor",
+      "vitani", "webby", "wildcat", "xanatos", "zeus", "zipper", "zuri"
     ]
   ],
   // Name a video game character
   72: [
     [
-      "bowser", "donkeykong", "kirby", "link", "luigi", "mario", "pikachu", "princesspeach", "sonic", "zelda"
+      "bowser", "creeper", "donkeykong", "ganondorf", "goromajima", "kirby", "laracroft", "link", "luigi", "makotonijima",
+      "mario", "masterchief", "pacman", "pikachu", "princesspeach", "samus", "sonic", "sora", "steve", "zelda"
     ],
     [
-      "creeper", "pacman", "steve"
+      "birdo", "blastoise", "boo", "cloudstrife", "crashbandicoot", "ditto", "dragonite", "drybones", "eevee", "epona",
+      "gengar", "geralt", "gyarados", "kamek", "kingdedede", "knuckles", "kratos", "magikarp", "megaman", "meowth",
+      "metaknight", "mew", "navi", "onix", "pauline", "psyduck", "sans", "snorlax", "solidsnake", "tails",
+      "toad", "toadette", "venusaur", "yoshi"
     ],
     [
-      "aerith", "aloy", "alphys", "alyxvance", "amyrose", "asgore", "ash", "bigthecat", "blue", "bowserjr",
-      "bulbasaur", "callie", "captainfalcon", "chara", "charizard", "chunli", "cloudstrife", "crankykong", "crashbandicoot", "cream",
-      "cuphead", "daisy", "darkpit", "daxter", "diddykong", "dixiekong", "doomguy", "doomslayer", "dreggman", "dva",
-      "eevee", "falco", "flowey", "franklinclinton", "funkykong", "ganondorf", "geralt", "goomba", "greninja", "iceclimbers",
-      "inkling", "isabelle", "ivysaur", "jak", "jigglypuff", "kingboo", "kingkrool", "kkslider", "knuckles", "koopatroopa",
-      "kratos", "laracroft", "littlemac", "lucario", "lucas", "lucina", "marina", "masterchief", "megaman", "metalsonic",
-      "mettaton", "mewtwo", "michaeldesanta", "mrgameandwatch", "mugman", "napstablook", "nathandrake", "palutena", "piranhaplant", "pit",
-      "rayman", "red", "rob", "robin", "rosalina", "rougethebat", "roy", "ryu", "samus", "sans",
-      "scorpion", "shadowthehedgehog", "shyguy", "silver", "slycooper", "solidsnake", "sora", "squirtle", "subzero", "sully",
-      "tails", "toad", "tomnook", "toriel", "trevorphilips", "undyne", "villager", "waluigi", "wario", "wheatley",
-      "yoshi"
+      "2b", "abigail", "adewale", "aerith", "agent3", "agent47", "ahri", "alakazam", "alear", "alexios",
+      "aloy", "alphys", "altair", "alyxvance", "amyrose", "anderson", "andrewryan", "ankha", "anpanman", "aran",
+      "arcanine", "arceus", "arno", "arthurmorgan", "asgore", "ash", "ashley", "atlas", "aveline", "badeline",
+      "bandagegirl", "bandanawaddledee", "banjo", "basim", "bayek", "bayonetta", "beedle", "ben", "bentley", "bigdaddy",
+      "bigman", "bigsmoke", "bigthecat", "billwilliamson", "blackmage", "blackpearlcookie", "blathers", "blue", "bobomb", "bookerdewitt",
+      "bowserjr", "brewster", "brick", "brock", "bulbasaur", "bulletbill", "byleth", "callie", "cappy", "captainfalcon",
+      "carljohnson", "carmelita", "cavejohnson", "celeste", "cesar", "chainchomp", "chara", "charginchuck", "charizard", "charlessmith",
+      "charmander", "chell", "chilipeppercookie", "chloefrazer", "chrom", "ciri", "cj", "clank", "claptrap", "claude",
+      "commandershepard", "connor", "corrin", "crankykong", "cream", "creampuffcookie", "cuphead", "custardcookieiii", "cynthia", "daisy",
+      "dandelion", "darkcacaocookie", "darkpit", "darkrai", "darksamus", "daroach", "daruk", "daxter", "decidueye", "demise",
+      "desmond", "dialga", "diddykong", "dimitri", "dixiekong", "djoctavio", "doomguy", "doomslayer", "doraemon", "dragonquesthero",
+      "dreggman", "duckhuntdog", "dukenukem", "dutchvanderlinde", "dva", "edelgard", "edi", "edwardkenway", "eivor", "elenafisher",
+      "elfilin", "eliwood", "elizabeth", "ellie", "espeon", "espressocookie", "evan", "eviefrye", "ezio", "falco",
+      "fi", "flareon", "flowey", "foxmccloud", "franklinclinton", "frisk", "frostqueencookie", "frye", "fuecoco", "funkykong",
+      "garchomp", "gardevoir", "garrus", "ghirahim", "gingerbrave", "giovanni", "giratina", "glados", "globox", "goldencheesecookie",
+      "gooey", "goomba", "gordonfreeman", "greninja", "grunt", "guybrushthreepwood", "hammerbro", "handsomejack", "harbinger", "hector",
+      "herbcookie", "hestu", "hollowknight", "hollyberrycookie", "honglu", "hooh", "hornet", "hoseamatthews", "iceclimbers", "ike",
+      "impa", "incineroar", "inkling", "isaac", "isabelle", "ivysaur", "jack", "jackmarston", "jacob", "jacobfrye",
+      "jak", "javierescuella", "jett", "jigglypuff", "jinsakai", "joel", "johnmarston", "joker", "jolteon", "kaidan",
+      "kappn", "karen", "kassandra", "kasumi", "kazooie", "kendl", "kenrosenberg", "kicks", "kingbobomb", "kingboo",
+      "kingkrool", "kingrauru", "kkslider", "knightcookie", "koopaparatroopa", "koopatroopa", "korok", "kraid", "label", "lakitu",
+      "lancevance", "lapras", "larrylaffer", "lattecookie", "legion", "lenny", "leonardodavinci", "liara", "licoricecookie", "lilith",
+      "littlemac", "littlesister", "louie", "lucario", "lucas", "lucina", "lugia", "luma", "luminous", "lyn",
+      "mabel", "machamp", "madeleinecookie", "madeline", "magolor", "marcuskincaid", "marie", "marina", "marshal", "marth",
+      "marx", "maxpayne", "meatboy", "mercedes", "metalsonic", "mettaton", "meursault", "mewtwo", "micahbell", "michaeldesanta",
+      "midna", "miifighter", "mimikyu", "mineru", "minmin", "mintchococookie", "mio", "mipha", "miranda", "misty",
+      "montymole", "moonlightcookie", "mordecai", "mordin", "motherbrain", "mrgameandwatch", "mugman", "murray", "n", "nabbit",
+      "naoe", "napstablook", "nathandrake", "ness", "nia", "nikobellic", "noah", "oatchi", "olimar", "ori",
+      "outis", "palkia", "palutena", "pancakecookie", "papyrus", "paula", "pbody", "pearl", "peppy", "peteypiranha",
+      "phantom", "phoenixwright", "pichu", "pinkbean", "piranhaplant", "pit", "pitayadragoncookie", "poo", "princesscookie", "professoregadd",
+      "professoroak", "purah", "purevanillacookie", "quaxly", "quirrel", "raichu", "ratchet", "rayman", "raymond", "rayquaza",
+      "red", "redd", "redvelvetcookie", "resetti", "revali", "rex", "richterbelmont", "ridley", "riju", "rob",
+      "robin", "roland", "rosalina", "rougethebat", "rowlet", "roy", "ryder", "ryoshu", "sable", "sackboy",
+      "sadieadler", "samara", "samfisher", "saren", "seafairycookie", "sean", "sekiro", "shadowthehedgehog", "shay", "shinchan",
+      "shiver", "shovelknight", "shyguy", "sidon", "silver", "simonbelmont", "skullkid", "slippy", "slycooper", "sonia",
+      "sonnyforelli", "sovereign", "sparx", "sprigatito", "spyro", "squallleonhart", "squirtle", "stardustcookie", "strawberrycookie", "sully",
+      "susie", "sweet", "sylveon", "tali", "taranza", "tatl", "thane", "theillusiveman", "thekid", "theknight",
+      "tidus", "tifa", "timmy", "tingle", "tinytina", "togepi", "tommy", "tommyvercetti", "tomnook", "toriel",
+      "trevorphilips", "triss", "tulin", "udina", "umbreon", "uncle", "undyne", "urbosa", "vaporeon", "vesemir",
+      "villager", "waddledee", "waddledoo", "waluigi", "wander", "wario", "wart", "wheatley", "whitelilycookie", "wiggler",
+      "wiifittrainer", "wizardcookie", "wolfodonnell", "woozie", "wrex", "yasuke", "yennefer", "yisang", "yuna", "yunobo",
+      "zaeed", "zoroark"
     ],
     [
-      "2b", "agent3", "agent47", "altair", "arthurmorgan", "banjo", "bayonetta", "bentley", "birdo", "boo",
-      "byleth", "carmelita", "chell", "chloefrazer", "ciri", "clank", "dandelion", "drybones", "elenafisher", "ellie",
-      "epona", "ezio", "foxmccloud", "frisk", "glados", "globox", "gordonfreeman", "goromajima", "hollowknight", "hornet",
-      "ike", "joel", "johnmarston", "kamek", "kazooie", "kazumakiryu", "kingdedede", "madeline", "makotonijima", "marth",
-      "metaknight", "murray", "navi", "ness", "olimar", "ori", "papyrus", "pauline", "peppy", "ratchet",
-      "sackboy", "sephiroth", "shantae", "shovelknight", "shulk", "slippy", "sparx", "spyro", "tifa", "toadette",
-      "triss", "vesemir", "yennefer"
+      "9s", "adammalkovich", "adeleine", "aerithgainsborough", "agent4", "agent8", "agitha", "akira", "akuma", "alisabosconovitch",
+      "alm", "alph", "amaterasu", "andross", "annawilliams", "anthonyhiggs", "apollojustice", "armorking", "arven", "asukakazama",
+      "ayane", "azucena", "azura", "baiken", "balrog", "baraka", "barret", "bayman", "blackknight", "blanka",
+      "boney", "boomboom", "brighid", "brittany", "bruceirvin", "bryanfury", "bulborb", "buzzybeetle", "caitsith", "camilla",
+      "cammy", "candykong", "captaincharlie", "captaincuttlefish", "celica", "celicaamercury", "christie", "chunkykong", "chunli", "cidhighwind",
+      "claudio", "claus", "cliverosfield", "craigmarduk", "crazyhand", "daisymae", "danhibiki", "darkmatter", "deviljin", "dhalsim",
+      "dharkon", "dorrie", "dudley", "dunban", "duster", "eddygordo", "ehonda", "eirika", "emmi", "emperorbulblax",
+      "ephraim", "eunie", "fahkumram", "faust", "fawful", "fectoelfilis", "fei", "feilong", "fengwei", "fiora",
+      "flick", "galactaknight", "galeem", "ganryu", "geesehoward", "generalpepper", "geno", "gigas", "giygas", "gladion",
+      "goombella", "goro", "greatdekutree", "groose", "guile", "gulliver", "guzma", "haohmaru", "happymasksalesman", "harmony",
+      "harriet", "hatkid", "hayabusa", "hayate", "heihachimishima", "hitomi", "hwoarang", "ibuki", "ichibankasuga", "iggykoopa",
+      "ioriyagami", "jade", "jannlee", "jax", "jeffandonuts", "jin", "jinkazama", "johnnycage", "josierizal", "judd",
+      "juliachang", "junkazama", "kano", "kass", "katarina", "kattmonroe", "kazumakiryu", "kazumi", "kazuyamishima", "ken",
+      "kiddykong", "king", "kingdorephan", "kingofredlions", "kitana", "klonoa", "klump", "kohga", "koops", "koraidon",
+      "kracko", "kritter", "krystal", "ku", "kuma", "kumatora", "kyokusanagi", "lance", "lankykong", "lanz",
+      "larrykoopa", "larsalexandersson", "law", "leechaolan", "leif", "leiwulong", "lemmykoopa", "leo", "leon", "leonpowalski",
+      "leroysmith", "lidia", "lili", "liljudd", "lillie", "linebeck", "liukang", "lottie", "luckychloe", "ludwigvonkoopa",
+      "lusamine", "maishiranui", "makar", "makoto", "mallow", "malon", "malos", "marin", "marshalllaw", "masterhand",
+      "may", "mbison", "medli", "meiling", "melia", "micaiah", "mido", "miguel", "mileena", "milesedgeworth",
+      "miraidon", "morphoknight", "mortonkoopajr", "moss", "mrgrizz", "mythra", "necoarc", "nemona", "ninawilliams", "noki",
+      "noobsaibot", "octoling", "ogerpon", "okami", "olivia", "panda", "panthercaroso", "pascal", "paulphoenix", "paya",
+      "peepa", "penny", "persona5joker", "pianta", "pigmadengar", "plessie", "pompom", "poppi", "porkyminch", "professorbirch",
+      "professorelm", "professorjuniper", "professorkukui", "professorlayton", "professormagnolia", "professorrowan", "professorsada", "professorsycamore", "professorturo", "pyra",
+      "queensectonia", "ragnathebloodedge", "raiden", "ramlethal", "ravenbeak", "ravio", "raz", "redxiii", "reina", "reptile",
+      "reyn", "ribbon", "riki", "robbie", "roger", "rover", "roykoopa", "ryoma", "ryu", "ryuhayabusa",
+      "sagat", "sakura", "saria", "sax", "scorpion", "seliph", "sena", "sephiroth", "shaheen", "shangtsung",
+      "shantae", "shaokahn", "sheldon", "shulk", "sigurd", "snifit", "solbadguy", "sonyablade", "sooga", "sothis",
+      "spike", "stevefox", "stevenstone", "subzero", "sylux", "taion", "takumi", "taokaka", "terapagos", "terrybogard",
+      "tharja", "tifalockhart", "tiki", "tinykong", "tora", "vaati", "vega", "victor", "vincentvalentine", "vivian",
+      "wallace", "wendyokoopa", "whispywoods", "wrinklykong", "xander", "xiaoyu", "yoshimitsu", "yuffie", "yuga", "zackfair",
+      "zafina", "zangief", "zant", "zeke"
     ]
   ],
   // Name a bird
   73: [
     [
-      "chicken", "crow", "duck", "eagle", "goose", "hawk", "owl", "parrot", "penguin", "pigeon",
-      "robin", "sparrow", "swan", "turkey"
+      "bluejay", "cardinal", "chicken", "crow", "duck", "eagle", "flamingo", "goose", "hawk", "hummingbird",
+      "jacamar", "owl", "parrot", "pelican", "penguin", "pigeon", "robin", "seagull", "sparrow", "swan",
+      "turkey", "woodpecker"
     ],
     [
-      "dodo", "kakapo", "kiwi", "ostrich", "shoebill"
+      "baldeagle", "canary", "dodo", "emu", "falcon", "finch", "goldeneagle", "kiwi", "magpie", "ostrich",
+      "raven", "vulture"
     ],
     [
-      "baldeagle", "barnowl", "blackbird", "bluebird", "bluejay", "budgie", "canadagoose", "canary", "cardinal", "catbird",
-      "chickadee", "cowbird", "crane", "cuckoo", "dove", "egret", "emu", "falcon", "finch", "flamingo",
-      "goldeneagle", "goldfinch", "grackle", "greathornedowl", "gull", "heron", "hummingbird", "lark", "lovebird", "magpie",
-      "mallard", "meadowlark", "mourningdove", "nuthatch", "oriole", "partridge", "peacock", "peafowl", "pelican", "peregrinefalcon",
-      "raven", "redtailedhawk", "roadrunner", "sandhillcrane", "seagull", "snowyowl", "stork", "swift", "tern", "thrush",
-      "vulture", "warbler", "whippoorwill", "whoopingcrane", "woodduck", "woodpecker", "wren"
+      "africangrey", "albatross", "allenshummingbird", "andeancondor", "annashummingbird", "barnowl", "barredowl", "beeeater", "beehummingbird", "birdofparadise",
+      "bittern", "blackbird", "blackchinnedhummingbird", "blackvulture", "bluebird", "booby", "bowerbird", "broadbill", "broadtailedhummingbird", "budgie",
+      "burrowingowl", "californiacondor", "calliopehummingbird", "cassowary", "catbird", "chickadee", "cockatiel", "cockatoo", "condor", "conure",
+      "coopershawk", "coot", "cormorant", "costashummingbird", "cowbird", "crane", "crownedcrane", "cuckoo", "demoisellecrane", "dove",
+      "eagleowl", "eclectus", "egret", "fisheagle", "frigatebird", "galah", "gannet", "goldfinch", "grackle", "greatauk",
+      "greatgreenmacaw", "greathornedowl", "grebe", "grouse", "guillemot", "gull", "gyrfalcon", "hammerkop", "harrier", "heron",
+      "hoopoe", "hornbill", "ibis", "jabiru", "kaka", "kea", "kestrel", "killdeer", "kingfisher", "kite",
+      "lark", "loon", "lorikeet", "lovebird", "macaw", "marabou", "meadowlark", "merlin", "mockingbird", "moorhen",
+      "mourningdove", "nightingale", "nightjar", "noddy", "nuthatch", "oriole", "oropendola", "osprey", "parakeet", "partridge",
+      "passengerpigeon", "peacock", "peafowl", "peregrinefalcon", "pheasant", "pitta", "plover", "ptarmigan", "puffbird", "puffin",
+      "pukeko", "quail", "rail", "razorbill", "redbelliedmacaw", "redtailedhawk", "rhea", "roadrunner", "roller", "rubythroatedhummingbird",
+      "rufoushummingbird", "saddlebilledstork", "sandhillcrane", "sandpiper", "saruscrane", "sawwhetowl", "scarletibis", "screechowl", "seaeagle", "sharpshinnedhawk",
+      "skimmer", "snailkite", "snipe", "snowyowl", "spixsmacaw", "spoonbill", "starling", "stork", "swallow", "swallowtailedkite",
+      "swift", "takahe", "tanager", "tawnyowl", "tern", "thrush", "tinamou", "toucan", "trogon", "tui",
+      "turkeyvulture", "warbler", "weka", "whippoorwill", "whoopingcrane", "woodcock", "wren"
     ],
     [
-      "africangrey", "albatross", "beeeater", "birdofparadise", "bittern", "booby", "bowerbird", "cassowary", "cockatiel", "cockatoo",
-      "condor", "conure", "coot", "cormorant", "crownedcrane", "eclectus", "frigatebird", "galah", "gannet", "greatauk",
-      "grebe", "grouse", "guillemot", "harrier", "hoatzin", "hoopoe", "hornbill", "ibis", "jabiru", "kaka",
-      "kea", "kestrel", "killdeer", "kingfisher", "kite", "kookaburra", "loon", "lorikeet", "lyrebird", "macaw",
-      "marabou", "mockingbird", "monarch", "moorhen", "nightingale", "nightjar", "osprey", "parakeet", "passengerpigeon", "pheasant",
-      "plover", "puffin", "quail", "quetzal", "rail", "razorbill", "rhea", "sandpiper", "scarletibis", "secretarybird",
-      "skimmer", "snipe", "spoonbill", "starling", "swallow", "tanager", "toucan", "trogon", "woodcock"
+      "anhinga", "ani", "antbird", "antilleancrestedhummingbird", "antpitta", "astrapia", "avocet", "babbler", "barbet", "barnaclegoose",
+      "bateleur", "beardedvulture", "bellbird", "blackbelliedhummingbird", "blackkite", "blackswan", "blackthroatedmango", "blakistonsfishowl", "bluechinnedsapphire", "blueheadedhummingbird",
+      "boobook", "brahminykite", "brambling", "brant", "broadbilledhummingbird", "brownvioletear", "bufflehead", "bufftailedcoronet", "bulbul", "bumblebeehummingbird",
+      "bustard", "butcherbird", "canadagoose", "canvasback", "caracara", "carolinaparakeet", "chestnutbreastedcoronet", "chough", "cinereousvulture", "cockoftherock",
+      "coly", "copperrumpedhummingbird", "corncrake", "cotinga", "coucal", "courser", "crownedeagle", "cubanemerald", "curlew", "currawong",
+      "darter", "divingpetrel", "dotterel", "drongo", "dunlin", "egyptiangoose", "egyptianvulture", "eider", "elephantbird", "elfowl",
+      "europeanstormpetrel", "fairywren", "fantail", "fieldfare", "finfoot", "firefinch", "flycatcher", "frogmouth", "fulmar", "gadwall",
+      "goawaybird", "godwit", "goldeneye", "goshawk", "greatskua", "greylaggoose", "griffonvulture", "groundhornbill", "haastseagle", "harlequinduck",
+      "harpyeagle", "helmetedhornbill", "hoatzin", "hobby", "honeyeater", "honeyguide", "houbara", "huia", "jacana", "jackdaw",
+      "jaeger", "jamaicanmango", "kagu", "kakawahie", "kingbird", "kingvulture", "kiwibird", "knot", "koel", "kokako",
+      "kookaburra", "koreanbushwarbler", "koreanmagpie", "lammergeier", "lannerfalcon", "lappetfacedvulture", "lapwing", "laughingthrush", "limpkin", "littleowl",
+      "littletern", "longtailedduck", "lyrebird", "magpiegoose", "mallard", "manakin", "mandarinduck", "manxshearwater", "maraboustork", "martialeagle",
+      "merganser", "mexicanvioletear", "minivet", "moa", "monarch", "morepork", "motmot", "mousebird", "muscovyduck", "muteswan",
+      "mynah", "nene", "nutcracker", "oilbird", "ovenbird", "owletnightjar", "oystercatcher", "paradiseflycatcher", "paradisewhydah", "pardalote",
+      "petrel", "pewee", "phalarope", "philippineeagle", "phoebe", "pintail", "pitohui", "potoo", "pratincole", "prion",
+      "purplethroatedcarib", "quetzal", "redbilledquelea", "redbilledstreamertail", "redgrouse", "redhead", "redkite", "rhinoceroshornbill", "riflebird", "rifleman",
+      "roseatetern", "rubytopazhummingbird", "ruddyduck", "ruff", "rufousbootedrackettail", "rufousbreastedhermit", "saddleback", "sakerfalcon", "sanderling", "sandgrouse",
+      "satinbowerbird", "scaup", "scoter", "screamer", "secretarybird", "seriema", "serin", "shearwater", "shoebill", "shoveler",
+      "sicklebill", "skua", "smew", "snowgoose", "sociableweaver", "sparklingvioletear", "spinetail", "stellersseaeagle", "stilt", "stitchbird",
+      "stormpetrel", "stripetailedhummingbird", "sugarbird", "sunbird", "sunbittern", "sungrebe", "superbbirdofparadise", "swallowtailedhummingbird", "swangoose", "swiftlet",
+      "tapaculo", "teal", "thornbill", "tit", "touraco", "treeswift", "tristramsbunting", "tropicbird", "trumpeter", "trumpeterswan",
+      "tuftedduck", "tundraswan", "turaco", "turnstone", "tyrantflycatcher", "umbrellabird", "vermilionflycatcher", "vervainhummingbird", "violetcrownedhummingbird", "volcanohummingbird",
+      "weaverbird", "wheatear", "whimbrel", "whipbird", "whiteeye", "whiteneckedjacobin", "whitetailedhummingbird", "whooperswan", "widowbird", "wigeon",
+      "woodcreeper", "woodduck", "woodhoopoe", "wryneck", "yellowthroatedbunting"
     ]
   ],
   // Name a sea creature
   74: [
     [
-      "crab", "dolphin", "jellyfish", "lobster", "octopus", "seaturtle", "shark", "starfish", "whale"
+      "clownfish", "crab", "dolphin", "eel", "jellyfish", "lobster", "narwhal", "octopus", "seal", "sealion",
+      "seaturtle", "shark", "shrimp", "starfish", "swordfish", "whale"
     ],
     [
-      "anglerfish", "blobfish", "narwhal"
+      "manatee", "orca", "seahorse", "squid", "stingray", "walrus"
     ],
     [
-      "angelfish", "barnacle", "barracuda", "bass", "belugawhale", "blowfish", "bluecrab", "bottlenosedolphin", "bullshark", "carp",
-      "catfish", "clam", "clownfish", "cod", "conch", "coral", "crawfish", "crayfish", "dungenesscrab", "eel",
-      "elephantseal", "fiddlercrab", "flounder", "furseal", "goldfish", "graywhale", "greatwhiteshark", "greenseaturtle", "grouper", "haddock",
-      "halibut", "harborseal", "hermitcrab", "herring", "horseshoecrab", "humpbackwhale", "kingcrab", "koi", "leatherbackturtle", "leopardseal",
-      "lionfish", "loggerheadturtle", "mackerel", "mahimahi", "manatee", "morayeel", "mussel", "orca", "otter", "oyster",
-      "parrotfish", "penguin", "perch", "pike", "piranha", "porpoise", "prawn", "pufferfish", "salmon", "sanddollar",
-      "scallop", "seaanemone", "seahorse", "seal", "sealion", "seaotter", "seasnake", "seasponge", "seastar", "seaurchin",
-      "shrimp", "snail", "snapper", "sole", "spermwhale", "sponge", "squid", "stingray", "sunfish", "surgeonfish",
-      "swordfish", "tigershark", "tilapia", "trout", "walrus"
+      "anchovy", "angelfish", "anglerfish", "barnacle", "barracuda", "baskingshark", "bass", "beluga", "belugawhale", "blowfish",
+      "bluecrab", "bluewhale", "bottlenosedolphin", "boxfish", "boxjellyfish", "brittlestar", "bullshark", "butterflyfish", "carp", "catfish",
+      "clam", "coconutcrab", "cod", "colossalsquid", "conch", "congereel", "cookiecuttershark", "coral", "crawfish", "crayfish",
+      "crocodileshark", "cuttlefish", "dugong", "dungenesscrab", "electriceel", "elephantseal", "featherstar", "fiddlercrab", "flounder", "frilledshark",
+      "furseal", "gar", "giantsquid", "goblinshark", "goldfish", "graywhale", "greatwhiteshark", "greenlandshark", "greenseaturtle", "grouper",
+      "guitarfish", "haddock", "hagfish", "halibut", "hammerheadshark", "harborseal", "hawksbillturtle", "hermitcrab", "herring", "horseshoecrab",
+      "humpbackwhale", "kingcrab", "koi", "krill", "lamprey", "langoustine", "leatherbackturtle", "lemonshark", "leopardseal", "lionfish",
+      "loggerheadturtle", "mackerel", "mahimahi", "makoshark", "mantaray", "marineiguana", "marlin", "megalodon", "megamouthshark", "molamola",
+      "moonjelly", "morayeel", "mussel", "nudibranch", "nurseshark", "otter", "oyster", "pacificnurseshark", "parrotfish", "penguin",
+      "perch", "pike", "piranha", "porbeagleshark", "porpoise", "portuguesemanowar", "prawn", "pufferfish", "ray", "remora",
+      "sailfish", "salmon", "salmonshark", "sanddollar", "sardine", "sawfish", "scallop", "seaanemone", "seacucumber", "seahare",
+      "seanettle", "seaotter", "seaslug", "seasnake", "seasponge", "seastar", "seaurchin", "siphonophore", "skate", "snail",
+      "snapper", "sole", "spermwhale", "spidercrab", "sponge", "stonefish", "sturgeon", "sunfish", "surgeonfish", "tarpon",
+      "threshershark", "tigershark", "tilapia", "triggerfish", "trout", "tuna", "whaleshark", "whitetipreefshark", "wobbegong", "wrasse"
     ],
     [
-      "anchovy", "beluga", "blueringedoctopus", "bluewhale", "boxfish", "boxjellyfish", "butterflyfish", "coconutcrab", "coelacanth", "colossalsquid",
-      "cookiecuttershark", "cuttlefish", "dugong", "electriceel", "frilledshark", "giantclam", "giantisopod", "giantpacificoctopus", "giantsquid", "goblinshark",
-      "hammerheadshark", "hawksbillturtle", "krill", "langoustine", "leafyseadragon", "mantaray", "marineiguana", "marlin", "molamola", "moonjelly",
-      "nautilus", "nudibranch", "oarfish", "portuguesemanowar", "sailfish", "sardine", "seaangel", "seacucumber", "seahare", "seanettle",
-      "seapen", "seaslug", "siphonophore", "skate", "spidercrab", "stonefish", "triggerfish", "tuna", "weedyseadragon", "whaleshark"
+      "abalone", "arabiancarpetshark", "argonaut", "atlanticsharpnoseshark", "atlanticwolffish", "australiansharpnoseshark", "australianweaselshark", "barreleye", "barreleyefish", "basketstar",
+      "batstar", "bigeyesandtiger", "bigeyethreshershark", "blackswallower", "blindshark", "blobfish", "bloodstar", "bluedragonseaslug", "bluegreycarpetshark", "blueringedoctopus",
+      "bluetang", "borneobroadfinshark", "braziliansharpnoseshark", "broadfinshark", "burmesebambooshark", "cannonballjellyfish", "caribbeansharpnoseshark", "chiton", "coelacanth", "combjelly",
+      "commonskate", "conesnail", "crownofthornsstarfish", "ctenophore", "daggernoseshark", "doliolid", "dragonfish", "dumbooctopus", "electricray", "europeansprat",
+      "fangtooth", "fireflysquid", "galapagosbullheadshark", "geoduck", "giantclam", "giantpacificoctopus", "giantsiphonophore", "gianttubeworm", "glasssquid", "greybambooshark",
+      "greysharpnoseshark", "gulpereel", "hasseltsbambooshark", "hatchetfish", "heteropod", "hooktoothshark", "humboldtsquid", "hydrothermalventshrimp", "immortaljellyfish", "irukandji",
+      "japaneseflyingsquid", "koreanrockfish", "lanternfish", "limpet", "lionsmanejellyfish", "longspinedurchin", "mexicanhornshark", "milkshark", "mimicoctopus", "mudskipper",
+      "murex", "oarfish", "ochrestar", "omanbullheadshark", "pacificsaury", "pacificsharpnoseshark", "pacificspadenoseshark", "papernautilus", "pelagicthreshershark", "pelicaneel",
+      "pencilurchin", "piddock", "pteropod", "pycnogonid", "pyrosome", "razorclam", "ribbonfish", "rockboringurchin", "salp", "seaangel",
+      "seabutterfly", "seafan", "seafeather", "seagooseberry", "seapen", "seapig", "seapineapple", "seaspider", "seawalnut", "seawhip",
+      "serpentstar", "shipworm", "shorttailnurseshark", "sicklefinlemonshark", "slatepencilurchin", "slenderbambooshark", "sliteyeshark", "smalltoothsandtiger", "spadenoseshark", "speartoothshark",
+      "sunflowerseastar", "sunstar", "tawnynurseshark", "textilecone", "tritonshell", "tubeworm", "tunshell", "tuskshell", "vampiresquid", "vampyroteuthis",
+      "venusgirdle", "viperfish", "whelk", "whitenoseshark", "whitespottedbullheadshark", "yeticrab", "zebrabullheadshark"
     ]
   ],
   // Name an insect or bug
   75: [
     [
-      "ant", "bee", "beetle", "butterfly", "cricket", "fly", "grasshopper", "ladybug", "mosquito", "spider"
+      "ant", "bee", "beetle", "butterfly", "caterpillar", "cockroach", "cricket", "firefly", "flea", "fly",
+      "grasshopper", "ladybug", "mosquito", "moth", "spider", "tick", "worm"
     ],
     [
-      "prayingmantis", "stickinsect"
+      "centipede", "dragonfly", "leafinsect", "termite", "wasp"
     ],
     [
-      "bedbug", "botfly", "bumblebee", "carpenterant", "carpenterbee", "carpetbeetle", "caterpillar", "centipede", "cockroach", "damselfly",
-      "dragonfly", "earwig", "fireant", "firefly", "flea", "fruitfly", "gnat", "gypsymoth", "honeybee", "hornet",
-      "horsefly", "housefly", "locust", "lunamoth", "mealworm", "monarch", "monarchbutterfly", "moth", "muddauber", "paperwasp",
-      "shieldbug", "stinkbug", "swallowtail", "termite", "tick", "walkingstick", "wasp", "waterboatman", "worm", "yellowjacket"
+      "acrobatant", "alderfly", "ambrosiabeetle", "antlion", "aphid", "argentineant", "armyant", "armyworm", "asianladybeetle", "assassinbug",
+      "atlasmoth", "backswimmer", "bagworm", "barkbeetle", "bedbug", "beefly", "bitingmidge", "blackfly", "blisterbeetle", "blowfly",
+      "bollweevil", "botfly", "boxelderbug", "braconidwasp", "bristletail", "bulldogant", "bulletant", "bumblebee", "caddisfly", "carpenterant",
+      "carpenterbee", "carpetbeetle", "cecropiamoth", "chalcidwasp", "chinchbug", "cicada", "cicadakiller", "clickbeetle", "clothesmoth", "cockchafer",
+      "codlingmoth", "coloradopotatobeetle", "cornborer", "cranefly", "crazyant", "cucumberbeetle", "cutworm", "daddylonglegs", "damselbug", "damselfly",
+      "darklingbeetle", "deerfly", "divingbeetle", "dobsonfly", "dungbeetle", "earwig", "emperormoth", "figwasp", "fireant", "firebrat",
+      "fireflybeetle", "fishfly", "fleabeetle", "fleshfly", "flowerbeetle", "froghopper", "fruitfly", "fungusgnat", "gallwasp", "ghostant",
+      "giantwaterbug", "gnat", "goliathbeetle", "groundbeetle", "gypsymoth", "hangingfly", "harvesterant", "harvestman", "hawkmoth", "herculesbeetle",
+      "honeybee", "hornet", "horntail", "hornworm", "horsefly", "housefly", "hoverfly", "hummingbirdmoth", "ichneumonwasp", "inchworm",
+      "jackjumperant", "japanesebeetle", "junebug", "katydid", "kissingbug", "lacebug", "lacewing", "lanternfly", "larderbeetle", "leafbeetle",
+      "leafcutterant", "leafhopper", "littleblackant", "locust", "longhornbeetle", "lunamoth", "lygusbug", "maybug", "mayfly", "mealworm",
+      "mealybug", "measuringworm", "midge", "milkweedbug", "monarch", "morpho", "mosquitohawk", "mourningcloak", "muddauber", "noseeum",
+      "odoroushouseant", "paintedlady", "pantrymoth", "paperwasp", "pavementant", "pharaohant", "piratebug", "planthopper", "polyphemusmoth", "powderpostbeetle",
+      "prayingmantis", "punkie", "redadmiral", "rhinocerosbeetle", "robberfly", "rosechafer", "rovebeetle", "sandfly", "sapbeetle", "sawfly",
+      "scaleinsect", "scarab", "scorpionfly", "shieldbug", "silkworm", "silverfish", "snakefly", "soldierbeetle", "soldierfly", "sphinxmoth",
+      "spiderwasp", "springtail", "squashbug", "stablefly", "stagbeetle", "stickinsect", "stinkbug", "stonefly", "swallowtail", "tentcaterpillar",
+      "tigerbeetle", "tigermoth", "trapjawant", "treehopper", "tsetsefly", "velvetant", "viceroy", "walkingstick", "waterboatman", "waterscavengerbeetle",
+      "waterstrider", "weaverant", "webworm", "weevil", "whirligigbeetle", "whitefly", "woollybear", "yellowjacket"
     ],
     [
-      "antlion", "aphid", "argentineant", "armyant", "assassinbug", "atlasmoth", "boxelderbug", "bulletant", "caddisfly", "cecropiamoth",
-      "cicada", "cicadakiller", "dobsonfly", "dungbeetle", "emperormoth", "figwasp", "firebrat", "fishfly", "gallwasp", "giantwaterbug",
-      "giantweta", "harvesterant", "hawkmoth", "hummingbirdmoth", "ichneumonwasp", "jewelbeetle", "katydid", "kissingbug", "lacewing", "lanternfly",
-      "leafcutterant", "leafhopper", "leafinsect", "mayfly", "mealybug", "milkweedbug", "morpho", "mourningcloak", "paintedlady", "pavementant",
-      "pharaohant", "polyphemusmoth", "redadmiral", "rhinocerosbeetle", "sawfly", "scarab", "silverfish", "springtail", "stagbeetle", "stonefly",
-      "trapjawant", "velvetant", "viceroy", "waterstrider", "weaverant", "weevil", "whitefly"
+      "angelinsect", "assassinbeetle", "barklouse", "birdlouse", "bitinglouse", "bluemorpho", "bodylouse", "bombardierbeetle", "booklouse", "chewinglouse",
+      "crablouse", "devilscoachhorse", "diplura", "embiid", "featherlouse", "ghostmantis", "giantstickinsect", "giantweta", "glacierflea", "glowworm",
+      "goliathbirdeater", "grylloblattid", "headlouse", "herculesmoth", "icecrawler", "jewelbeetle", "peripatus", "proturan", "psocid", "pubiclouse",
+      "queenalexandrasbirdwing", "railroadworm", "rockcrawler", "snowflea", "suckinglouse", "thornbug", "thrips", "titanbeetle", "tortoisebeetle", "velvetworm",
+      "webspinner", "wetapunga", "zorapteran"
     ]
   ],
   // Name a reptile or amphibian
   76: [
     [
-      "alligator", "crocodile", "frog", "lizard", "snake", "toad", "turtle"
+      "alligator", "chameleon", "crocodile", "frog", "gecko", "iguana", "lizard", "newt", "salamander", "snake",
+      "tadpole", "toad", "tortoise", "turtle"
     ],
     [
-      "axolotl", "komododragon"
+      "anaconda", "ballpython", "boaconstrictor", "cobra", "komododragon", "python", "rattlesnake", "treefrog"
     ],
     [
-      "anaconda", "ballpython", "blackmamba", "bluetonguedskink", "boaconstrictor", "burmesepython", "chameleon", "cobra", "cornsnake", "crestedgecko",
-      "diamondback", "firesalamander", "frilledlizard", "gecko", "gilamonster", "greenanaconda", "greenanole", "greeniguana", "greenseaturtle", "greentreepython",
-      "hognosesnake", "hornedlizard", "hornedtoad", "housegecko", "iguana", "kingsnake", "marineiguana", "milksnake", "newt", "paintedturtle",
-      "pitviper", "python", "ratsnake", "rattlesnake", "reticulatedpython", "salamander", "seasnake", "seaturtle", "sidewinder", "tadpole",
-      "timberrattlesnake", "tortoise", "treefrog", "viper"
+      "agama", "aldabratortoise", "alligatorsnappingturtle", "americanalligator", "americancrocodile", "americantoad", "anole", "argentinetegu", "axolotl", "basilisk",
+      "beadedlizard", "beardeddragon", "blackcaiman", "blackmamba", "blindsnake", "bluetonguedskink", "boa", "boomslang", "boxturtle", "brownsnake",
+      "bullfrog", "bullsnake", "burmesepython", "bushmaster", "caiman", "canetoad", "carpetpython", "chinesealligator", "chuckwalla", "coachwhip",
+      "collaredlizard", "commonfrog", "copperhead", "coralsnake", "cornsnake", "cottonmouth", "crestedgecko", "crestednewt", "daygecko", "deathadder",
+      "desertiguana", "deserttortoise", "diamondback", "draco", "easternnewt", "eyelashviper", "fencelizard", "ferdelance", "firebelliednewt", "firebelliedtoad",
+      "firesalamander", "flatback", "flyingdragon", "fowlerstoad", "frilledlizard", "gaboonviper", "galapagostortoise", "gartersnake", "gilamonster", "glassfrog",
+      "glasslizard", "goliathfrog", "gophersnake", "gophertortoise", "greenanaconda", "greenanole", "greeniguana", "greenmamba", "greenseaturtle", "greentreepython",
+      "hawksbill", "hermannstortoise", "hognosesnake", "hornedfrog", "hornedlizard", "hornedtoad", "housegecko", "indigosnake", "inlandtaipan", "jacksonschameleon",
+      "jesuslizard", "kempsridley", "kingcobra", "kingsnake", "krait", "leatherback", "leglesslizard", "leopardfrog", "leopardgecko", "leopardtortoise",
+      "loggerhead", "mamba", "mapturtle", "marineiguana", "milksnake", "moloch", "monitorlizard", "mudpuppy", "mudturtle", "muskturtle",
+      "nilecrocodile", "nilemonitor", "oliveridley", "pacmanfrog", "paintedturtle", "pantherchameleon", "pitviper", "poisondartfrog", "puffadder", "pygmychameleon",
+      "racer", "racerunner", "ratsnake", "redearedslider", "redeft", "redeyedtreefrog", "reticulatedpython", "rhinocerosiguana", "ribbonsnake", "ringnecksnake",
+      "roughskinnednewt", "russiantortoise", "saltwatercrocodile", "savannahmonitor", "sawscaledviper", "seasnake", "seaturtle", "sidewinder", "siren", "skink",
+      "slowworm", "smoothnewt", "snappingturtle", "softshellturtle", "spadefoottoad", "spectacledcaiman", "spinytailediguana", "spinytailedlizard", "spottedsalamander", "springpeeper",
+      "sulcatatortoise", "surinamtoad", "taipan", "tegu", "thornydevil", "tigersalamander", "tigersnake", "timberrattlesnake", "tokaygecko", "tomatofrog",
+      "uromastyx", "veiledchameleon", "vinesnake", "viper", "viviparouslizard", "watermonitor", "watersnake", "whipsnake", "whiptail", "woodfrog",
+      "wormsnake"
     ],
     [
-      "agama", "anole", "argentinetegu", "basilisk", "beadedlizard", "beardeddragon", "boomslang", "boxturtle", "brownsnake", "bullfrog",
-      "bullsnake", "caiman", "carpetpython", "chuckwalla", "collaredlizard", "copperhead", "coralsnake", "cottonmouth", "daygecko", "deathadder",
-      "desertiguana", "draco", "eyelashviper", "fencelizard", "flyingdragon", "gaboonviper", "gartersnake", "gharial", "glasslizard", "gophersnake",
-      "greenmamba", "indigosnake", "inlandtaipan", "jacksonschameleon", "jesuslizard", "kingcobra", "krait", "leglesslizard", "leopardgecko", "moloch",
-      "monitorlizard", "nilemonitor", "olm", "pantherchameleon", "poisondartfrog", "puffadder", "racer", "redearedslider", "rhinocerosiguana", "ribbonsnake",
-      "savannahmonitor", "skink", "slowworm", "snappingturtle", "taipan", "tegu", "thornydevil", "tigersnake", "tokaygecko", "tuatara",
-      "uromastyx", "veiledchameleon", "vinesnake", "watermonitor", "watersnake", "whipsnake"
+      "africanforestturtle", "africansoftshellturtle", "africantenttortoise", "alabamamapturtle", "alabamaredbelliedturtle", "amboinaboxturtle", "anegadaiguana", "annamleafturtle", "arakanforestturtle", "argentinesnakeneckedturtle",
+      "arizonamudturtle", "arrauriverturtle", "asianleafturtle", "asianyellowpondturtle", "australianbigheadedturtle", "basilisklizard", "bluetongue", "bobtail", "broadheadedskink", "burmesestartortoise",
+      "chinesegiantsalamander", "dwarfcaiman", "dwarfcrocodile", "easternbluetonguedskink", "falsegharial", "fireskink", "fivelinedskink", "frillneckedlizard", "gila", "komodo",
+      "koreanbrownfrog", "koreanclawedsalamander", "koreancrevicesalamander", "koreangoldenfrog", "koreansalamander", "koreanwatertoad", "lacegoanna", "lacemonitor", "mangshanpitviper", "mountainyellowleggedfrog",
+      "perentie", "pinktongueskink", "prehensiletailedskink", "purplefrog", "satanicleaftailedgecko", "seakraits", "shingleback", "solomonislandskink", "southernalligatorlizard", "stumpytail",
+      "suwontreefrog", "terrapin"
     ]
   ],
   // Name a clothing item
   77: [
     [
-      "coat", "dress", "hat", "jacket", "jeans", "pants", "shirt", "shoes", "shorts", "skirt",
-      "socks", "sweater", "tshirt", "underwear"
+      "belt", "coat", "dress", "gloves", "hat", "jacket", "jeans", "pajamas", "pants", "scarf",
+      "shirt", "shoes", "shorts", "skirt", "socks", "sweater", "tie", "tshirt", "underwear"
     ],
     [
-      "hoodie", "poncho"
+      "blazer", "cardigan", "hoodie", "leggings", "overalls", "vest"
     ],
     [
-      "apron", "bandana", "bathrobe", "beanie", "belt", "bermudashorts", "bikini", "blazer", "blouse", "boardshorts",
-      "bomberjacket", "bowtie", "boxers", "bra", "briefs", "cap", "capris", "cardigan", "cargopants", "chinos",
-      "coveralls", "croptop", "denimjacket", "earmuffs", "flannel", "fleece", "gloves", "gown", "headband", "henley",
-      "jersey", "joggers", "khakis", "labcoat", "leatherjacket", "leggings", "mittens", "nightgown", "onesie", "overalls",
-      "pajamas", "pantyhose", "peacoat", "polo", "pullover", "raincoat", "robe", "sarong", "scarf", "scrubs",
-      "shawl", "stockings", "suit", "sundress", "suspenders", "sweatpants", "swimsuit", "swimtrunks", "tanktop", "thong",
-      "tie", "tights", "trenchcoat", "tunic", "turtleneck", "tutu", "uniform", "vest", "wetsuit", "wrap"
+      "apron", "aransweater", "baeja", "bandana", "bathrobe", "beanie", "bermudashorts", "bikini", "blouse", "boardshorts",
+      "bodysuit", "bolero", "bomberjacket", "bowtie", "boxers", "bra", "briefs", "camisole", "cap", "cape",
+      "capris", "cargopants", "cheollik", "chinos", "churidar", "cloak", "coveralls", "croptop", "culottes", "cummerbund",
+      "dangui", "denimjacket", "earmuffs", "flannel", "fleece", "gown", "headband", "henley", "hwarot", "irishbrat",
+      "irishdancingdress", "irishtweedjacket", "jersey", "joggers", "jumpsuit", "kentecloth", "khakis", "kilt", "labcoat", "leatherjacket",
+      "leotard", "magoja", "mittens", "nightgown", "onesie", "pantyhose", "parka", "peacoat", "polo", "poncho",
+      "pullover", "raincoat", "robe", "romper", "sari", "sarong", "scrubs", "shalwarkameez", "shawl", "sokchima",
+      "stockings", "suit", "sundress", "suspenders", "sweatpants", "swimsuit", "swimtrunks", "tanktop", "thong", "tights",
+      "trenchcoat", "tunic", "turtleneck", "tutu", "tuxedo", "uniform", "wetsuit", "windbreaker", "wonsam", "wrap"
     ],
     [
-      "abaya", "anorak", "aodai", "bodysuit", "bolero", "camisole", "cape", "cassock", "cheongsam", "churidar",
-      "cloak", "codpiece", "cravat", "culottes", "cummerbund", "dashiki", "dhoti", "dirndl", "doublet", "hanbok",
-      "hanfu", "jumpsuit", "kaftan", "kebaya", "kilt", "kimono", "lederhosen", "lehenga", "leotard", "lungi",
-      "parka", "qipao", "romper", "salwarkameez", "sari", "shalwarkameez", "thobe", "tuxedo", "windbreaker", "yukata"
+      "abaya", "achkan", "agbada", "aobaba", "baji", "bajumelayu", "batikshirt", "beoseon", "bloomers", "boubou",
+      "breeches", "burqa", "bustle", "cassock", "changshan", "cheongsam", "chima", "chiton", "choli", "codpiece",
+      "corset", "crinoline", "dashiki", "dhoti", "dinnerjacket", "dirndl", "dishdasha", "dopo", "doublet", "dungarees",
+      "dupatta", "durumagi", "frockcoat", "gaiters", "garter", "gele", "gho", "gwanbok", "hakama", "hanbok",
+      "haori", "happi", "harempants", "hijab", "himation", "hotpants", "jeggings", "jeogori", "jerkin", "jilbab",
+      "jinbei", "jodhpurs", "jokduri", "kaftan", "kebaya", "kente", "kira", "knickerbockers", "kurta", "lederhosen",
+      "lehenga", "lungi", "malong", "maosuit", "morningcoat", "nehrujacket", "niqab", "nonla", "norigae", "obi",
+      "palazzopants", "pantaloons", "pedalpushers", "peplos", "petticoat", "pheran", "plusfours", "puttees", "qipao", "ruff",
+      "salwarkameez", "samue", "sherwani", "smokingjacket", "songket", "spats", "sporran", "surcoat", "tabard", "tailcoat",
+      "tangsuit", "thobe", "toga", "treggings", "yukata", "zhongshansuit", "zootsuit"
     ]
   ],
   // Name a type of shoe
   78: [
     [
-      "boots", "flats", "flipflops", "heels", "sandals", "slippers", "sneakers"
+      "boots", "converse", "cowboyboots", "flats", "flipflops", "heels", "highheels", "nike", "rainboots", "runningshoes",
+      "sandals", "slippers", "sneakers", "vans"
     ],
     [
-      "clogs", "crocs"
+      "basketballshoe", "canvassneaker", "clogs", "crocs", "cyclingshoe", "hightopsneaker", "leathersneaker", "loafers", "lowtopsneaker", "moccasins",
+      "oxford", "platformsneaker", "roadrunningshoe", "sliponsneaker", "tennisshoe", "trackspike", "trailrunningshoe", "volleyballshoe", "wedges", "weightliftingshoe",
+      "wrestlingshoe"
     ],
     [
-      "adidas", "airforce1", "airmax", "allbirds", "ankleboots", "asics", "balletslippers", "basketballshoe", "birkenstocks", "bowlingshoes",
-      "brooks", "chacos", "cleats", "converse", "cowboyboots", "danceshoes", "docmartens", "galoshes", "gladiatorsandals", "golfshoes",
-      "heydudes", "highheels", "hokas", "jazzshoes", "jellyshoes", "jordans", "keds", "kneehighboots", "loafers", "maryjanes",
-      "moccasins", "newbalance", "nike", "onrunning", "oxford", "oxfords", "platforms", "pointeshoes", "puma", "pumps",
-      "rainboots", "reebok", "ridingboots", "runningshoes", "saucony", "skechers", "sliders", "slides", "snowboots", "spikes",
-      "steeltoeboots", "tapshoes", "tennisshoe", "teva", "thighhighboots", "timberland", "toms", "uggboots", "vans", "waders",
-      "watershoes", "wedges", "workboots", "yeezy"
+      "adidas", "airforce1", "airmax", "allbirds", "ankleboots", "aquasocks", "asics", "balletflats", "balletslippers", "birkenstocks",
+      "boatloafer", "boatshoes", "bowlingshoes", "brogues", "brooks", "captoeoxford", "chacos", "chelseaboots", "chukkaboots", "cleats",
+      "combatboots", "danceshoes", "derby", "derbyshoe", "desertboots", "docmartens", "doublemonkstrap", "drivingloafer", "eveningslipper", "galoshes",
+      "ghillies", "gladiatorsandals", "golfshoes", "heydudes", "hikingboots", "hokas", "horsebitloafer", "huaraches", "irishdancinghardshoes", "jazzshoes",
+      "jellyshoes", "jordans", "keds", "kittenheels", "kneehighboots", "kolhapurichappals", "maryjanes", "mojaris", "monkstrap", "mules",
+      "newbalance", "onrunning", "operapump", "oxfordbrogue", "oxfords", "pennyloafer", "platforms", "pointeshoes", "puma", "pumps",
+      "reebok", "ridingboots", "saucony", "skechers", "sliders", "slides", "snowboots", "spikes", "steeltoeboots", "stilettos",
+      "tabiboots", "tapshoes", "tasselloafer", "teva", "thighhighboots", "timberland", "toms", "uggboots", "venetianloafer", "waders",
+      "watershoes", "wholecutoxford", "wingtipoxford", "workboots", "yeezy"
     ],
     [
-      "aquasocks", "balletflats", "boatshoes", "brogues", "chelseaboots", "chukkaboots", "combatboots", "derby", "desertboots", "espadrilles",
-      "geta", "hikingboots", "huaraches", "juttis", "kittenheels", "mojaris", "monkstrap", "mules", "stilettos", "tabiboots",
-      "zori"
+      "alpargatas", "aprontoe", "ashida", "babouches", "balmorals", "bastshoes", "batashoes", "belgianloafers", "blockheels", "blucher",
+      "bluchers", "boot", "brothelcreepers", "buskins", "caligae", "captoe", "chappal", "chappals", "chelsearainboot", "chopines",
+      "coneheels", "cothurnus", "courtshoes", "creepers", "cubanheels", "desertcombatboot", "dorsay", "drainpipe", "drivingmoccasins", "duckboot",
+      "engineerboot", "espadrilles", "flatform", "galosh", "geta", "ggotsin", "gibson", "gomusin", "haorigeta", "heel",
+      "horsebitloafers", "hwa", "hwahye", "jipsin", "jodhpurboot", "jungleboot", "juttis", "kharaun", "kitten", "kolhapuri",
+      "kolhapuris", "linemanboot", "loafer", "loggerboot", "louisheels", "mitsin", "mokhwa", "nagra", "namaksin", "okobo",
+      "opanci", "operapumps", "pabuci", "packboot", "paduka", "paratrooperboot", "pattens", "peeptoe", "pennyloafers", "peshawari",
+      "pigache", "plaintoe", "platform", "poulaines", "sabots", "saddleshoes", "sandal", "sandalia", "setta", "slingbacks",
+      "slipper", "sneaker", "spectators", "splittoe", "spoolheels", "stackheels", "tabi", "taesahye", "tankerboot", "tasselloafers",
+      "teddyboy", "tstrap", "twotone", "valenki", "venetianloafers", "waraji", "wedge", "wellieboot", "wholecut", "wingtips",
+      "winklepickers", "zori"
     ]
   ],
   // Name a type of hat
   79: [
     [
-      "baseballcap", "beanie", "cowboyhat", "sombrero", "tophat"
+      "baseballcap", "beanie", "beret", "buckethat", "cowboyhat", "crown", "fedora", "hood", "partyhat", "santahat",
+      "sombrero", "tophat", "witchhat"
     ],
     [
-      "beret", "fedora"
+      "bowlerhat", "flatcap", "helmet", "newsboycap", "panamahat", "sunhat", "visor"
     ],
     [
-      "bandana", "bowlerhat", "buckethat", "captainshat", "chefhat", "conehat", "conicalhat", "coonskincap", "crown", "deerstalker",
-      "derby", "doorag", "duncecap", "durag", "earflaphat", "flatcap", "floppyhat", "graduationcap", "hairnet", "headband",
-      "headscarf", "helmet", "hijab", "hood", "jesterhat", "kippah", "mortarboard", "newsboycap", "nightcap", "panamahat",
-      "partyhat", "piratehat", "pompomhat", "propellerbeanie", "sailorhat", "santahat", "sherlockhat", "showercap", "skimask", "skullcap",
-      "snapback", "stetson", "stockingcap", "strawhat", "sunhat", "sweatband", "swimcap", "tengallonhat", "tiara", "trapperhat",
-      "truckerhat", "visor", "watchcap", "witchhat", "yarmulke"
+      "agal", "akubra", "astrakhan", "balaclava", "balmoral", "bandana", "barretina", "bearskin", "bicorne", "boater",
+      "boina", "bolerohat", "bonnet", "booniehat", "busby", "campaignhat", "captainshat", "charrohat", "chefhat", "chullo",
+      "circlet", "cloche", "conehat", "conicalhat", "cooliehat", "coonskincap", "cordobes", "corkhat", "coronet", "dashikicap",
+      "dastar", "deerstalker", "derby", "diadem", "diggerhat", "donegaltweedcap", "doorag", "dopa", "droverhat", "duncecap",
+      "durag", "earflaphat", "eboshi", "fez", "floppyhat", "gat", "gauchohat", "gele", "ghutra", "glengarry",
+      "graduationcap", "hairnet", "hanbokhat", "hardhat", "headband", "headscarf", "heukrip", "hijab", "hogeon", "homburg",
+      "irishflatcap", "jeongjagwan", "jesterhat", "jobawi", "karakul", "kasa", "keffiyeh", "kepi", "kippah", "kolpak",
+      "kufi", "laurelwreath", "manggeon", "marinera", "mobcap", "mortarboard", "nightcap", "nonla", "pagri", "papakha",
+      "peci", "pillboxhat", "piratehat", "pithhelmet", "pompomhat", "porkpiehat", "propellerbeanie", "ricehat", "safarihat", "sailorhat",
+      "shako", "shemagh", "sherlockhat", "showercap", "skimask", "skullcap", "sleepingcap", "slouchhat", "smokeybearhat", "snapback",
+      "sombrerocordobes", "songkok", "stetson", "stockingcap", "strawhat", "sweatband", "swimcap", "tamoshanter", "tanggeon", "taqiyah",
+      "tarboosh", "tengallonhat", "tiara", "toboggan", "topi", "toque", "trapperhat", "tricorn", "trilby", "truckerhat",
+      "tsunokakushi", "tubeteika", "tuque", "turban", "txapela", "ushanka", "vaquerohat", "watchcap", "yarmulke"
     ],
     [
-      "balaclava", "balmoral", "bearskin", "bicorne", "boater", "bolerohat", "bonnet", "booniehat", "busby", "campaignhat",
-      "circlet", "cloche", "coronet", "dastar", "diadem", "fascinator", "fez", "glengarry", "hardhat", "homburg",
-      "keffiyeh", "kepi", "kufi", "laurelwreath", "mobcap", "pillboxhat", "pithhelmet", "porkpiehat", "safarihat", "shako",
-      "smokeybearhat", "tamoshanter", "toboggan", "toque", "tricorn", "trilby", "tuque", "turban", "ushanka"
+      "astrakhanhat", "ayam", "barbette", "beonggeoji", "biretta", "blangkon", "bokgeon", "butterflyhennin", "bycocket", "camauro",
+      "capofliberty", "causia", "chaekgeol", "chaperon", "coif", "dalgyeol", "destar", "douli", "escoffion", "fangmao",
+      "fascinator", "galea", "galero", "gandhicap", "gatgeun", "gorget", "guan", "gulgeon", "hachimaki", "hennin",
+      "hwagwan", "jeonlip", "jingasa", "jokduri", "kalansuwa", "kanmuri", "karakulhat", "kopiah", "libertycap", "liripipe",
+      "mandarinhat", "miter", "mitre", "nambawi", "paddyhat", "papaltiara", "petasos", "phrygian", "phrygiancap", "pileus",
+      "samo", "satgat", "snood", "steeplehennin", "sugegasa", "taomao", "tengai", "triregnum", "udeng", "veil",
+      "wimple", "zucchetto"
     ]
   ],
   // Name a body part
   80: [
     [
-      "arm", "back", "chest", "ear", "elbow", "eye", "face", "finger", "fingernail", "foot",
-      "hand", "head", "knee", "leg", "mouth", "neck", "nose", "rib", "shoulder", "skull",
-      "spine", "stomach", "throat", "toe", "toenail", "waist"
+      "arm", "back", "chest", "ear", "elbow", "eye", "finger", "foot", "hair", "hand",
+      "head", "knee", "leg", "mouth", "neck", "nose", "shoulder", "stomach", "toe", "tooth"
     ],
     [
-      "appendix", "bellybutton"
+      "ankle", "cheek", "chin", "eyebrow", "eyelash", "eyelid", "forehead", "hip", "jaw", "wrist"
     ],
     [
-      "abs", "alveolus", "ankle", "aorta", "arch", "armpit", "artery", "atrium", "balloffoot", "bicep",
-      "bone", "brain", "bronchus", "buttocks", "calf", "cartilage", "cheek", "chin", "coccyx", "collarbone",
-      "cuticle", "delts", "eardrum", "earlobe", "eyebrow", "eyelash", "eyelid", "femur", "fibula", "forearm",
-      "forehead", "glute", "groin", "gums", "hair", "hamstring", "heart", "heel", "hip", "humerus",
-      "instep", "intestine", "jaw", "kidney", "kneecap", "knuckle", "larynx", "lats", "ligament", "lip",
-      "liver", "lung", "muscle", "nape", "nerve", "nostril", "palm", "pecs", "pelvis", "quad",
-      "radius", "scalp", "septum", "shin", "shoulderblade", "sinus", "skin", "sole", "tailbone", "temple",
-      "tendon", "thigh", "thumb", "tibia", "tongue", "tonsil", "tooth", "traps", "tricep", "ulna",
-      "uvula", "vein", "venacava", "ventricle", "vertebra", "webbing", "windpipe", "wrist"
+      "abs", "arch", "armpit", "artery", "balloffoot", "bellybutton", "bicep", "bladder", "bone", "brain",
+      "buttocks", "calf", "cartilage", "clavicle", "coccyx", "collarbone", "colon", "cornea", "cuticle", "delts",
+      "eardrum", "earlobe", "esophagus", "face", "femur", "fibula", "fingernail", "forearm", "gallbladder", "glute",
+      "groin", "gums", "hamstring", "heart", "heel", "humerus", "instep", "intestine", "iris", "kidney",
+      "knuckle", "larynx", "lats", "ligament", "lip", "liver", "lung", "lunula", "muscle", "nape",
+      "nerve", "nostril", "palm", "pancreas", "patella", "pecs", "pelvis", "pupil", "quad", "radius",
+      "retina", "rib", "scalp", "scapula", "shin", "shoulderblade", "skin", "skull", "sole", "spine",
+      "spleen", "sternum", "tailbone", "temple", "tendon", "thigh", "throat", "thumb", "tibia", "toenail",
+      "tongue", "tonsil", "traps", "tricep", "ulna", "uvula", "vein", "vertebra", "waist", "webbing",
+      "windpipe"
     ],
     [
-      "achillestendon", "adenoid", "aorticvalve", "bladder", "bronchiole", "clavicle", "colon", "columella", "cornea", "diaphragm",
-      "duodenum", "epiglottis", "esophagus", "gallbladder", "glottis", "hallux", "ileum", "iris", "jejunum", "lunula",
-      "mitralvalve", "opticnerve", "pancreas", "patella", "pericardium", "pharynx", "philtrum", "pleura", "pollex", "pupil",
-      "rectum", "retina", "scapula", "spleen", "sternum", "trachea"
+      "achillestendon", "adenoid", "adrenalgland", "alveolus", "amygdala", "anus", "aorta", "aorticvalve", "appendix", "atrium",
+      "brainstem", "bronchiole", "bronchus", "capillary", "cardia", "carotid", "cecum", "cerebellum", "cerebrum", "choroid",
+      "cochlea", "columella", "conjunctiva", "corpuscallosum", "cortex", "diaphragm", "duodenum", "epiglottis", "eustachiantube", "femoralartery",
+      "fovea", "frontallobe", "fundus", "glabella", "glottis", "hallux", "hippocampus", "hypothalamus", "ileum", "incus",
+      "jejunum", "jugular", "kneecap", "lacrimalgland", "lens", "macula", "malleus", "medulla", "meniscus", "mesentery",
+      "mitralvalve", "nasion", "occipitallobe", "omentum", "opticnerve", "parathyroid", "parietallobe", "pericardium", "peritoneum", "pharynx",
+      "pituitary", "pleura", "pollex", "pons", "pulmonaryartery", "pylorus", "rectum", "rotatorcuff", "sciaticnerve", "sclera",
+      "septum", "sinus", "sphincter", "spinalcord", "stapes", "temporallobe", "thalamus", "thyroid", "trachea", "vagusnerve",
+      "venacava", "ventricle", "vitreous"
     ]
   ],
   // Name a job or profession
   81: [
     [
-      "builder", "busdriver", "cashier", "chef", "cleaner", "dentist", "doctor", "engineer", "farmer", "firefighter",
-      "lawyer", "mailman", "nurse", "pilot", "policeofficer", "postalworker", "teacher", "waiter"
+      "artist", "carpenter", "cashier", "chef", "dentist", "doctor", "driver", "electrician", "engineer", "farmer",
+      "firefighter", "lawyer", "mechanic", "nurse", "pilot", "plumber", "policeofficer", "scientist", "soldier", "teacher",
+      "waiter", "writer"
     ],
     [
-      "astronaut"
+      "accountant", "actor", "architect", "astronaut", "athlete", "author", "baker", "barber", "fisher"
     ],
     [
-      "accountant", "actor", "airtrafficcontroller", "anesthesiologist", "archaeologist", "architect", "artist", "astronomer", "athlete", "author",
-      "bailiff", "baker", "banker", "barber", "barista", "bartender", "botanist", "bouncer", "bricklayer", "butcher",
-      "captain", "cardiologist", "carpenter", "ceo", "chemicalengineer", "chemist", "chiropractor", "clown", "coach", "comedian",
-      "communityhealthworker", "constructionworker", "counselor", "custodian", "dancer", "dataanalyst", "deliverydriver", "dermatologist", "designer", "detective",
-      "developer", "driver", "editor", "electricalengineer", "electrician", "esthetician", "fashiondesigner", "fisher", "fisherman", "flightattendant",
-      "garbagecollector", "gardener", "glassblower", "hairdresser", "herbalist", "hygienist", "insuranceagent", "janitor", "jeweler", "journalist",
-      "judge", "juggler", "landscaper", "librarian", "lifeguard", "magician", "makeupartist", "manager", "marinebiologist", "mason",
-      "massagetherapist", "mechanic", "mechanicalengineer", "midwife", "miner", "model", "musician", "nailtechnician", "neurologist", "notary",
-      "ophthalmologist", "painter", "paramedic", "parkranger", "pediatrician", "personaltrainer", "pharmacist", "photographer", "physicist", "plumber",
-      "potter", "professor", "programmer", "prosecutor", "psychiatrist", "psychologist", "rancher", "realestateagent", "realtor", "receptionist",
-      "referee", "reporter", "sailor", "salesperson", "scientist", "seamstress", "secretary", "securityguard", "server", "singer",
-      "socialworker", "softwaredeveloper", "softwareengineer", "soldier", "spy", "stockbroker", "stylist", "surgeon", "therapist", "trader",
-      "trainer", "truckdriver", "tutor", "umpire", "vet", "weaver", "writer", "zookeeper"
+      "airtrafficcontroller", "archaeologist", "assembler", "astronomer", "aupair", "babysitter", "bailiff", "banker", "barista", "bartender",
+      "beekeeper", "bellhop", "biologist", "blacksmith", "botanist", "bouncer", "brewer", "bricklayer", "builder", "busboy",
+      "busdriver", "butcher", "butler", "captain", "caterer", "ceo", "chauffeur", "chemicalengineer", "chemist", "chiropractor",
+      "cleaner", "clown", "coach", "comedian", "communityhealthworker", "concierge", "constructionworker", "counselor", "courier", "cowboy",
+      "craneoperator", "custodian", "dancer", "dataanalyst", "deliverydriver", "designer", "detective", "developer", "diplomat", "dishwasher",
+      "distiller", "doorman", "drafter", "economist", "editor", "electricalengineer", "esthetician", "exterminator", "fashiondesigner", "fisherman",
+      "flightattendant", "florist", "foreman", "forkliftoperator", "garbagecollector", "gardener", "geologist", "glassblower", "graphicdesigner", "hairdresser",
+      "handyman", "herbalist", "historian", "host", "hvactechnician", "hygienist", "imam", "inspector", "insuranceagent", "interpreter",
+      "janitor", "jeweler", "journalist", "judge", "juggler", "landscaper", "librarian", "lifeguard", "linecook", "linguist",
+      "locksmith", "logger", "lumberjack", "machinist", "magician", "maid", "mailman", "makeupartist", "manager", "mason",
+      "massagetherapist", "mathematician", "mayor", "mechanicalengineer", "miner", "missionary", "model", "monk", "musician", "nailtechnician",
+      "nanny", "notary", "nun", "optometrist", "painter", "paralegal", "paramedic", "parkranger", "pastor", "personaltrainer",
+      "pestcontrol", "pharmacist", "photographer", "physicist", "politician", "porter", "postalworker", "potter", "president", "priest",
+      "professor", "programmer", "projectmanager", "prosecutor", "psychologist", "rabbi", "rancher", "realestateagent", "realtor", "receptionist",
+      "recycler", "referee", "repairman", "reporter", "roofer", "sailor", "salesperson", "sanitationworker", "seamstress", "secretary",
+      "securityguard", "senator", "server", "shepherd", "singer", "socialworker", "softwaredeveloper", "softwareengineer", "sommelier", "spy",
+      "stockbroker", "stylist", "surgeon", "surveyor", "tailor", "taxidriver", "technician", "therapist", "trader", "trainer",
+      "translator", "truckdriver", "tutor", "uberdriver", "umpire", "valet", "vet", "vintner", "warehouseworker", "welder",
+      "zookeeper"
     ],
     [
-      "actuary", "anthropologist", "audiologist", "beekeeper", "biologist", "blacksmith", "cartographer", "coroner", "economist", "embalmer",
-      "entomologist", "farrier", "florist", "forensicscientist", "geologist", "graphicdesigner", "hydrologist", "interpreter", "landscapearchitect", "linguist",
-      "locksmith", "luthier", "machinist", "mathematician", "medicalexaminer", "occupationaltherapist", "optometrist", "orthodontist", "paralegal", "patentattorney",
-      "phlebotomist", "podiatrist", "prosthetist", "radiographer", "radiologist", "roofer", "seismologist", "sonographer", "surveyor", "tailor",
-      "translator", "urbanplanner", "welder"
+      "aidworker", "alienist", "anesthesiologist", "anthropologist", "apothecary", "armorer", "assayer", "audiologist", "augur", "bard",
+      "boilermaker", "bookbinder", "bowyer", "brazier", "burgher", "cardiologist", "cartographer", "chandler", "chimneysweep", "cobbler",
+      "conservationist", "cooper", "cordwainer", "currier", "cutler", "dermatologist", "draper", "dyer", "endocrinologist", "entomologist",
+      "ewer", "farrier", "fletcher", "forensicpathologist", "forensicscientist", "fuller", "furrier", "gastroenterologist", "geophysicist", "geriatrician",
+      "glazier", "glover", "gynecologist", "haberdasher", "hatter", "hematologist", "hosier", "hydrologist", "ichthyologist", "ironmonger",
+      "joiner", "lamplighter", "landscapearchitect", "lorimer", "marinebiologist", "mercer", "midwife", "miller", "milliner", "minstrel",
+      "nephrologist", "neurologist", "occupationaltherapist", "oncologist", "ophthalmologist", "ornithologist", "orthodontist", "orthopedist", "otolaryngologist", "page",
+      "paleographer", "pargeter", "patentattorney", "pathologist", "pediatrician", "periodontist", "pewterer", "phonetician", "pikeman", "plasterer",
+      "podiatrist", "poulterer", "prosthetist", "psychiatrist", "pulmonologist", "radiologist", "ranger", "reeve", "rheumatologist", "ropemaker",
+      "saddler", "sadler", "scrivener", "seismologist", "sexton", "shipwright", "signlanguageinterpreter", "skinner", "slater", "smith",
+      "spinner", "tanner", "taxonomist", "tiler", "tinker", "towncrier", "turner", "urbanplanner", "urologist", "volcanologist",
+      "wainwright", "weaver", "wheelwright", "whitesmith", "winemaker", "woodcarver", "wordsmith"
     ]
   ],
   // Name a holiday
   82: [
     [
-      "christmas", "easter", "fourthofjuly", "halloween", "independenceday", "newyearsday", "newyearseve", "thanksgiving", "valentinesday"
+      "aprilfoolsday", "birthday", "christmas", "columbusday", "easter", "fathersday", "fourthofjuly", "groundhogday", "halloween", "independenceday",
+      "laborday", "martinlutherkingday", "memorialday", "mothersday", "newyearsday", "newyearseve", "presidentsday", "stpatricksday", "thanksgiving", "valentinesday",
+      "veteransday"
     ],
     [
-      "aprilfoolsday", "groundhogday"
+      "boxingday", "diwali", "eid", "hanukkah", "kwanzaa", "lunarnewyear"
     ],
     [
-      "arborday", "autumnequinox", "blackfriday", "carnival", "chinesenewyear", "christmaseve", "columbusday", "cybermonday", "diadelosmuertos", "diwali",
-      "earthday", "eid", "eidaladha", "eidalfitr", "electionday", "fathersday", "fattuesday", "flagday", "fridaythe13th", "hanukkah",
-      "inaugurationday", "juneteenth", "kwanzaa", "laborday", "leapday", "lent", "lunarnewyear", "mardigras", "martinlutherkingday", "memorialday",
-      "mlkday", "mothersday", "patriotsday", "pearlharborday", "piday", "presidentsday", "springbreak", "springequinox", "starwarsday", "stpatricksday",
-      "summersolstice", "superbowlsunday", "taxday", "veteransday", "wintersolstice"
+      "administrativeprofessionalsday", "advent", "allsaintsday", "allsoulsday", "anzacday", "arborday", "armisticeday", "ascensionday", "ashwednesday", "australiaday",
+      "autumnequinox", "bastilleday", "beltane", "blackfriday", "bloomsday", "bonfirenight", "burnsnight", "canadaday", "carnival", "chinesenewyear",
+      "christmaseve", "chuseok", "cincodemayo", "citizenshipday", "constitutionday", "constitutiondaykorea", "cybermonday", "dayofthedead", "diadelosmuertos", "dongji",
+      "dragonboatfestival", "earthday", "eastermonday", "eidaladha", "eidalfitr", "electionday", "epiphany", "fattuesday", "festivus", "flagday",
+      "fridaythe13th", "goldenweek", "goodfriday", "grandparentsday", "guyfawkesnight", "gwangbokjeol", "hansik", "holi", "imbolc", "inaugurationday",
+      "juneteenth", "koreanchildrensday", "labordayweekend", "lanternfestival", "leapday", "lent", "litha", "littlechristmas", "loykrathong", "lughnasadh",
+      "mabon", "mardigras", "mayday", "midautumnfestival", "midsummer", "midsummereve", "mlkday", "nationaldogday", "nationalpizzaday", "navratri",
+      "nowruz", "nyepi", "obon", "oktoberfest", "orangeday", "ostara", "palmsunday", "passover", "patriotsday", "pearlharborday",
+      "pentecost", "petday", "piday", "purim", "qingming", "rakshabandhan", "ramadan", "remembranceday", "roshhashanah", "saintandrewsday",
+      "saintbrigidsday", "saintgeorgesday", "saintluciaday", "saintnicholasday", "sambok", "samhain", "seollal", "siblingsday", "songkran", "springbreak",
+      "springequinox", "starwarsday", "sukkot", "summersolstice", "superbowlsunday", "sweetestday", "talklikeapirateday", "tanabata", "taxday", "teacherappreciationday",
+      "tet", "thanksgivingcanada", "threekingsday", "vesak", "victoriaday", "waitangiday", "walpurgisnight", "wintersolstice", "wrenday", "yomkippur",
+      "yule"
     ],
     [
-      "advent", "allsaintsday", "allsoulsday", "anzacday", "armisticeday", "ascensionday", "ashwednesday", "australiaday", "bastilleday", "bonfirenight",
-      "boxingday", "burnsnight", "canadaday", "chuseok", "cincodemayo", "constitutionday", "dayofthedead", "dragonboatfestival", "epiphany", "goldenweek",
-      "goodfriday", "guyfawkesnight", "holi", "lanternfestival", "mayday", "midautumnfestival", "midsummer", "navratri", "nowruz", "obon",
-      "oktoberfest", "palmsunday", "passover", "pentecost", "purim", "qingming", "rakshabandhan", "ramadan", "remembranceday", "roshhashanah",
-      "saintgeorgesday", "saintnicholasday", "samhain", "seollal", "songkran", "sukkot", "tanabata", "tet", "threekingsday", "vesak",
-      "victoriaday", "yomkippur", "yule"
+      "arbaeen", "asalhapuja", "asarahbtevet", "ashura", "atiatihan", "baisakhi", "bandichhordivas", "bhaidooj", "bonomtouk", "chaharshanbesuri",
+      "chhath", "dashain", "deepavali", "doubleninthfestival", "durgapuja", "dussehra", "eidmiladunnabi", "fastofesther", "floresdemayo", "gaecheonjeol",
+      "galungan", "ganeshchaturthi", "gawai", "ghadir", "gudipadwa", "gurunanakjayanti", "hariraya", "harirayahaji", "harirayapuasa", "hijrinewyear",
+      "holamohalla", "hungryghostfestival", "israandmiraj", "janmashtami", "kaamatan", "karwachauth", "kathina", "khmernewyear", "kitchengodday", "kuningan",
+      "labafestival", "lagbaomer", "laylatalqadr", "lohri", "losar", "maghapuja", "mahashivaratri", "makarsankranti", "mawlid", "muharram",
+      "nyepiday", "onam", "pahiyas", "panagbenga", "pchumben", "pesta", "pongal", "rathyatra", "saraswatiday", "shavuot",
+      "sheminiatzeret", "simbanggabi", "simchattorah", "sinulog", "sizdahbedar", "tahunbaru", "tazaungmon", "teej", "tettrungthu", "thadingyut",
+      "thaipusam", "thingyan", "tihar", "tishabav", "tsechu", "tubishvat", "tzomgedaliah", "ugadi", "vaisakhi", "vassa",
+      "visakhapuja", "waisak", "wankhaophansa", "wanokphansa", "wesak", "wintersolsticefestival", "yalda"
     ]
   ],
   // Name a tool
   83: [
     [
-      "axe", "drill", "hammer", "pliers", "rake", "saw", "screwdriver", "shovel", "wrench"
+      "axe", "drill", "hammer", "hoe", "knife", "ladder", "nails", "paintbrush", "pliers", "rake",
+      "ruler", "saw", "scissors", "screwdriver", "screws", "shovel", "wrench"
     ],
     [
-      "allenwrench", "chainsaw"
+      "allenwrench", "anglegrinder", "bandsaw", "beltsander", "benchgrinder", "chisel", "circularsaw", "cordlessdrill", "detailsander", "impactdriver",
+      "impactwrench", "jigsaw", "level", "mallet", "mitersaw", "mortarandpestle", "orbitalsander", "ratchet", "reciprocatingsaw", "scrollsaw",
+      "tablesaw", "tapemeasure"
     ],
     [
-      "adjustablewrench", "ballpeenhammer", "blowtorch", "boltcutters", "chalkline", "channellocks", "chisel", "circularsaw", "clamp", "clawhammer",
-      "cordlessdrill", "drillpress", "ducttape", "electricaltape", "file", "fishingnet", "flatheadscrewdriver", "gluegun", "hacksaw", "hammerdrill",
-      "handsaw", "harpoon", "heatgun", "hoe", "jigsaw", "knife", "ladder", "laserlevel", "level", "loom",
-      "machete", "mallet", "monkeywrench", "mortarandpestle", "multimeter", "nailgun", "nails", "needlenosepliers", "paintbrush", "painterstape",
-      "paintroller", "phillipsscrewdriver", "pickaxe", "pipewrench", "planer", "powerdrill", "ratchet", "router", "ruler", "sandpaper",
-      "scissors", "screws", "scythe", "sickle", "sledgehammer", "socketwrench", "solderingiron", "spade", "square", "staplegun",
-      "studfinder", "tablesaw", "tapemeasure", "trowel", "utilityknife", "visegrips", "voltagetester", "welder", "wirecutters", "wirestrippers",
-      "woodchisel", "xactoknife", "ziptie"
+      "adjustablespanner", "adjustablewrench", "awl", "ballpeenhammer", "blowtorch", "boltcutter", "boltcutters", "bowsaw", "cabinetscraper", "caliper",
+      "cardscraper", "catpaw", "caulkgun", "caulkinggun", "chainsaw", "chalkline", "channellocks", "clamp", "clawhammer", "comealong",
+      "copingsaw", "creeper", "crimpingtool", "crowbar", "distaff", "dovetailsaw", "drillpress", "ducttape", "edger", "electricaltape",
+      "file", "fishingnet", "flatbar", "flatheadscrewdriver", "float", "floorjack", "flushcutsaw", "framinghammer", "gardenhose", "gluegun",
+      "gouge", "hacksaw", "hammerdrill", "handsaw", "harpoon", "heatgun", "hedgetrimmer", "jack", "jackstands", "jointer",
+      "jumpercables", "keyholesaw", "lathe", "lawnmower", "leafblower", "loom", "loppers", "lugwrench", "machete", "mattock",
+      "maul", "micrometer", "monkeywrench", "multimeter", "nailgun", "nailpuller", "nailset", "needlenosepliers", "oilfilterwrench", "painterstape",
+      "paintroller", "paintsprayer", "panelsaw", "phillipsscrewdriver", "pickaxe", "pipewrench", "planer", "plumbbob", "postholedigger", "powerdrill",
+      "pruners", "pruningsaw", "prybar", "prytool", "pullsaw", "punch", "puttyknife", "rasp", "router", "sandpaper",
+      "scythe", "sickle", "sledge", "sledgehammer", "socketwrench", "solderingiron", "spackle", "spade", "speedsquare", "spindle",
+      "splittingwedge", "sprinkler", "square", "staplegun", "studfinder", "tackhammer", "tenonsaw", "tiller", "tinsnips", "tireiron",
+      "torquewrench", "torx", "tracksaw", "trimpuller", "trowel", "utilityknife", "visegrips", "voltagetester", "weedwhacker", "welder",
+      "wheelbarrow", "wirecutters", "wirenut", "wirestripper", "wirestrippers", "woodchisel", "wreckingbar", "xactoknife", "ziptie"
     ],
     [
-      "adze", "anglegrinder", "awl", "bandsaw", "beltsander", "benchgrinder", "caliper", "centerpunch", "combinationsquare", "copingsaw",
-      "crowbar", "distaff", "framinghammer", "gouge", "impactdriver", "impactwrench", "jointer", "keyholesaw", "lathe", "micrometer",
-      "mitersaw", "nailset", "orbitalsander", "plane", "plumbbob", "pruningsaw", "prybar", "punch", "rasp", "reamer",
-      "reciprocatingsaw", "scrollsaw", "speedsquare", "spindle", "spokeshave", "tackhammer", "tinsnips", "torquewrench", "torx", "wreckingbar"
+      "adze", "auger", "beadingplane", "bevelgauge", "blockplane", "bolo", "brace", "bradawl", "broadaxe", "burnisher",
+      "calipers", "canthook", "capechisel", "coldchisel", "combinationsquare", "compassplane", "compasssaw", "coping", "crosscutsaw", "dadoblade",
+      "dao", "dibber", "dibble", "dividers", "doweljig", "dremel", "driftpin", "fid", "fishtape", "flarenutwrench",
+      "fluxbrush", "foreplane", "framingsquare", "froe", "gimlet", "glasscutter", "grindingwheel", "hacksawblade", "handplane", "hawk",
+      "holdfast", "hookandeye", "horihori", "inclinometer", "jackplane", "jointerplane", "katana", "kerf", "keris", "khukuri",
+      "knurl", "kris", "kukri", "laserlevel", "linemanspliers", "lockingpliers", "magneticpickup", "markinggauge", "markingknife", "mortisechisel",
+      "mortisegauge", "mouldingplane", "nibbler", "nutdriver", "oscillatingtool", "padsaw", "parang", "penknife", "pexto", "pinvise",
+      "pipebender", "pipecutter", "pipethreader", "plane", "plasterershawk", "ploughplane", "plumbline", "poprivetgun", "pouncewheel", "punchanddie",
+      "rabbetplane", "rivetgun", "rotarytool", "roundingplane", "routerplane", "sawset", "scraper", "scratchawl", "scribe", "scrubplane",
+      "sextant", "shaper", "sharpeningstone", "shears", "shoulderplane", "slidingbevel", "smoothingplane", "spiritlevel", "trysquare", "waterlevel",
+      "whetstone"
     ]
   ],
   // Name a piece of furniture
   84: [
     [
-      "bed", "bedframe", "bookshelf", "cabinet", "chair", "couch", "desk", "deskchair", "diningtable", "dresser",
-      "kitchentable", "shelf", "table"
+      "bed", "bench", "bookshelf", "cabinet", "chair", "closet", "couch", "desk", "dresser", "lamp",
+      "mirror", "rug", "shelf", "stool", "table", "wardrobe"
     ],
     [
-      "futon", "ottoman"
+      "armchair", "futon", "loveseat", "nightstand", "ottoman", "recliner", "sectional"
     ],
     [
-      "adirondackchair", "armchair", "barcart", "barstool", "beanbag", "bench", "blanketchest", "bookcase", "bunkbed", "bureau",
-      "canopy", "cardtable", "chaiselounge", "chinacabinet", "closet", "coatrack", "coffeetable", "consoletable", "cot", "counterstool",
-      "crib", "deckchair", "displaycase", "endtable", "entertainmentcenter", "filecabinet", "foldingchair", "foldingscreen", "foldingtable", "footrest",
-      "footstool", "fourposterbed", "hammock", "hatstand", "headboard", "highchair", "lamp", "lawnchair", "loveseat", "mattress",
-      "mediaconsole", "mirror", "murphybed", "nightstand", "officechair", "pew", "picnictable", "platformbed", "recliner", "roomdivider",
-      "rug", "screen", "sectional", "shoerack", "sidetable", "sleighbed", "sofabed", "stool", "throne", "toychest",
-      "trunk", "tvstand", "umbrellastand", "wardrobe"
+      "adirondackchair", "airmattress", "armoire", "barcart", "barstool", "bassinet", "beanbag", "bedframe", "blanketchest", "bookcase",
+      "buffet", "bunkbed", "bureau", "canape", "canopy", "cardtable", "chaiselounge", "chandelier", "changingtable", "chesterfield",
+      "chinacabinet", "coatrack", "coffeetable", "consoletable", "cot", "counterstool", "cradle", "credenza", "crib", "curiocabinet",
+      "davenport", "daybed", "deckchair", "deskchair", "desklamp", "diaperpail", "diningtable", "displaycase", "divan", "endtable",
+      "entertainmentcenter", "faintingcouch", "filecabinet", "filingcabinet", "floorlamp", "foldingchair", "foldingscreen", "foldingtable", "footrest", "footstool",
+      "fourposterbed", "hammock", "hassock", "hatstand", "headboard", "highboy", "highchair", "hopechest", "hutch", "kitchentable",
+      "lawnchair", "lowboy", "majlisseating", "manji", "mattress", "mediaconsole", "murphybed", "nightlight", "officechair", "pew",
+      "picnictable", "platformbed", "playpen", "pouf", "rockingchair", "roomdivider", "sconce", "screen", "shoerack", "sideboard",
+      "sidetable", "sleepingbag", "sleighbed", "sofabed", "tablelamp", "tallboy", "throne", "toychest", "trundlebed", "trunk",
+      "tuffet", "tvstand", "umbrellastand", "vanity", "waterbed"
     ],
     [
-      "armoire", "buffet", "canape", "chaiselongue", "chesterfield", "credenza", "curiocabinet", "davenport", "daybed", "divan",
-      "faintingcouch", "filingcabinet", "hassock", "highboy", "hopechest", "hutch", "kotatsu", "lowboy", "pouf", "rockingchair",
-      "shoji", "sideboard", "tallboy", "tansu", "tatami", "tuffet", "vanity"
+      "banquette", "bergere", "bombechest", "bonheurdujour", "bowfront", "bracketclock", "buffetadeuxcorps", "bureauplat", "byobu", "cabrioleleg",
+      "canterbury", "carverchair", "cassone", "cellaret", "chabudai", "chaiselongue", "chevalmirror", "chiffonier", "commode", "confidante",
+      "console", "cornercupboard", "crickettable", "davenportdesk", "diwan", "duchessebrisee", "dumbwaiter", "etagere", "fallfrontdesk", "floorcushion",
+      "gatelegtable", "girandole", "gueridon", "halltree", "harvesttable", "hoosiercabinet", "kang", "kneeholedesk", "kotatsu", "lazysusan",
+      "lectern", "lowtable", "majlis", "mashrabiyascreen", "moroccanpouf", "morrischair", "nestingtable", "nestingtables", "oakdresser", "pedestaltable",
+      "pembroketable", "piertable", "piesafe", "potcupboard", "priedieu", "rolltopdesk", "sabreleg", "safe", "schrank", "secretaire",
+      "settle", "sewingtable", "shakerchair", "shakertable", "shoji", "sofatable", "tabouret", "takht", "tambourdesk", "tansu",
+      "tatami", "teatable", "tilttoptable", "toletray", "trestletable", "zabuton"
     ]
   ],
   // Name a kitchen item
   85: [
     [
-      "bowl", "cup", "fork", "glass", "knife", "microwave", "oven", "pan", "plate", "pot",
-      "refrigerator", "spoon", "stove"
+      "blender", "bottleopener", "bowl", "canopener", "cup", "cuttingboard", "dishwasher", "fork", "freezer", "glass",
+      "knife", "measuringcup", "measuringspoons", "microwave", "oven", "pan", "plate", "pot", "refrigerator", "sink",
+      "spoon", "stove", "strainer", "toaster"
     ],
     [
-      "airfryer", "spatula"
+      "colander", "grater", "ladle", "peeler", "spatula", "tongs", "whisk"
     ],
     [
-      "aluminumfoil", "apron", "bakingsheet", "blender", "bottleopener", "cakepan", "canopener", "carafe", "casseroledish", "castironskillet",
-      "champagneflute", "coaster", "coffeegrinder", "coffeemaker", "colander", "cookbook", "cookiesheet", "corkscrew", "crockpot", "cuttingboard",
-      "dishrack", "dishsoap", "dishtowel", "dishwasher", "freezer", "frenchpress", "fryingpan", "garlicpress", "grater", "handmixer",
-      "instantpot", "kettle", "ladle", "loafpan", "lunchbox", "measuringcup", "measuringspoons", "mixingbowl", "muffintin", "mug",
-      "napkins", "ovenmitt", "paninipress", "papertowels", "parchmentpaper", "peeler", "peppermill", "piedish", "pintglass", "pitcher",
-      "pizzacutter", "pizzastone", "placemat", "plasticwrap", "potatomasher", "potholder", "roastingpan", "rollingpin", "saltshaker", "saucepan",
-      "saucer", "shotglass", "sink", "skillet", "spicerack", "sponge", "stockpot", "strainer", "tablecloth", "teacup",
-      "teakettle", "teapot", "thermos", "tinfoil", "toaster", "toasteroven", "tongs", "trivet", "tumbler", "tupperware",
-      "waterbottle", "waxpaper", "whisk", "wineglass", "wok"
+      "airfryer", "aluminumfoil", "applecorer", "apron", "avocadoslicer", "bainmarie", "bakingsheet", "balti", "bamboosteamer", "baster",
+      "boxgrater", "breadknife", "broilerpan", "bundtpan", "butterknife", "cakepan", "carafe", "carvingknife", "casseroledish", "castironskillet",
+      "champagneflute", "chefsknife", "cherrypitter", "claypot", "cleaver", "coaster", "coffeegrinder", "coffeemaker", "comal", "cookbook",
+      "cookiecutter", "cookiesheet", "coolingrack", "corkscrew", "crepepan", "crockpot", "dishrack", "dishsoap", "dishtowel", "dolsot",
+      "doubleboiler", "dutchoven", "eggslicer", "fishspatula", "foodprocessor", "frenchpress", "fryingpan", "funnel", "gamasot", "garlicpress",
+      "griddle", "grillpan", "halfsheet", "handmixer", "honingsteel", "icecreamscoop", "idlisteamer", "immersionblender", "instantpot", "karahi",
+      "kettle", "kimchirefrigerator", "kitchenscale", "kitchenshears", "knifeblock", "loafpan", "lunchbox", "madeleinepan", "mandoline", "meattenderizer",
+      "meatthermometer", "melonballer", "microplane", "mixingbowl", "mixingspoon", "molcajete", "mortarandpestle", "muffintin", "mug", "napkins",
+      "nutcracker", "omeletpan", "onggi", "ovenmitt", "paninipress", "papertowels", "parchmentpaper", "paringknife", "pastrybrush", "peppermill",
+      "piedish", "pintglass", "pipingbag", "pitcher", "pizzacutter", "pizzapeel", "pizzastone", "placemat", "plasticwrap", "popoverpan",
+      "potatomasher", "potholder", "pressurecooker", "quartersheet", "ramekin", "ricecooker", "ricer", "roastingpan", "rollingpin", "saj",
+      "saladspinner", "saltshaker", "saucepan", "saucer", "scale", "servingspoon", "sharpener", "sheetpan", "shotglass", "sifter",
+      "skillet", "skimmer", "slottedspoon", "slowcooker", "souffledish", "spicerack", "spiderstrainer", "sponge", "springformpan", "standmixer",
+      "steakknife", "steamerbasket", "stockpot", "strawberryhuller", "tablecloth", "tandoor", "tartpan", "teacup", "teakettle", "teapot",
+      "thermometer", "thermos", "timer", "tinfoil", "toasteroven", "trivet", "ttukbaegi", "tubepan", "tumbler", "tupperware",
+      "turner", "waffleiron", "wafflemaker", "waterbottle", "waxpaper", "wineglass", "wineopener", "wok", "wokspatula", "woodenspoon",
+      "zester"
     ],
     [
-      "bamboosteamer", "benchscraper", "claypot", "comal", "dutchoven", "foodprocessor", "immersionblender", "karahi", "mandoline", "microplane",
-      "molcajete", "mortarandpestle", "pastrybrush", "pressurecooker", "ramekin", "ricecooker", "saladspinner", "sieve", "slowcooker", "standmixer",
-      "tagine", "tandoor", "thermometer", "tortillapress", "waffleiron", "wokspatula", "zester"
+      "appampan", "aspicmold", "babkapan", "banneton", "benchscraper", "biscuitcutter", "boxtygriddle", "brazier", "breadproofingbasket", "butterchurn",
+      "buttercurler", "butterdish", "canningjar", "canningrack", "caviarspoon", "cheeseknife", "cheeseplane", "cheeseslicer", "cheesewire", "chinois",
+      "chitarra", "chocolatemold", "churn", "cloche", "cocotte", "cookiepress", "couscouspot", "crepespreader", "donabe", "doughhook",
+      "doughscraper", "eggpoacher", "eggseparator", "eggtimer", "escargottongs", "fishscaler", "fonduefork", "fonduepot", "grapefruitknife", "grapefruitspoon",
+      "gravyboat", "gravyseparator", "herbstripper", "icepick", "irishsodabreadgriddle", "jamfunnel", "jellybag", "juliennepeeler", "kugelhopfmold", "lemonreamer",
+      "lobstercracker", "lobsterpick", "marrowspoon", "meatgrinder", "meathook", "meatmallet", "melonknife", "mezzaluna", "milkfrother", "mokapot",
+      "mortar", "nutmeggrater", "offsetspatula", "oysterknife", "paellapan", "pastamachine", "pastapot", "pastaroller", "pastryblender", "pastrycutter",
+      "pastrywheel", "piebird", "pieweights", "takoyakipan", "tamagoyakipan", "tortillapress"
     ]
   ],
   // Name a type of sandwich
   86: [
     [
-      "blt", "grilledcheese", "hamsandwich", "pbandj", "peanutbutterandjelly", "turkeysandwich"
+      "baconsandwich", "blt", "cheeseburger", "cheesesteak", "chickensandwich", "clubsandwich", "eggsaladsandwich", "grilledcheese", "hamandcheese", "hamburger",
+      "hamsandwich", "hoagie", "hotdog", "jellysandwich", "pbandj", "peanutbutterandjelly", "peanutbuttersandwich", "sub", "tunasandwich", "turkeyandcheese",
+      "turkeysandwich"
     ],
     [
-      "hotdog", "phillycheesesteak"
+      "banhmi", "bolognasandwich", "cheeseandpicklesandwich", "coronationchickensandwich", "crabsaladsandwich", "creamcheesesandwich", "cubansandwich", "hamsaladsandwich", "meatloafsandwich", "montecristo",
+      "mortadellasandwich", "mozzarellasandwich", "olivesandwich", "pepperonisandwich", "phillycheesesteak", "pimentocheesesandwich", "prosciuttosandwich", "reuben", "salamisandwich", "sausagesandwich",
+      "schnitzelsandwich", "shrimpsaladsandwich", "smokedbrisketsandwich", "smokedsalmonsandwich", "smokedturkeysandwich", "steaksandwich"
     ],
     [
-      "baconeggandcheese", "baconsandwich", "banhmi", "bbqsandwich", "biscuitsandwich", "breakfastsandwich", "brisketsandwich", "cheeseburger", "cheesesteak", "chickenparmesansub",
-      "chickenparmsandwich", "chickensaladsandwich", "chickensandwich", "clubsandwich", "cornedbeefsandwich", "crabroll", "cubansandwich", "cucumbersandwich", "doner", "eggmcmuffin",
-      "eggsaladsandwich", "eggsandwich", "falafelsandwich", "filetofish", "fingersandwich", "fishsandwich", "fluffernutter", "friedchickensandwich", "grinder", "gyro",
-      "hamandcheese", "hamburger", "hero", "hoagie", "italiansub", "jamsandwich", "jellysandwich", "kebab", "lobsterroll", "montecristo",
-      "openfacedsandwich", "pastramisandwich", "pattymelt", "peanutbuttersandwich", "pulledporksandwich", "reuben", "roastbeefsandwich", "roll", "shawarma", "spicychickensandwich",
-      "sub", "teasandwich", "tunamelt", "tunasalad", "tunasandwich", "turkeyandcheese", "turkeyclub", "wrap"
+      "arepasandwich", "avocadotoastsandwich", "baconator", "baconbutty", "baconeggandcheese", "balikekmek", "bananasandwich", "bap", "barm", "bbqsandwich",
+      "beyondburger", "bifana", "bigmac", "biscuitsandwich", "blaasandwich", "blackbeanburger", "bocadillo", "bomber", "breakfastroll", "breakfastsandwich",
+      "brisketsandwich", "bun", "burger", "butty", "californiaburger", "capresesandwich", "cemita", "chickenfilletroll", "chickenparmesansub", "chickenparmsandwich",
+      "chickensaladsandwich", "chipbutty", "cob", "cornedbeefsandwich", "crabroll", "crispsandwich", "croquemadame", "croquemonsieur", "cubano", "cucumbersandwich",
+      "dagwood", "doner", "donersandwich", "doubledouble", "eggbanhmi", "eggmcmuffin", "eggsandwich", "elvissandwich", "falafelsandwich", "filetofish",
+      "fingersandwich", "fischbrotchen", "fishsandwich", "fluffernutter", "francesinha", "frenchdip", "friedchickensandwich", "frikadellenbrotchen", "gardensandwich", "gilgeoritoast",
+      "grinder", "gyro", "hamandcheesetoastie", "hero", "hummussandwich", "impossibleburger", "isaactoast", "italiansub", "jambonbeurre", "jamsandwich",
+      "jucylucy", "juicylucy", "katsusando", "kebab", "koreaneggdropsandwich", "kumru", "leberkasesemmel", "lobsterroll", "marmitesandwich", "meatballsub",
+      "medianoche", "mettbrotchen", "muffuletta", "mushroomswissburger", "nutellasandwich", "openfacedsandwich", "oysterpoboy", "pambazo", "panbagnat", "panini",
+      "paninoallampredotto", "pastramisandwich", "patty", "pattymelt", "peanutbutterandbacon", "peanutbutterandhoney", "peanutbutterbanana", "pepito", "piadina", "ploughmans",
+      "poboy", "porchettasandwich", "prego", "pulledporksandwich", "quarterpounder", "roastbeefsandwich", "rocket", "roll", "sandwich", "sanger",
+      "sarnie", "sausageroll", "schiacciata", "serranito", "shawarma", "shrimppoboy", "slider", "sliders", "sloppyjoe", "smashburger",
+      "smorgastarta", "souvlaki", "spicychickensandwich", "spuckie", "stottie", "teasandwich", "tomatosandwich", "torpedo", "torta", "tramezzino",
+      "trapizzino", "tunamelt", "tunasalad", "turkeyclub", "vegemitesandwich", "veggieburger", "veggiesandwich", "wedge", "whopper", "wrap",
+      "zeppelin"
     ],
     [
-      "arepasandwich", "baconbutty", "bolognasandwich", "cemita", "chipbutty", "choripan", "croquemadame", "croquemonsieur", "cubano", "dagwood",
-      "elvissandwich", "frenchdip", "jibarito", "katsusando", "marmitesandwich", "meatballsub", "medianoche", "mortadellasandwich", "mozzarellasandwich", "muffuletta",
-      "oysterpoboy", "pambazo", "panini", "pepperonisandwich", "pimentocheesesandwich", "ploughmans", "poboy", "prosciuttosandwich", "salamisandwich", "shrimppoboy",
-      "sloppyjoe", "souvlaki", "torta", "vegemitesandwich"
+      "aloosandwich", "andabunkebab", "banhmichaca", "banhmithit", "bauru", "bikini", "bombaysandwich", "bunkebab", "choripan", "completo",
+      "croque", "dabeli", "donerkebab", "falafelwrap", "fruitsando", "guabao", "kayatoast", "korokkepan", "lomito", "masalatoast",
+      "menchikatsusando", "montadito", "otakotaksandwich", "pancontomate", "paneersandwich", "panino", "roujiamo", "sabichsandwich", "shengjianbao", "souvlakipita",
+      "tamagosando", "vadapav", "yakisobapan"
     ]
   ],
   // Name a nut
   87: [
     [
-      "almond", "cashew", "peanut", "pecan", "walnut"
+      "almond", "cashew", "hazelnut", "macadamia", "peanut", "pecan", "pistachio", "walnut"
     ],
     [
-      "macadamia", "pistachio"
+      "brazilnut", "chestnut", "coconut", "pinenut"
     ],
     [
-      "almonds", "brazilnut", "brazilnuts", "chestnut", "coconut", "englishwalnut", "groundnut", "hazelnut", "hickory", "mixednuts",
-      "monkeynut", "peanuts", "pignoli", "pinenut"
+      "acorn", "almonds", "arecanut", "baru", "beechnut", "betelnut", "blackwalnut", "brazilnuts", "buckeye", "butternut",
+      "chufa", "cobnut", "englishwalnut", "ginkgonut", "groundnut", "hickory", "hickorynut", "horsechestnut", "jordanalmonds", "kolanut",
+      "lotusseed", "marconaalmond", "mixednuts", "monkeynut", "peanuts", "pignoli", "sheanut", "tigernut", "waterchestnut"
     ],
     [
-      "acorn", "arecanut", "beechnut", "betelnut", "blackwalnut", "buckeye", "butternut", "candlenut", "cobnut", "gingkonut",
-      "ginkgonut", "heartnut", "hickorynut", "horsechestnut", "jordanalmonds", "kolanut", "kukuinut", "lotusseed", "marconaalmond", "pilinut",
-      "shagbarkhickory", "sheanut", "tigernut", "waterchestnut"
+      "barunut", "bitternuthickory", "bunyanut", "creamnut", "gingkonut", "gingkoseed", "heartnut", "incapeanut", "japanesewalnut", "kaurinut",
+      "macadamiaintegrifolia", "manchurianwalnut", "marulanut", "mockernuthickory", "mongongonut", "monkeypot", "paradisenut", "pecanhickory", "pequi", "pignuthickory",
+      "sachainchi", "sapucaianut", "shellbarkhickory", "watercaltrop"
     ]
   ],
   // Name a Japanese food
   88: [
     [
-      "misosoup", "ramen", "sushi", "tempura", "teriyaki"
+      "bento", "katsu", "misosoup", "odenstew", "okonomiyaki", "ramen", "rice", "sashimi", "soysauce", "sushi",
+      "tempura", "teriyaki", "tofu", "udon", "wasabi"
     ],
     [
-      "mochi", "onigiri"
+      "edamame", "gyoza", "mochi", "onigiri", "takoyaki", "tonkatsu", "yakitori"
     ],
     [
-      "bento", "californiaroll", "chickenkatsu", "chirashi", "dragonroll", "ebi", "edamame", "gyoza", "hamachi", "hibachi",
-      "ika", "ikura", "inarisushi", "japanesecheesecake", "japanesecurry", "katsu", "katsucurry", "maguro", "maki", "matchaicecream",
-      "misoramen", "mochiicecream", "nigiri", "okonomiyaki", "philadelphiaroll", "pocky", "rainbowroll", "rice", "sake", "sashimi",
-      "shioramen", "shoyuramen", "soba", "soysauce", "spicytunaroll", "tako", "takoyaki", "tamago", "temaki", "teppanyaki",
-      "tobiko", "tofu", "tonkatsu", "tonkotsuramen", "toro", "udon", "unagidon", "uni", "wasabi", "yakiniku",
-      "yakitori"
+      "agedashitofu", "amaebi", "anago", "anmitsu", "anpan", "bentobox", "californiaroll", "castella", "champon", "chawanmushi",
+      "chickenkatsu", "chirashi", "daifuku", "dango", "dashi", "donburi", "dorayaki", "dragonroll", "ebi", "eggsando",
+      "ekiben", "fruitsando", "furikake", "futomaki", "gari", "gunkan", "gyudon", "hamachi", "hamburgsteak", "hibachi",
+      "hijiki", "hiyashichuka", "hiyayakko", "hosomaki", "hotate", "ika", "ikura", "inari", "inarisushi", "japanesecheesecake",
+      "japanesecurry", "japaneserice", "kaiseki", "kaisendon", "kakigori", "kani", "karaage", "katsucurry", "katsudon", "katsusando",
+      "kewpie", "kinpiragobo", "kombu", "konbinisandwich", "korokke", "kushikatsu", "kushiyaki", "maguro", "maki", "manju",
+      "matcha", "matchaicecream", "melonpan", "mirin", "misoramen", "mochiicecream", "monjayaki", "nabe", "natto", "nigiri",
+      "nori", "nukazuke", "oden", "omurice", "onsentamago", "oyakodon", "panko", "philadelphiaroll", "pickledginger", "pocky",
+      "ponzu", "rainbowroll", "robatayaki", "saba", "sake", "shabushabu", "shioramen", "shochu", "shoyuramen", "soba",
+      "somen", "spicytunaroll", "stickyrice", "sukiyaki", "sushirice", "tai", "taiyaki", "tako", "takuan", "tamago",
+      "tamagoyaki", "tekkadon", "temaki", "tempurabatter", "tendon", "teppanyaki", "tobiko", "tonkatsusauce", "tonkotsuramen", "toro",
+      "tsukemen", "tsukemono", "tsukune", "umeboshi", "unadon", "unagi", "unagidon", "uni", "uramaki", "wagashi",
+      "wakame", "yakiniku", "yakisoba", "yakisobapan", "yokan", "zarusoba"
     ],
     [
-      "agedashitofu", "amaebi", "anago", "anmitsu", "anpan", "champon", "chawanmushi", "daifuku", "dango", "donburi",
-      "dorayaki", "futomaki", "gunkan", "gyudon", "hiyashichuka", "hosomaki", "hotate", "inari", "kaisendon", "kakigori",
-      "kani", "karaage", "katsudon", "katsusando", "korokke", "kushikatsu", "kushiyaki", "manju", "matcha", "melonpan",
-      "monjayaki", "nabe", "natto", "oden", "odenstew", "omurice", "onsentamago", "oyakodon", "saba", "shabushabu",
-      "somen", "sukiyaki", "tai", "taiyaki", "tamagoyaki", "tekkadon", "tendon", "tsukemen", "tsukune", "umeboshi",
-      "unadon", "unagi", "uramaki", "yakisoba", "yakisobapan", "yokan"
+      "aemono", "aji", "ankake", "ankimo", "ayu", "basashi", "battera", "chankonabe", "chikuzenni", "chutoro",
+      "curryudon", "ebifry", "engawa", "fugu", "gomaae", "gomokugohan", "goyachampuru", "gunkanmaki", "hakozushi", "hamo",
+      "herringroe", "hijikisalad", "hirame", "hitsumabushi", "hoya", "iwashi", "kabayaki", "kakifry", "kamameshi", "kampachi",
+      "kanpyomaki", "kappamaki", "karashi", "karasumi", "kasutera", "katsuo", "kayu", "kazunoko", "kinpira", "kiritanpo",
+      "kitsuneudon", "konowata", "menchikatsu", "mentaiko", "mitsuba", "mizutaki", "motsunabe", "myoga", "namero", "narezushi",
+      "nattomaki", "negitoro", "nikujaga", "nimono", "nuta", "ochazuke", "ohitashi", "ojiya", "okayu", "oshinkomaki",
+      "oshizushi", "otoro", "rafute", "sanma", "sansho", "saraudon", "sasazushi", "sekihan", "shichimi", "shiokara",
+      "shiraae", "shishamo", "shiso", "sokisoba", "sujiko", "sunomono", "tacorice", "takikomigohan", "tamagokakegohan", "tanukisoba",
+      "tarako", "tataki", "tekkamaki", "temarisushi", "togarashi", "torotaku", "umeshiso", "warabimochi", "wasabileaf", "wasabizuke",
+      "yuzukosho", "zenzai", "zosui"
     ]
   ],
   // Name a Mexican food
   89: [
     [
-      "burrito", "enchilada", "guacamole", "nachos", "quesadilla", "salsa", "taco"
+      "burrito", "carneasada", "chiliconqueso", "chimichanga", "churro", "empanada", "enchilada", "fajita", "guacamole", "nachos",
+      "quesadilla", "queso", "refriedbeans", "rice", "salsa", "taco", "tamale", "tortaahogada", "tortilla"
     ],
     [
-      "churro", "elote"
+      "barbacoa", "birria", "carnitas", "elote", "mole", "picodegallo", "pozole", "tostada"
     ],
     [
-      "aguafresca", "arrozconleche", "arrozrojo", "barbacoa", "birria", "birriatacos", "bunuelos", "carneasada", "carnitas", "chamoy",
-      "chilerelleno", "chiliconqueso", "chimichanga", "chorizo", "concha", "empanada", "enchiladas", "fajita", "fajitas", "flauta",
-      "frijolesrefritos", "huevosrancheros", "lengua", "machaca", "mangonada", "margarita", "mexicanrice", "mezcal", "migas", "mole",
-      "molepoblano", "paleta", "pandemuerto", "pasteldetresleches", "picodegallo", "polloasado", "pozole", "queso", "refriedbeans", "rice",
-      "sopadetortilla", "sopapillas", "streetcorn", "tajin", "tamal", "tamale", "tamales", "tamarindo", "taquito", "tequila",
-      "tortilla", "tostada", "tresleches"
+      "aguafresca", "albondigas", "alegria", "alpastor", "arrozconleche", "arrozrojo", "arrozverde", "atole", "bajafishtaco", "beanandcheese",
+      "birriatacos", "breakfastburrito", "breakfasttaco", "bunuelos", "burritobowl", "cabeza", "cajeta", "calabazaentacha", "caldodepollo", "caldoderes",
+      "californiaburrito", "camote", "campechano", "capirotada", "cecina", "cemita", "chalupa", "chalupas", "chamoy", "champurrado",
+      "cheesecrisp", "cheesygorditacrunch", "chilaquiles", "chilerelleno", "chilesennogada", "chilesrellenos", "chongoszamoranos", "chorizo", "churros", "cocada",
+      "cochinitapibil", "concha", "consome", "corundas", "crispytacos", "crunchwrap", "cuernitos", "dorilocos", "dulcedeleche", "eloteasado",
+      "empanadas", "empanadasdecajeta", "enchiladas", "enchiladassuizas", "enfrijoladas", "entomatadas", "esquites", "fajitas", "fishtaco", "flan",
+      "flauta", "flautas", "frijolescharros", "frijolesdelaolla", "frijolesrefritos", "gordita", "gorditas", "gringa", "hardshelltaco", "helado",
+      "horchata", "huarache", "huaraches", "huevosdivorciados", "huevosrancheros", "jamaica", "lengua", "machaca", "mangonada", "margarita",
+      "menudo", "mexicanpizza", "mexicanrice", "mezcal", "michelada", "migas", "missionburrito", "molepoblano", "mollete", "molletes",
+      "nieve", "orejas", "palanqueta", "paleta", "paloma", "pambacito", "pambazo", "pandemuerto", "pandulce", "pasteldetresleches",
+      "pepitas", "platanosfritos", "polloasado", "polvorones", "pozoleblanco", "pozolerojo", "pozoleverde", "pulque", "quesabirria", "quesarito",
+      "raspado", "rolledtacos", "roscadereyes", "shrimptaco", "sincronizada", "smotheredburrito", "softtaco", "sopaazteca", "sopadefideo", "sopapillas",
+      "sope", "sopes", "streetcorn", "streettaco", "suadero", "tacopizza", "tacosalad", "tacosalpastor", "tacosdecanasta", "tacosdorados",
+      "tajin", "tamal", "tamales", "tamalesoaxaquenos", "tamarindo", "taquito", "taquitos", "tepache", "tequila", "tinga",
+      "tlacoyo", "tlayuda", "tlayudas", "torta", "tortas", "tortasahogadas", "tortillasoup", "tostilocos", "tresleches", "tripas",
+      "uchepos", "volcan", "wetburrito"
     ],
     [
-      "aguachile", "alpastor", "atole", "cabeza", "campechano", "capirotada", "cemita", "champurrado", "chilaquiles", "chilesennogada",
-      "chilesrellenos", "cochinitapibil", "dorilocos", "eloteasado", "enchiladassuizas", "enfrijoladas", "esquites", "flan", "gordita", "gringa",
-      "helado", "horchata", "huarache", "huevosdivorciados", "jamaica", "menudo", "michelada", "mollete", "nieve", "paloma",
-      "pambazo", "pulque", "raspado", "roscadereyes", "sincronizada", "sopadelima", "sope", "sopes", "suadero", "tepache",
-      "tlacoyo", "tlayuda", "torta", "tortaahogada", "tostilocos", "tripas"
+      "adobo", "aguachile", "ahuautle", "axayacatl", "barbacoadehoyo", "birriadechivo", "brazodeindio", "cabrito", "caldodepavo", "caldodesietemares",
+      "caldotlalpeno", "carneseca", "cevicheestilosinaloa", "chaya", "chayatamales", "chayote", "chepil", "chileatole", "chileennogada", "chilesenescabeche",
+      "cochinillo", "cochinita", "cochito", "codzitos", "cuitlacoche", "discada", "dzotobichay", "epazote", "escamoles", "flannapolitano",
+      "flordecalabaza", "flordecalabazaquesadilla", "flordeizote", "frijolconpuerco", "frijolespuercos", "guaje", "gusanosdemaguey", "habanero", "hojasanta", "hormigaschicatanas",
+      "huauzontle", "huitlacoche", "huitlacochequesadilla", "jumiles", "lechon", "lechonalhorno", "longanizadevalladolid", "machacaconhuevo", "manchamanteles", "memela",
+      "memelas", "menudoblanco", "menudorojo", "molecoloradito", "molenegro", "moleverde", "molote", "mucbipollo", "nieves", "nopales",
+      "nopalitos", "pandecazon", "panuchos", "papadzules", "papalo", "pavoenescabeche", "pescadozarandeado", "pib", "pipian", "pipicha",
+      "pitahaya", "pocchuc", "quelites", "quesorelleno", "rajasconcrema", "rellenonegro", "romeritos", "salbutes", "sikilpak", "sopadelima",
+      "sopadetortilla", "tacosarabes", "tacosdecabeza", "tacosdecamaron", "tacosdelengua", "tacosdepescado", "tacosdesuadero", "tacosdetripa", "tamalcolado", "tamalesdechaya",
+      "tamaloaxaqueno", "tetela", "tikinxic", "tlacoyos", "treslechescake", "tuna", "vaporcitos", "verdolagas", "xcatik", "xnipec",
+      "xoconostle"
     ]
   ],
   // Name an Italian dish
   90: [
     [
-      "fettuccinealfredo", "lasagna", "pizza", "ravioli", "spaghetti"
+      "antipasto", "cannoli", "chickenalfredo", "chickenparmesan", "eggplantparmesan", "fettuccinealfredo", "focaccia", "garlicbread", "gnocchi", "lasagna",
+      "meatballs", "panini", "pizza", "ravioli", "spaghetti", "tiramisu"
     ],
     [
-      "carbonara", "tiramisu"
+      "bolognese", "bruschetta", "calzone", "capresesalad", "carbonara", "gelato", "minestrone", "risotto"
     ],
     [
-      "antipasto", "bakedziti", "bolognese", "bruschetta", "cacciatore", "caesarsalad", "calamari", "calamarifritti", "calzone", "cannelloni",
-      "cannoli", "caprese", "capresesalad", "chickenalfredo", "chickenmarsala", "chickenparmesan", "chickenpiccata", "eggplantparmesan", "focaccia", "garlicbread",
-      "gelato", "gnocchi", "lasagnebolognese", "linguinewithclams", "manicotti", "margheritapizza", "meatballs", "minestrone", "neapolitanpizza", "panini",
-      "parmigiana", "pasta", "pastaefagioli", "pastaprimavera", "penneallavodka", "pepperoniroll", "pesto", "piccata", "primavera", "risotto",
-      "sausageandpeppers", "shrimpscampi", "sicilianpizza", "spaghettiandmeatballs", "spaghettibolognese", "spaghetticarbonara", "stromboli", "stuffedshells", "tortellini", "tortellinisoup",
-      "vealmarsala", "vealparmesan", "weddingsoup", "zuppatoscana"
+      "affogato", "aglioeolio", "agnolotti", "amaretti", "amatriciana", "arancini", "arrabbiata", "baba", "bakedziti", "biscotti",
+      "bisteccaallafiorentina", "bisteccafiorentina", "braciole", "bucatiniallamatriciana", "burrataandtomato", "cacciatore", "cacioepepe", "caesarsalad", "calamari", "calamarifritti",
+      "cannelloni", "cannolisiciliani", "cantucci", "caprese", "carciofiallagiudia", "carpaccio", "cassata", "chickenmarsala", "chickenpiccata", "cotolettaallamilanese",
+      "crostini", "frittata", "frittomisto", "gnocchiallasorrentina", "grandmapie", "insalatamista", "involtini", "lampredotto", "lasagnebolognese", "lasagneverdi",
+      "linguinewithclams", "manicotti", "margheritapizza", "neapolitanpizza", "orecchietteallecimedirapa", "orecchietteconcimedirapa", "orecchiettewithsausageandbroccolirabe", "ossobuco", "ossobucoallamilanese", "pandoro",
+      "panettone", "pannacotta", "panzanella", "pappaalpomodoro", "pappardellealcinghiale", "parmigiana", "pasta", "pastaallagricia", "pastaallanorma", "pastaalpesto",
+      "pastaamatriciana", "pastaececi", "pastaefagioli", "pastafazool", "pastaprimavera", "pastaputtanesca", "pastiera", "penneallavodka", "pennearrabbiata", "pepperoniroll",
+      "pesto", "pestogenovese", "piadina", "piccata", "piciallaglione", "pinsa", "pizzabianca", "polenta", "polpette", "porchetta",
+      "primavera", "prosciuttoandmelon", "puttanesca", "ribollita", "rigatoniallacarbonara", "risottoaifunghi", "risottoallamilanese", "risottoalnerodiseppia", "romanapizza", "saltimbocca",
+      "saltimboccaallaromana", "sausageandpeppers", "semifreddo", "sfogliatella", "shrimpscampi", "sicilianpizza", "spaghettiaglioeolio", "spaghettiallanerano", "spaghettiallevongole", "spaghettiallimone",
+      "spaghettiandmeatballs", "spaghettibolognese", "spaghetticarbonara", "stracciatella", "stromboli", "stuffedshells", "suppli", "tagliatellealragu", "tortacaprese", "tortadellanonna",
+      "tortellini", "tortellinienbrodo", "tortellinisoup", "trippaallafiorentina", "trofiealpesto", "vealmarsala", "vealparmesan", "vitellotonnato", "vongole", "weddingsoup",
+      "zabaglione", "zeppole", "zuppatoscana"
     ],
     [
-      "affogato", "aglioeolio", "agnolotti", "amatriciana", "arancini", "bisteccafiorentina", "braciole", "burrataandtomato", "cacioepepe", "carpaccio",
-      "crostini", "frittomisto", "gnocchiallasorrentina", "grandmapie", "insalatamista", "involtini", "ossobuco", "pannacotta", "panzanella", "pappaalpomodoro",
-      "pastaallagricia", "pastaallanorma", "pastaalpesto", "pastaamatriciana", "pastafazool", "pastaputtanesca", "pennearrabbiata", "pestogenovese", "piadina", "pinsa",
-      "polenta", "polpette", "porchetta", "prosciuttoandmelon", "puttanesca", "ribollita", "romanapizza", "saltimbocca", "spaghettiaglioeolio", "spaghettiallevongole",
-      "stracciatella", "suppli", "tortellinienbrodo", "vitellotonnato"
+      "abbacchio", "agnolottidelplin", "anellettialforno", "arrosticini", "babanapoletano", "baccalaallavicentina", "baccalamantecato", "bagnacauda", "bagnet", "bigoli",
+      "bigoliinsalsa", "bollitomisto", "bomboloni", "bottarga", "brasatoalbarolo", "bresaola", "brodetto", "busecca", "cacciucco", "canederli",
+      "caponata", "cappelletti", "capponmagro", "casoncelli", "cassatasiciliana", "cassoeula", "cavatelli", "ciambotta", "cicchetti", "cicoriaripassata",
+      "cimedirapa", "codaallavaccinara", "coniglioallacacciatora", "corzetti", "cotechino", "crostata", "culurgiones", "faina", "farinata", "farinatadiceci",
+      "fegatoallaveneziana", "fioridizucca", "focacciagenovese", "fonduta", "frico", "frittatadispaghetti", "garganelli", "gnocchiallaromana", "guanciale", "gubana",
+      "jota", "lardodicolonnata", "linguadivitello", "malloreddus", "mortadella", "mostarda", "mozzarellaincarrozza", "nduja", "orecchiette", "panelle",
+      "panissa", "pansoti", "pappaalcinghiale", "pappaalnero", "parmigianadimelanzane", "passatelli", "pastaalforno", "pastaconlesarde", "pastancasciata", "pasticciotto",
+      "peara", "pici", "pissaladiera", "polentaconcia", "polentaeosei", "porchettadiariccia", "porcini", "prosciuttodisandaniele", "puccia", "ragunapoletano",
+      "rapini", "ricottainfornata", "risiebisi", "rosticciana", "sardeinsaor", "sartu", "seadas", "sfincione", "socca", "speckknodel",
+      "strozzapreti", "tajarin", "tartufo", "testaroli", "timballo", "tortapasqualina", "trippaallaromana", "uovaaltartufo", "vitello", "zampone",
+      "zuppainglese"
     ]
   ],
   // Name a Chinese or Asian dish
   91: [
     [
-      "chowmein", "dumplings", "eggroll", "friedrice", "lomein", "ramen", "springroll", "sushi"
+      "beefandbroccoli", "chowmein", "curry", "dandanmian", "dimsum", "dumplings", "eggdropsoup", "eggroll", "friedrice", "generaltsoschicken",
+      "hotpot", "kungpaochicken", "lomein", "mapotofu", "orangechicken", "pekingduck", "ramen", "sesamechicken", "springroll", "sushi",
+      "sweetandsourpork", "tandoorichicken", "tikkamasala", "wontonsoup"
     ],
     [
-      "orangechicken", "padthai"
+      "banhmi", "bibimbap", "bulgogi", "butterchicken", "kimchi", "mandu", "naan", "padthai", "pho", "samosa"
     ],
     [
-      "adobo", "banhmi", "bao", "baobuns", "beefandbroccoli", "bibimbap", "bulgogi", "butterchicken", "chickentikkamasala", "chopsuey",
-      "chowfun", "crabrangoon", "curry", "dimsum", "eggdropsoup", "eggfooyoung", "eggrolls", "eggtart", "generaltsoschicken", "greencurry",
-      "hotandsoursoup", "hotpot", "katsucurry", "kimchi", "kimchifriedrice", "kungpaochicken", "lumpia", "mandu", "mangopudding", "mapotofu",
-      "massamancurry", "mooncake", "mooshupork", "naan", "padseeew", "pancit", "pekingduck", "pho", "potstickers", "redcurry",
-      "roastduck", "roastpork", "samosa", "scallionpancake", "scallionpancakes", "sesamechicken", "soymilk", "springrolls", "steamedbuns", "sweetandsourchicken",
-      "sweetandsourpork", "tandoorichicken", "tikkamasala", "wontons", "wontonsoup", "yakisoba"
+      "adobo", "andongjjimdak", "bakkutteh", "banhxeo", "bao", "baobuns", "baozi", "beggarschicken", "biangbiangnoodles", "bibimnaengmyeon",
+      "bindaetteok", "biryani", "blackbeansauce", "boiledfish", "bokkeumbap", "bosseotjeon", "bubbletea", "budaejjigae", "bulgogideopbap", "bunbohue",
+      "buncha", "caolau", "chaat", "chanamasala", "charkwayteow", "charsiu", "charsiubao", "cheungfun", "chickentikkamasala", "chilicrab",
+      "chongqingnoodles", "chopsuey", "chowfun", "chungmugimbap", "comtam", "congee", "congyoubing", "crabrangoon", "crossingthebridgenoodles", "dakbokkeumtang",
+      "dal", "dalmakhani", "dandannoodles", "doenjangjjigae", "donggeurangttaeng", "dongpopork", "dosa", "douhua", "drunkenchicken", "drunkenshrimp",
+      "drypot", "dubujorim", "dubukimchi", "dwaejigukbap", "eggfooyoung", "eggrolls", "eggtart", "eomuk", "fishfragranteggplant", "fishfragrantpork",
+      "gadogado", "galbi", "galbijjim", "galbitang", "gamjajeon", "gamjatang", "ganjanggejang", "garliceggplant", "goicuon", "gomtang",
+      "greencurry", "guotie", "gyeranjjim", "gyeranmari", "gyeranppang", "haejangguk", "hainanesechickenrice", "halohalo", "hargow", "hobakjeon",
+      "hoe", "hoppang", "hotandsoursoup", "idli", "injeolmi", "janchiguksu", "japchae", "jeyukbokkeum", "jianbing", "jiaozi",
+      "jook", "jumeokbap", "karekare", "katsucurry", "khaopad", "khaosoi", "kimchifriedrice", "kimchijjigae", "kkwabaegi", "kongguksu",
+      "kongnamulgukbap", "koreanfriedchicken", "korma", "lagalbi", "laksa", "lanzhoubeefnoodles", "larb", "lechon", "liangpi", "lionsheadmeatballs",
+      "lumpia", "makguksu", "malatang", "malaxiangguo", "mangopudding", "mangostickyrice", "mantou", "mapoeggplant", "massamancurry", "mayakgimbap",
+      "miegoreng", "miquang", "miyeokguk", "mooncake", "mooshupork", "mulhoe", "mulnaengmyeon", "nakjibokkeum", "nasigoreng", "nasilemak",
+      "ojingeobokkeum", "ojingeodeopbap", "okonomiyaki", "padkrapao", "padseeew", "pakora", "palakpaneer", "panangcurry", "pancit", "panipuri",
+      "paratha", "pavbhaji", "phobo", "potstickers", "redbeansoup", "redbraisedpork", "redcurry", "rendang", "roastduck", "roastpork",
+      "roganjosh", "roticanai", "roujiamo", "saagpaneer", "saltandpeppersquid", "samgyeopsal", "samgyetang", "sannakji", "satay", "scallionpancake",
+      "scallionpancakes", "seolleongtang", "shengjianbao", "shuizhuyu", "sichuanhotpot", "sinigang", "sisig", "siumai", "somtam", "songpyeon",
+      "sotteoksotteok", "soymilk", "springrolls", "squirrelfish", "steamedbuns", "sundaeguk", "sundubujjigae", "sweetandsourchicken", "sweetandsourfish", "tandoori",
+      "tangsuyuk", "tangyuan", "teaegg", "teaeggs", "tofupudding", "tomkhagai", "tomyum", "tonkatsu", "tteokbokki", "tteokgalbi",
+      "tteokguk", "tteokkochi", "turnipcake", "twicecookedpork", "vada", "vadapav", "vindaloo", "westlakefish", "whitecutchicken", "wontons",
+      "xiaolongbao", "yakgwa", "yakisoba", "yangnyeomgejang", "yellowcurry", "youtiao", "yukgaejang", "yukhoe", "yukjeon", "yuxiangeggplant",
+      "yuxiangshreddedpork", "zhajiangmian", "zongzi"
     ],
     [
-      "baozi", "biangbiangnoodles", "biryani", "blackbeansauce", "centuryegg", "charsiu", "charsiubao", "cheungfun", "congee", "congyoubing",
-      "dal", "dandanmian", "dandannoodles", "dongpopork", "dosa", "douhua", "drunkenchicken", "fishfragrantpork", "garliceggplant", "gimbap",
-      "guotie", "hainanesechickenrice", "hargow", "idli", "japchae", "jianbing", "jiaozi", "jook", "laksa", "lanzhoubeefnoodles",
-      "lionsheadmeatballs", "malatang", "malaxiangguo", "mantou", "nasigoreng", "palakpaneer", "rendang", "saltandpeppersquid", "satay", "shengjianbao",
-      "sisig", "siumai", "somtam", "sweetandsourfish", "tangyuan", "teaegg", "tofupudding", "tomyum", "tteokbokki", "turnipcake",
-      "twicecookedpork", "whitecutchicken", "xiaolongbao", "youtiao", "yuxiangeggplant", "zhajiangmian"
+      "almondtea", "altang", "antsclimbingatree", "ayampenyet", "babaofan", "baekkimchi", "baekseolgi", "bangbangchicken", "banmian", "baramtteok",
+      "beefchowfun", "beefnoodlesoup", "beefrendang", "birdsnestsoup", "blackpeppercrab", "blacksesameroll", "boiledfishinchili", "bossamkimchi", "bozaifan", "braisedporkbelly",
+      "braisedporkrice", "bubblemilktea", "buchukimchi", "buddhajumpsoverthewall", "bugeoguk", "cantoneseroastgoose", "centuryegg", "chapssaltteok", "cheecheongfun", "cheongfun",
+      "cheonggukjangjjigae", "cheongpomuk", "chillicrab", "chonggakkimchi", "chongqingchicken", "choudoufu", "chueotang", "claypot", "claypotrice", "curryfishballs",
+      "dakjuk", "daoxiaomian", "dasik", "donganchicken", "dongchimi", "dorajimuchim", "dotorimuk", "doubleskinmilk", "dryfriedgreenbeans", "efunoodles",
+      "eggwaffle", "eighttreasurerice", "eomandu", "fourjoymeatballs", "fuqifeipian", "gaidaanjai", "gamjajorim", "ganbiansijidou", "gangjeong", "garaetteok",
+      "gatkimchi", "geotjeori", "gimbap", "gingermilkcurd", "gingerscallionlobster", "gogimandu", "gondrebap", "gongbao", "gosarinamul", "gotgamssam",
+      "guabao", "guilinggao", "gujeolpan", "gyeranbap", "gyeranjangjorim", "haemulpajeon", "handpullednoodles", "hobakjuk", "hofun", "hokkienmee",
+      "hongshaorou", "hotteok", "huiguorou", "hwajeon", "jangajji", "jangjorim", "jatjuk", "jeolpyeon", "jeonbokjuk", "jeungpyeon",
+      "jinmichaebokkeum", "jjajangmyeon", "kayapandancake", "kayatoast", "kimchimandu", "kkakdugi", "kkorigomtang", "kkultteok", "kongbijijjigae", "kongjang",
+      "kongnamulbap", "kongnamulmuchim", "koushuiji", "kushikatsu", "laing", "lamian", "lapcheong", "laziji", "lionhead", "lobakgo",
+      "lomaigai", "lumpiangshanghai", "luosifen", "luroufan", "maejakgwa", "maeuntang", "mangoshavedice", "mayishangshu", "memilmuk", "miljeonbyeong",
+      "miso", "miyeokmuchim", "monjayaki", "mujigaetteok", "musaengchae", "myeolchibokkeum", "nabakkimchi", "naengmyeon", "nasicampur", "nasipadang",
+      "nasiuduk", "natto", "neobiani", "nurungji", "ogokbap", "oilsplashednoodles", "oimuchim", "oisobagi", "ojingeochaemuchim", "oysteromelet",
+      "oysteromelette", "oystervermicelli", "paihuanggua", "pakimchi", "pancitpalabok", "patjuk", "pinakbet", "pineapplebun", "popcornchicken", "pyeonsu",
+      "qishannoodles", "redcookedpork", "rotiprata", "salivachicken", "saltbakedchicken", "saltcrispychicken", "sanbeiji", "scallionpancakeroll", "sesamesoup", "sharkfinsoup",
+      "shavedice", "sigeumchinamul", "singaporenoodles", "sinseollo", "siraeginamul", "sirutteok", "siumei", "siuyuk", "smashedcucumber", "soysaucechicken",
+      "soysauceegg", "ssaljuk", "steamedfish", "stinkytofu", "sukjunamul", "taiwanesesausage", "takoyaki", "tangpyeongchae", "tarakjuk", "teasmokedduck",
+      "threecupchicken", "tigerskinpeppers", "tongsui", "tonkotsu", "tsukemono", "tteokmanduguk", "turtlejelly", "ueongjorim", "walnutsoup", "wontonnoodles",
+      "yakitori", "yaksik", "yangroupaomo", "yeolmukimchi", "yeongeunjorim", "yeongyangbap", "yeungchowfriedrice", "yimein", "youpomian", "yugwa",
+      "yulran", "yuxiang"
     ]
   ],
   // Name a sauce or condiment
   92: [
     [
-      "bbqsauce", "hotsauce", "ketchup", "mayonnaise", "mustard", "ranch", "salsa", "soysauce"
+      "a1", "bagoongalamang", "bagoongisda", "bagoongmonamon", "bagoongterong", "bbqsauce", "buffalosauce", "butter", "honey", "hotsauce",
+      "jam", "jelly", "ketchup", "maplesyrup", "mayonnaise", "mustard", "oliveoil", "peanutbutter", "pepper", "ranch",
+      "relish", "saladdressing", "salsa", "salt", "sinamak", "soysauce", "steaksauce", "sugar", "syrup", "tartarsauce",
+      "toyomansi", "vinegar"
     ],
     [
-      "sriracha", "worcestershiresauce"
+      "dijonmustard", "honeymustard", "sriracha", "teriyakisauce", "worcestershiresauce"
     ],
     [
-      "a1", "adobo", "alfredo", "alfredosauce", "applecidervinegar", "balsamicglaze", "balsamicvinegar", "bluecheesedressing", "bolognese", "buffalosauce",
-      "butter", "caesardressing", "chilicrisp", "chilioil", "cholula", "cocktailsauce", "crystalhotsauce", "dijonmustard", "dukes", "enchiladasauce",
-      "franksredhot", "garlicaioli", "gravy", "guacamole", "heinz", "hellmanns", "hoisinsauce", "honey", "honeymustard", "horseradish",
-      "hothoney", "hummus", "italiandressing", "jam", "jelly", "kewpie", "louisianahotsauce", "maplesyrup", "marinara", "mintsauce",
-      "miraclewhip", "miso", "mole", "nachocheese", "oliveoil", "peanutbutter", "pepper", "pesto", "picklerelish", "picodegallo",
-      "pizzasauce", "plumsauce", "queso", "redwinevinegar", "relish", "ricevinegar", "russiandressing", "saladdressing", "salsaverde", "salt",
-      "sourcream", "spicybrownmustard", "steaksauce", "sugar", "sweetbabyrays", "sweetchilisauce", "syrup", "tabasco", "tacosauce", "tacoseasoning",
-      "tapatio", "tartarsauce", "teriyaki", "teriyakisauce", "texaspete", "thousandisland", "tomatosauce", "tzatziki", "valentina", "vinaigrette",
-      "vinegar", "vodkasauce", "wasabi", "whitevinegar", "wholegrainmustard", "yellowmustard"
+      "adobo", "aekjeot", "agave", "agavenectar", "aioli", "alfredo", "alfredosauce", "amchurchutney", "anchovypaste", "applecidervinegar",
+      "applesauce", "arrabbiata", "babaganoush", "bagoong", "bagoongbalayan", "bagoonghipon", "bagoongsisi", "ballymaloerelish", "balsamicglaze", "balsamicvinegar",
+      "bearnaise", "bechamel", "belacan", "berbere", "bluecheesedressing", "bolognese", "bovril", "branstonpickle", "browngravy", "brownsugar",
+      "bulgogimarinade", "caesardressing", "cajunseasoning", "capers", "caramelsauce", "chimichurri", "chocolatesyrup", "chogochujang", "cholula", "chutney",
+      "cinnamonsugar", "cocktailsauce", "coolwhip", "cornsyrup", "cranberrysauce", "crystalhotsauce", "doenjang", "dukes", "enchiladasauce", "englishmustard",
+      "espagnole", "fishsauce", "franksredhot", "garlicaioli", "garlicsalt", "germanmustard", "gochujang", "goldensyrup", "gravy", "guacamole",
+      "harissa", "heinz", "hellmanns", "hoisinsauce", "hollandaise", "horseradish", "hotfudge", "hothoney", "hummus", "irishcurrysauce",
+      "italiandressing", "kecapasin", "kewpie", "kimchi", "kimchisauce", "koreanbarbecuesauce", "lemonpepper", "louisianahotsauce", "maltvinegar", "mangochutney",
+      "marinara", "marmite", "mintjelly", "mintsauce", "miraclewhip", "miso", "molasses", "mole", "nachocheese", "namjimjaew",
+      "namplaprik", "namprikpao", "nutella", "oldbay", "olives", "oystersauce", "patis", "pesto", "piccalilli", "pickledonions",
+      "picklerelish", "pickles", "picodegallo", "pizzasauce", "plumsauce", "powderedsugar", "priknampla", "puttanesca", "queso", "rawsugar",
+      "redwinevinegar", "remoulade", "ricevinegar", "russiandressing", "salsaverde", "sambal", "sambaloelek", "sambalterasi", "sauerkraut", "seasalt",
+      "seasonedsalt", "sherryvinegar", "skhug", "sourcream", "spicybrownmustard", "sprinkles", "ssamjang", "suka", "sundriedtomatopaste", "sweetbabyrays",
+      "sweetchilisauce", "sweetrelish", "tabasco", "tacosauce", "tacoseasoning", "tahini", "tapatio", "texaspete", "thousandisland", "tomatopaste",
+      "tomatosauce", "toyo", "treacle", "tzatziki", "valentina", "vegemite", "veloute", "vinaigrette", "vodkasauce", "wasabi",
+      "whippedcream", "whitevinegar", "wholegrainmustard", "yangnyeomsauce", "yellowmustard"
     ],
     [
-      "aioli", "arrabbiata", "babaganoush", "bearnaise", "bechamel", "berbere", "chermoula", "chimichurri", "chutney", "doenjang",
-      "ducksauce", "englishmustard", "espagnole", "fishsauce", "germanmustard", "gochujang", "harissa", "hoisin", "hollandaise", "kecapmanis",
-      "maltvinegar", "mirin", "nuoccham", "oystersauce", "ponzu", "puttanesca", "remoulade", "sambal", "sambaloelek", "sherryvinegar",
-      "tahini", "veloute", "zhug"
+      "achaar", "achiotepaste", "adjika", "agrodolce", "ajiamarillo", "ajidegallina", "ajika", "ajiverde", "ajvar", "allioli",
+      "amazu", "amba", "amchur", "anchovysauce", "atchara", "bagnacauda", "bagoongfriedrice", "bagoongguisado", "balachaung", "bananaketchup",
+      "bangbangsauce", "barbecue", "beanpaste", "blackbeansauce", "bonitoflakes", "bordelaise", "brownsauce", "burgersauce", "campcoffee", "chermoula",
+      "chilicrisp", "chilioil", "chilipaste", "chimichurrirojo", "chinkiangvinegar", "chipotlesauce", "choganjang", "chowchow", "cranberryrelish", "crema",
+      "cumberlandsauce", "currypaste", "currysauce", "dashi", "demiglace", "douban", "doubanjiang", "ducksauce", "dukkah", "dulcedeleche",
+      "epis", "fermentedblackbeans", "fishpaste", "frysauce", "furikake", "ganjang", "garammasala", "garum", "gingerpaste", "glace",
+      "gochugaru", "gochujangmayo", "gomadare", "gomashio", "greengoddess", "gremolata", "gribiche", "gukganjang", "harissapaste", "hoisin",
+      "horseradishcream", "hotmustard", "jalapenojelly", "jerksauce", "jinganjang", "jus", "karashi", "katsuobushi", "kecapmanis", "kecapsambal",
+      "kewpiemayo", "kkanariaekjeot", "koji", "kosho", "laoganma", "lemoncurd", "lingonberryjam", "liquidsmoke", "makjang", "malasauce",
+      "mangopickle", "mintchutney", "mirin", "mojo", "mojocriollo", "mojorojo", "mojoverde", "molenegro", "molepoblano", "moleverde",
+      "mornay", "mostarda", "muhammara", "mumbosauce", "namjim", "nampla", "namprik", "nuoccham", "nuocmam", "okonomiyakisauce",
+      "orangemarmalade", "peanutsauce", "perillaoil", "periperi", "pipian", "piripiri", "ponzu", "ponzushoyu", "raita", "recado",
+      "recaito", "romesco", "sake", "salsamacha", "salsaroja", "sambalbelacan", "sambalkecap", "sambalmatah", "sataysauce", "satsebeli",
+      "sawsawan", "sesameoil", "shacha", "shito", "skordalia", "sofrito", "suyaspice", "tamarindchutney", "tarator", "tare",
+      "tianmianjiang", "tikkasauce", "tkemali", "tonkatsusauce", "toum", "yaji", "yakinikusauce", "yakisobasauce", "yangjoganjang", "yuzukosho",
+      "zhoug", "zhug"
     ]
   ],
   // Name a coffee or tea drink
   93: [
     [
-      "cappuccino", "coffee", "espresso", "icedcoffee", "latte", "tea"
+      "americano", "blacktea", "caffefreddo", "cappuccino", "chamomile", "coffee", "decaf", "espresso", "greentea", "herbaltea",
+      "hotchocolate", "ibrikcoffee", "icedcoffee", "icedtea", "latte", "macchiato", "mocha", "pepperminttea", "sweettea", "tea"
     ],
     [
-      "chai", "matcha"
+      "chai", "coldbrew", "cortado", "earlgrey", "flatwhite", "irishbreakfasttea", "matcha"
     ],
     [
-      "americano", "arnoldpalmer", "blacktea", "boba", "brownsugarmilktea", "bubbletea", "cafeaulait", "cafemocha", "caramelmacchiato", "chailatte",
-      "chamomile", "coldbrew", "dalgonacoffee", "decaf", "dirtychai", "dripcoffee", "earlgrey", "englishbreakfast", "flatwhite", "frappuccino",
-      "frenchpresscoffee", "greentea", "halfandhalf", "herbaltea", "hibiscustea", "icedamericano", "icedlatte", "icedmatcha", "icedtea", "instantcoffee",
-      "jasminemilktea", "jasminetea", "lemongingertea", "londonfog", "macchiato", "masalachai", "matchalatte", "milktea", "minttea", "mocha",
-      "nitrocoldbrew", "oolongtea", "pepperminttea", "pourover", "psl", "pumpkinspicelatte", "redeye", "suntea", "sweettea", "taromilktea",
-      "thaiicedtea", "thaitea", "vanillalatte", "vietnameseicedcoffee"
+      "aeropress", "affogato", "americanomisto", "arnoldpalmer", "assam", "babyccino", "bancha", "bandung", "blackeye", "boba",
+      "breve", "brownsugarmilktea", "bubbletea", "bulletproofcoffee", "butterflypeatea", "buttertea", "cafeaulait", "cafebombon", "cafecito", "cafeconleche",
+      "cafecubano", "cafemocha", "cafezinho", "cafezinhobrasileiro", "caphesuada", "caramelmacchiato", "cascara", "ceylon", "chailatte", "chrysanthemumtea",
+      "colada", "colddrip", "cornsilktea", "cortadito", "cubancoffee", "dahongpao", "darjeeling", "deadeye", "dirtychai", "doppio",
+      "dragonwell", "dripcoffee", "dunggullecha", "eggcoffee", "eggnoglatte", "englishbreakfast", "espressotonic", "frappe", "frappuccino", "frenchpresscoffee",
+      "gamipcha", "genmaicha", "gibraltar", "gingerbreadlatte", "goldenmilk", "greekcoffee", "guayusa", "gunpowder", "gyokuro", "halfandhalf",
+      "hibiscustea", "hojicha", "hojichalatte", "honeytea", "hongkongmilktea", "horchata", "hotcider", "hyeonmicha", "icedamericano", "icedlatte",
+      "icedmatcha", "instantcoffee", "irishbreakfast", "irishcoffee", "japaneseicedtea", "jasminemilktea", "jasminetea", "karkade", "keemun", "ketocoffee",
+      "kombucha", "kukicha", "kyotostyle", "lapsangsouchong", "lavendertea", "lemongingertea", "lemontea", "londonfog", "longblack", "longislandicedtea",
+      "longjing", "lungo", "magic", "marron", "masalachai", "matchalatte", "mate", "memilcha", "milktea", "minttea",
+      "misto", "mokapotcoffee", "moroccanminttea", "mugicha", "mulledcider", "nitrocoldbrew", "omijacha", "oolong", "oolongtea", "orangepekoe",
+      "peppermintmocha", "percolatorcoffee", "perico", "piccolo", "pourover", "psl", "puerh", "pumpkinspicelatte", "puppuccino", "qishr",
+      "redeye", "ristretto", "rooibos", "rosetea", "russiancaravan", "salep", "saltedcaramelmocha", "sencha", "shakerato", "shortblack",
+      "silverneedle", "siphoncoffee", "southernsweettea", "ssanghwacha", "suntea", "taromilktea", "tehtarik", "terere", "thaiicedtea", "thaitea",
+      "tieguanyin", "tinto", "tisane", "turkishcoffee", "turkishtea", "turmericlatte", "vanillalatte", "vietnamesecoffee", "vietnameseicedcoffee", "wassail",
+      "whitemocha", "whitepeony", "whitetea", "yerbamate", "yuanyang", "yuenyeung"
     ],
     [
-      "aeropress", "affogato", "bandung", "bulletproofcoffee", "buttertea", "cafebombon", "cafecito", "cafeconleche", "caffefreddo", "caphesuada",
-      "cascara", "colddrip", "cortado", "cubancoffee", "doppio", "eggcoffee", "espressotonic", "frappe", "goldenmilk", "greekcoffee",
-      "guayusa", "hojichalatte", "hongkongmilktea", "irishbreakfasttea", "irishcoffee", "ketocoffee", "kombucha", "kopi", "lungo", "mate",
-      "mokapotcoffee", "moroccanminttea", "oolong", "percolatorcoffee", "puerh", "ristretto", "rooibos", "tehtarik", "turkishcoffee", "turkishtea",
-      "turmericlatte", "vietnamesecoffee", "whitetea", "yerbamate", "yuanyang"
+      "abatanado", "affogatoalcaffe", "aguadejamaica", "atole", "bajigur", "bandrek", "beraskencur", "bica", "bicerin", "boost",
+      "boricha", "bournvita", "cafecomcheirinho", "cafeconhielo", "cafecortado", "cafedeltiempo", "cafedeolla", "cafefrappe", "cafemanchado", "cafesolo",
+      "cafesombra", "cafetacon", "caffeamericano", "caffecorretto", "caffecrema", "caffediginseng", "caffedorzo", "caffehag", "caffeleccese", "caffeshakerato",
+      "carajillo", "carioca", "cezve", "champurrado", "chichamorada", "complan", "corntea", "daechucha", "dalgonacoffee", "dolcelatte",
+      "einspanner", "elliniko", "eskopisusu", "estehmanis", "estehtawar", "freddocappuccino", "freddoespresso", "galao", "garoto", "gyeolmyeongjacha",
+      "honeybushtea", "horlicks", "hotmilo", "ibrik", "insamcha", "jamu", "kayatoastset", "kopi", "kopic", "kopiguyou",
+      "kopikosong", "kopiluwak", "kopio", "kopipeng", "kopisi", "kopisusu", "kopitubruk", "koreancoffeemix", "lecheyleche", "maesilcha",
+      "marocchino", "matecocido", "maximcoffee", "mazagran", "meiadeleite", "milodinosaur", "milogodzilla", "mixcoffee", "nokcha", "oksusucha",
+      "omijatea", "ovaltine", "pingado", "pozol", "rooiboslatte", "saenggangcha", "sekoteng", "sobacha", "sungnyung", "tascalate",
+      "tehc", "tehhalia", "teho", "tehoais", "tehobeng", "tehsi", "tehtalua", "tehtarikmadu", "tejate", "wedangjahe",
+      "wedangronde", "wedanguwuh", "yujacha", "yujatea"
     ]
   ],
   // Name a dessert
   94: [
     [
-      "brownies", "cake", "cheesecake", "cookies", "cupcake", "icecream", "pie", "pudding"
+      "applepie", "brownies", "cake", "candy", "cheesecake", "chocolate", "cinnamonroll", "cobbler", "cookies", "cupcake",
+      "donut", "fudge", "icecream", "milkshake", "pastry", "pie", "pudding", "sundae"
     ],
     [
-      "cremebrulee", "tiramisu"
+      "cannoli", "cremebrulee", "custard", "flan", "mochi", "tiramisu"
     ],
     [
-      "angelfoodcake", "applecrisp", "applecrumble", "applepie", "appleturnover", "bananacreampie", "bananapudding", "bananasplit", "beignets", "berrycrumble",
-      "blackberrycobbler", "blackforestcake", "blueberrypie", "bostoncreampie", "bundtcake", "butterscotchpudding", "candy", "cannoli", "carrotcake", "cherrypie",
-      "chocolate", "chocolatecake", "chocolatecreampie", "chocolatemousse", "chocolatepudding", "churros", "cinnamonroll", "cobbler", "coconutcreampie", "coffeecake",
-      "creampuff", "custard", "donut", "flan", "float", "frieddough", "friedicecream", "froyo", "frozenyogurt", "fudge",
-      "fudgesicle", "funnelcake", "gelato", "germanchocolatecake", "icecreamcake", "icecreamsandwich", "italianice", "keylimepie", "lemoncake", "lemonmeringuepie",
-      "macaron", "malt", "milkshake", "mochi", "mousse", "mudpie", "pastry", "peachcobbler", "peachcrisp", "pecanpie",
-      "popsicle", "poundcake", "pumpkinpie", "redvelvetcake", "ricepudding", "rootbeerfloat", "shavedice", "sherbet", "snowcone", "sorbet",
-      "strawberryshortcake", "sundae", "sweetpotatopie", "tapiocapudding", "vanillacake"
+      "alfajores", "angelfoodcake", "applecrisp", "applecrumble", "appleturnover", "babaaurhum", "bakedalaska", "baklava", "bananacreampie", "bananapudding",
+      "bananasplit", "barfi", "barmbrack", "basbousa", "beignets", "belgianwaffle", "berrycrumble", "bibingka", "blackberrycobbler", "blackforestcake",
+      "blueberrypie", "bonbons", "bostoncreampie", "breadpudding", "brigadeiro", "brittle", "bundtcake", "butterscotchpudding", "candyapple", "canele",
+      "caramelapple", "carrageenmosspudding", "carrotcake", "cassata", "chapssaltteok", "cherrypie", "chocolatecake", "chocolatecreampie", "chocolatemousse", "chocolatepudding",
+      "chocopie", "churroicecream", "churros", "clafoutis", "coconutcreampie", "coffeecake", "creamhorn", "creampuff", "crepe", "crepessuzette",
+      "croquembouche", "dalgona", "dorayaki", "dulcedeleche", "eclair", "falooda", "fifteens", "financier", "float", "frenchtoast",
+      "frieddough", "friedicecream", "froyo", "frozenyogurt", "fudgecake", "fudgesicle", "funnelcake", "galaktoboureko", "gelato", "genoise",
+      "germanchocolatecake", "gooeybuttercake", "guinnesschocolatecake", "gulabjamun", "halohalo", "halva", "halwa", "hodugwaja", "hotfudgesundae", "hotmilkcake",
+      "icecreamcake", "icecreamsandwich", "injeolmibingsu", "irishapplecake", "irishappletart", "irishbreadandbutterpudding", "irishbrownbreadicecream", "irishcoffeecake", "irishcreamcheesecake", "irishoatbiscuits",
+      "irishrhubarbcrumble", "irishtrifle", "irishwhiskeycake", "italianice", "jalebi", "kanafeh", "kataifi", "keylimepie", "kheer", "kkwabaegi",
+      "knafeh", "kouignamann", "kourabiedes", "kulfi", "kunafa", "kunefe", "ladoo", "lecheflan", "lemoncake", "lemonmeringuepie",
+      "lokum", "loukoum", "loukoumades", "macaron", "madeleine", "malasadas", "malt", "mangobingsu", "mangostickyrice", "melomakarona",
+      "millefeuille", "mishtidoi", "mochiicecream", "moltenchocolatecake", "mousse", "mudpie", "napoleon", "operacake", "pancakes", "pannacotta",
+      "parfait", "parisbrest", "payasam", "peachcobbler", "peachcrisp", "peanutbrittle", "pecanpie", "pishmaniye", "popsicle", "portercake",
+      "poundcake", "profiteroles", "pumpkinpie", "rasgulla", "rasmalai", "redvelvetcake", "religieuse", "revani", "ricekrispietreat", "ricepudding",
+      "rootbeerfloat", "sahlab", "sainthonore", "sandesh", "sfogliatella", "shavedice", "sherbet", "shooflypie", "smores", "snowcone",
+      "sorbet", "souffle", "strawberryshortcake", "stroopwafel", "sutlac", "sweetpotatopie", "taffy", "taiyaki", "tapiocapudding", "tarteaucitron",
+      "tartetatin", "toffee", "tresleches", "trifle", "truffles", "tulumba", "turkishdelight", "turon", "ummali", "vanillacake",
+      "waffle", "yellowman", "zabaglione", "zeppole"
     ],
     [
-      "bakedalaska", "baklava", "basbousa", "breadpudding", "creamhorn", "crepe", "eclair", "etonmess", "gulabjamun", "halva",
-      "jalebi", "kanafeh", "kheer", "kulfi", "kunafa", "lokum", "loukoum", "malasadas", "millefeuille", "mooncake",
-      "napoleon", "pannacotta", "pavlova", "profiteroles", "rasgulla", "shooflypie", "souffle", "stickytoffeepudding", "tresleches", "trifle",
-      "zeppole"
+      "affogato", "alfajor", "anmitsu", "anzacbiscuit", "apfelstrudel", "applestrudel", "arcticroll", "arrozdoce", "baekseolgi", "bakewelltart",
+      "bamyanggaeng", "banoffeepie", "beijinho", "berliner", "bienenstich", "bingsu", "blackbun", "blancmange", "breadandbutterpudding", "bubbleandsqueak",
+      "bubblewaffle", "bukkumi", "bungeoppang", "butterkuchen", "butterscotchtart", "cabinetpudding", "castella", "charlotterusse", "chocolatefondant", "chocolatelavacake",
+      "christmaspudding", "clootiedumpling", "cranachan", "cremacatalana", "crepes", "cullenskink", "custardtart", "daifuku", "dango", "dasik",
+      "dobostorte", "doubleskinmilk", "douhua", "dundeecake", "duteoptteok", "eggtart", "esterhazytorte", "etonmess", "fairycake", "fantacake",
+      "figcake", "figgypudding", "flancake", "flapjack", "flummery", "fondantfancy", "fool", "frankfurterkranz", "frogcake", "gangjeong",
+      "garashcake", "germknodel", "ghevar", "gooseberryfool", "gotgamssam", "gyeongdan", "gypsytart", "hastypudding", "hevvacake", "hotteok",
+      "hwachae", "hwajeon", "injeolmi", "jamrolypoly", "jelly", "jellyandicecream", "jeolpyeon", "jeungpyeon", "jiandui", "kaiserschmarrn",
+      "kakigori", "kasekuchen", "kkultteok", "knickerbockerglory", "krapfen", "lamington", "lardycake", "lebkuchen", "lemondrizzlecake", "lemonposset",
+      "lemontart", "linzertorte", "maejakgwa", "magiccake", "manchestertart", "mangopudding", "marillenknodel", "marzipan", "matchaicecream", "mazamorra",
+      "mikadocake", "mimosacake", "mincepie", "mississippimudpie", "montblanc", "mooncake", "moraviansugarcake", "mujigaetteok", "neapolitan", "omijahwachae",
+      "palatschinken", "pasteldenata", "patbingsu", "pavlova", "peachmelba", "pearbellehelene", "pfannkuchen", "pfeffernusse", "pineapplecake", "plumpudding",
+      "posset", "printen", "punschkrapfen", "purin", "queenofpuddings", "queijada", "redbeansoup", "rhubarbcrumble", "rolypoly", "sachertorte",
+      "sago", "salzburgernockerl", "schwarzwalderkirschtorte", "scone", "sesameballs", "sherrytrifle", "sirutteok", "songpyeon", "spekulatius", "spotteddick",
+      "ssuktteok", "stickytoffeepudding", "stollen", "streuselkuchen", "subakhwachae", "summerpudding", "syllabub", "syrupsponge", "tanghulu", "tangyuan",
+      "tipsycake", "toadinthehole", "tofupudding", "tongsui", "topfenstrudel", "treacletart", "tteok", "victoriasponge", "wagashi", "welshcake",
+      "wimbledoncake", "yakgwa", "yaksik", "yeot", "yokan", "yugwa", "yulelog", "yulran", "zuppainglese"
     ]
   ],
   // Name an athlete
   95: [
     [
-      "cristianoronaldo", "kobebryant", "lebronjames", "lionelmessi", "michaeljordan", "serenawilliams", "stephencurry", "tigerwoods", "tombrady", "usainbolt"
+      "baberuth", "cristianoronaldo", "derekjeter", "kobebryant", "lebronjames", "lionelmessi", "maradona", "michaeljordan", "michaelphelps", "miketyson",
+      "muhammadali", "neymar", "pele", "peytonmanning", "rogerfederer", "serenawilliams", "shaquilleoneal", "simonebiles", "stephencurry", "tigerwoods",
+      "tombrady", "usainbolt", "waynegretzky"
     ],
     [
-      "shaquilleoneal", "simonebiles"
+      "aaronjudge", "brianodriscoll", "conormcgregor", "floydmayweather", "katietaylor", "lewishamilton", "mannypacquiao", "msdhoni", "naomiosaka", "novakdjokovic",
+      "patrickmahomes", "rafaelnadal", "robbiekeane", "sachintendulkar", "shoheiohtani", "viratkohli"
     ],
     [
-      "aarondonald", "aaronjudge", "albertpujols", "allysonfelix", "alyraisman", "andymurray", "baberuth", "bobgibson", "brunofernandes", "bukayosaka",
-      "caelebdressel", "calripkenjr", "carlosalcaraz", "charlesbarkley", "chrispaul", "christianmccaffrey", "claytonkershaw", "colepalmer", "conormcgregor", "danicapatrick",
-      "danmarino", "davidbeckham", "declanrice", "deionsanders", "derekjeter", "derrickhenry", "elimanning", "emmittsmith", "erlinghaaland", "fernandotorres",
-      "floydmayweather", "gabbydouglas", "garethbale", "giannisantetokounmpo", "harrykane", "jalenhurts", "jamesharden", "janniksinner", "jimbrown", "jjwatt",
-      "joeburrow", "joedimaggio", "johnelway", "jonjones", "joshallen", "justinjefferson", "katieledecky", "kevindurant", "kevingarnett", "khabibnurmagomedov",
-      "kylianmbappe", "lamarjackson", "lawrencetaylor", "lewishamilton", "lougehrig", "luissuarez", "lukadoncic", "mannypacquiao", "maradona", "markmcgwire",
-      "martinodegaard", "michaelphelps", "mickeymantle", "miguelcabrera", "miketyson", "mohamedsalah", "muhammadali", "naomiosaka", "neymar", "nolanryan",
-      "novakdjokovic", "patrickmahomes", "pedromartinez", "pele", "peytonmanning", "philfoden", "philmickelson", "rafaelnadal", "randyjohnson", "randymoss",
-      "reggiewhite", "robgronkowski", "robinvanpersie", "rodri", "rogerclemens", "rogerfederer", "rondarousey", "rorymcilroy", "russellwestbrook", "ryanlochte",
-      "sammysosa", "saquonbarkley", "scottiescheffler", "shaunwhite", "shoheiohtani", "tonyhawk", "tonyromo", "traviskelce", "trentalexanderarnold", "tycobb",
-      "tyreekhill", "venuswilliams", "virgilvandijk", "waynegretzky", "waynerooney"
+      "aarondonald", "aarongillane", "aaronrodgers", "abbywambach", "adamidah", "ahnjunghwan", "aidanoshea", "aidanwalsh", "aifrickeogh", "aishlingmoloney",
+      "alainprost", "alanshearer", "albertpujols", "alexanderisak", "alexmorgan", "alexrodriguez", "alissonbecker", "alleniverson", "allysonfelix", "alyraisman",
+      "amberbarrett", "amybroadhurst", "anbyeonghun", "andersonsilva", "andreagassi", "andresiniesta", "andrethegiant", "andrewporter", "andrewtrimble", "andylee",
+      "andymoran", "andymurray", "annageary", "anseyoung", "anthonygordon", "anthonyjoshua", "aoifeorourke", "apoloohno", "arnoldpalmer", "arthurashe",
+      "ashleycole", "ashlingthompson", "austingleeson", "ayrtonsenna", "baejunho", "baekhana", "bangsoohyun", "barrybonds", "barrymcclements", "barrymcguigan",
+      "barrysanders", "benhogan", "bernardbrogan", "bernarddunne", "bernardosilva", "bertramallen", "billiejeanking", "billrussell", "bjornborg", "bobgibson",
+      "brendancummins", "brettfavre", "brianfenton", "brianhoward", "briegecorkery", "brunofernandes", "bukayosaka", "bundeeaki", "caelandoris", "caelebdressel",
+      "calripkenjr", "caoimhinkelleher", "carlframpton", "carllewis", "carlosalcaraz", "cathaldoyle", "catherinamckiernan", "cescfabregas", "chaeyoojung", "chajunhwan",
+      "changhyejin", "charlesbarkley", "charleswoodson", "chiedozieogbene", "choguesung", "chohyunwoo", "choiinjeong", "choijiman", "choikyungju", "chosohyun",
+      "chrisevert", "chrispaul", "chuningee", "cianhealy", "cianlynch", "cianoconnor", "ciaramageean", "ciarankilkenny", "claudemakelele", "claytonkershaw",
+      "colepalmer", "colmcooper", "conocallaghan", "conormurray", "corastaunton", "craigcasey", "dairelynch", "daleearnhardt", "damienduff", "danicapatrick",
+      "danielwiffen", "danmarino", "danshanahan", "dansheehan", "darraghkenny", "darrenclarke", "darrenrandolph", "darrensutherland", "davidbeckham", "davidclifford",
+      "davidgillick", "davidortiz", "davidreidy", "davidwallace", "davyfitzgerald", "deanrock", "declanosullivan", "declanrice", "deionsanders", "deniseosullivan",
+      "denisirwin", "denisleamy", "dennisbergkamp", "dennisrodman", "dervalorourke", "devintoner", "diarmuidbyrnes", "diarmuidconnolly", "didierdrogba", "dirknowitzki",
+      "djcarey", "donnchaocallaghan", "drewbrees", "dwyanewade", "eamonncoghlan", "eddiebrennan", "edenhazard", "ederson", "eimearlambe", "elimanning",
+      "eliudkipchoge", "ellenwalshe", "emilyhegarty", "emmittsmith", "eoinkelly", "ericcantona", "erlinghaaland", "evanferguson", "faithkipyegon", "fergusmcfadden",
+      "fernandoalonso", "fernandotorres", "finlaybealham", "fintanmccarthy", "fionamurtagh", "fionnualamccormack", "florencegriffithjoyner", "franklampard", "franzbeckenbauer", "gabbydouglas",
+      "gabrieldossen", "garethbale", "garryringrose", "garyodonovan", "garyplayer", "gavinbazunu", "gearoidhegarty", "gemmaoconnor", "geordanmurphy", "georgeforeman",
+      "georgesstpierre", "giannisantetokounmpo", "glennwhelan", "gordondarcy", "graememcdowell", "gubongil", "hailegebrselassie", "hankaaron", "harrykane", "heikeholstein",
+      "henryshefflin", "hugokeenan", "hulkhogan", "hwanginbeom", "hwangsunhong", "hwangsunwoo", "hwanguijo", "hyunjunghwa", "iainhenderson", "ianmadigan",
+      "ianwright", "imdonghyun", "imsungjae", "jackconan", "jackcrowley", "jackdempsey", "jackiejoynerkersee", "jackierobinson", "jackiestewart", "jacknicklaus",
+      "jacobstockdale", "jamesharden", "jameslowe", "jamesmccarthy", "jamesmcclean", "jamesryan", "jamieheaslip", "jamievardy", "jamisongibsonpark", "janniksinner",
+      "jasonquigley", "jeffgordon", "jeffhendrick", "jeonhunyoung", "jeonjihee", "jerryrice", "jesseowens", "jessicakurten", "jimbrown", "jimmiejohnson",
+      "jimmyconnors", "jimstynes", "jisoyun", "jjwatt", "joebrolly", "joecanning", "joedimaggio", "joefrazier", "joelouis", "joemontana",
+      "joeward", "joeycarbery", "johancruyff", "johncena", "johncooney", "johnegan", "johnelway", "johnjoenevin", "johnmcenroe", "johnmullane",
+      "johnnygiles", "johnnysexton", "johnoshea", "johnterry", "johntreacy", "jonjones", "joosaehyuk", "jordanspieth", "joshvanderflier", "juanmanuelfangio",
+      "jungwooyoung", "kangjungho", "kangminhyuk", "kangsohwi", "kareemabduljabbar", "katieledecky", "katiemccabe", "keithearls", "keithwood", "kellieharrington",
+      "kengriffeyjr", "kenmcgrath", "kennethegan", "kevindebruyne", "kevindurant", "kevingarnett", "kevinkilbane", "kevinmcmanamon", "khabibnurmagomedov", "kibobae",
+      "kierandonaghy", "kimalang", "kimboreum", "kimchaeyeon", "kimdongmoon", "kimgaeun", "kimheejin", "kimhyojoo", "kimjeonghwan", "kimjinsu",
+      "kimjisoo", "kimjiyeon", "kimjoohyung", "kimjunho", "kimkwanghyun", "kimminseok", "kimseiyoung", "kimseunggyu", "kimsiwoo", "kimsoonyung",
+      "kimtaeksoo", "kimwoomin", "kimyelim", "kimyeonkoung", "kimyounggwon", "kisungyueng", "koojacheol", "kylehayes", "kylianmbappe", "larcorbett",
+      "larrybird", "lawrencetaylor", "leannekiernan", "leedaeho", "leedayeong", "leedonggook", "leegeummin", "leehaein", "leejaesung", "leejaeyeong",
+      "leejunseo", "leekeegan", "leeseunghoon", "leeseungyuop", "leesohee", "leetrevino", "leewooseok", "leeyongdae", "leeyoungpyo", "leonamaguire",
+      "liambrady", "limsihyeon", "lindseyvonn", "lougehrig", "louisenimhuircheartaigh", "louisequinn", "luissuarez", "lukadoncic", "lukefitzgerald", "mackhansen",
+      "magicjohnson", "marcose", "marcusosullivan", "mariasharapova", "marioandretti", "markenglish", "markmcgwire", "markspitz", "martinanavratilova", "martinodegaard",
+      "mauricefitzgerald", "maxverstappen", "megancampbell", "meganrapinoe", "miahamm", "michaelawalsh", "michaelcarruth", "michaelconlan", "michaeljohnson", "michaelmurphy",
+      "michaelschumacher", "michaelstrahan", "mickclohisey", "mickeymantle", "mickodwyer", "miguelcabrera", "mikaelashiffrin", "mikegibson", "miketrout", "mikeyjohnston",
+      "mofarah", "mohamedsalah", "monamcsharry", "monicaseles", "motaebum", "nadiacomaneci", "namhyunhee", "namsuhyeon", "nathancollins", "nemanjavidic",
+      "ngolokante", "niallquinn", "niamhfahey", "niamhmcgrath", "nickyenglish", "nikilauda", "noelmcgrath", "nolanryan", "ohhyeongyu", "ohjinhyek",
+      "ohsanguk", "ohseunghwan", "oisinmcconville", "oliveloughnane", "olliewatkins", "oscardelahoya", "packiebonner", "paddybarnes", "paddyjackson", "padraigharrington",
+      "paidiose", "paikseungho", "parkbyungho", "parkchuyoung", "parkjiwon", "parkseunghi", "parktaehwan", "patrickcollins", "patrickhorgan", "patrickvieira",
+      "paudiemaher", "paulgalvin", "paulmcginley", "paulmcgrath", "pauloconnell", "paulodonovan", "paulscholes", "paynestewart", "pedromartinez", "petercanavan",
+      "peteromahony", "petesampras", "petrcech", "philfoden", "philhealy", "philipdoyle", "philmickelson", "rakyungmin", "randyjohnson", "randymoss",
+      "randysavage", "rayhoughton", "reggiewhite", "renabuckley", "rhasidatadeleke", "rhysmcclenaghan", "ricflair", "richarddunne", "richardpetty", "richardsherman",
+      "richiehogan", "rioferdinand", "robertpires", "robheffernan", "robinvanpersie", "robkearney", "rockymarciano", "rodri", "rogerclemens", "ronaldinho",
+      "ronaldonazario", "ronankelleher", "ronanogara", "rondarousey", "ronniedelany", "rorybest", "rorymcilroy", "roykeane", "russellwestbrook", "ruudvannistelrooy",
+      "ryangiggs", "ryanlochte", "ryuseungmin", "ryusoyeon", "sammieszmodics", "sammysosa", "samprendergast", "samsnead", "sandykoufax", "sanitapuspure",
+      "sarahlavin", "scottiescheffler", "seamuscoleman", "seamuspower", "seanfinn", "seanobrien", "sebastianvettel", "seoseungjae", "seoyoungwoo", "sergioaguero",
+      "shaneduffy", "shanehorgan", "shanelowry", "shaneodonnell", "shaneryan", "shanesweetnam", "sharlenemawdsley", "shaunwhite", "shaygiven", "shinalam",
+      "shinjia", "shinyubin", "simone", "simonzebo", "sonheungmin", "soniaosullivan", "sophiebecker", "steffigraf", "stephaniemeadow", "stephanieroche",
+      "stephencluxton", "stephenferris", "stevecollins", "stevengerrard", "stevestaunton", "stonecoldsteveaustin", "stuartmccloskey", "sugarrayleonard", "tadhgbeirne", "tadhgfurlong",
+      "tadhgkennelly", "tedwilliams", "therock", "thierryhenry", "thomasbarr", "timduncan", "tjreid", "tomasoleary", "tomasose", "tommybowe",
+      "tommywalsh", "tomwatson", "tonycascarino", "tonyhawk", "tonykelly", "tonyoreilly", "tonyromo", "traviskelce", "trentalexanderarnold", "troyparrott",
+      "troypolamalu", "tycobb", "tysonfury", "undertaker", "venuswilliams", "viktoran", "virgilvandijk", "walterpayton", "waydevanniekerk", "wayne",
+      "waynerooney", "williejohnmcbride", "williemays", "wiltchamberlain", "wonyunjong", "xavi", "yanghyeonjong", "yanghyunjun", "yangyongeun", "yangyoungja",
+      "yayatoure", "youyoung", "yunsungbin", "zinedinezidane", "zlatanibrahimovic"
     ],
     [
-      "aaronrodgers", "abbywambach", "alanshearer", "alexmorgan", "alexrodriguez", "alissonbecker", "alleniverson", "arnoldpalmer", "ashleycole", "barrybonds",
-      "barrysanders", "bernardosilva", "billrussell", "brettfavre", "brianodriscoll", "carllewis", "cescfabregas", "davidortiz", "dennisbergkamp", "dennisrodman",
-      "didierdrogba", "dirknowitzki", "drewbrees", "dwyanewade", "edenhazard", "ederson", "eliudkipchoge", "ericcantona", "faithkipyegon", "fernandoalonso",
-      "franklampard", "hankaaron", "ianwright", "ichiro", "jackierobinson", "jacknicklaus", "jamievardy", "jerryrice", "jesseowens", "joemontana",
-      "johnterry", "kareemabduljabbar", "katietaylor", "kengriffeyjr", "kevindebruyne", "larrybird", "magicjohnson", "maxverstappen", "meganrapinoe", "miahamm",
-      "michaelschumacher", "miketrout", "mofarah", "msdhoni", "nemanjavidic", "ngolokante", "patrickvieira", "paulscholes", "petrcech", "rioferdinand",
-      "ronaldinho", "roykeane", "ryangiggs", "sachintendulkar", "sandykoufax", "sergioaguero", "sonheungmin", "stevengerrard", "tedwilliams", "timduncan",
-      "viratkohli", "walterpayton", "waydevanniekerk", "williemays", "wiltchamberlain", "xavi", "yayatoure", "zinedinezidane"
+      "adrianpeterson", "andrewluck", "ansan", "antoniobrown", "antoniogates", "archiemanning", "arthurlaniganokeeffe", "bartstarr", "benroethlisberger", "brendanirvine",
+      "brianurlacher", "bronkonagurski", "calvinjohnson", "camnewton", "carsonpalmer", "chabumkun", "choiminjeong", "chooshinsoo", "christianmccaffrey", "colinkaepernick",
+      "cooperkupp", "dakprescott", "danfouts", "davanteadams", "dengyaping", "derrickhenry", "donovanmcnabb", "dougflutie", "edreed", "faker",
+      "fanzhendong", "frantarkenton", "hidekimatsui", "hideonomo", "hongmyungbo", "hwangdaeheon", "hwangheechan", "ichiro", "ichirosuzuki", "inbeepark",
+      "jalenhurts", "janghyejin", "jasonwitten", "jeromebettis", "jimthorpe", "joeburrow", "joeflacco", "joenamath", "johnnyunitas", "joshallen",
+      "juliojones", "juniorseau", "justinherbert", "justinjefferson", "keinishikori", "kenstabler", "kimhaseong", "kimjedeok", "kimminjae", "kimwoojin",
+      "koheiuchimura", "kojinyoung", "kosukehagino", "kubonchan", "kurtwarner", "ladainiantomlinson", "lamarjackson", "larryfitzgerald", "leechongwei", "leechungyong",
+      "leejunghoo", "leekangin", "leesanghwa", "limyohwan", "lina", "lindan", "liuxiang", "lizzielee", "lukekuechly", "lydiako",
+      "malong", "manuginobili", "maoasada", "marshallfaulk", "marshawnlynch", "mattryan", "michaelvick", "natalyacoyle", "neerajchopra", "odellbeckhamjr",
+      "ohjinhyuk", "ohtanishohei", "ottograham", "pakseri", "parkchanho", "parkjisung", "patrickwillis", "philiprivers", "pvsindhu", "raylewis",
+      "redgrange", "rikakoikee", "robgronkowski", "rogerstaubach", "russellwilson", "ryuhyunjin", "sammybaugh", "saquonbarkley", "shimsukhee", "shomauno",
+      "steveyoung", "sunyang", "terrellowens", "terrybradshaw", "timtebow", "tonygonzalez", "troyaikman", "tyreekhill", "vinceyoung", "wangliqin",
+      "warrenmoon", "yaoming", "yunakim", "yuzuruhanyu", "zhangyining"
     ]
   ],
   // Name a landmark
@@ -2593,120 +3852,220 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a king or queen
   98: [
     [
-      "cleopatra", "henryviii", "kingcharles", "kingtut", "queenelizabeth", "queenvictoria"
+      "cleopatra", "henryviii", "kingarthur", "kingcharles", "kingdavid", "kingedward", "kinggeorge", "kingjames", "kingjohn", "kinglouis",
+      "kingrichard", "kingsolomon", "kingtut", "marieantoinette", "peterthegreat", "queenanne", "queenelizabeth", "queenmary", "queenofhearts", "queenvictoria"
     ],
     [
-      "kingarthur", "marieantoinette"
+      "alexanderthegreat", "augustus", "catherinethegreat", "juliuscaesar", "napoleon", "nero"
     ],
     [
-      "alexanderthegreat", "alfredthegreat", "augustus", "bloodymary", "catherinethegreat", "juliuscaesar", "kingalfred", "kingcharlesii", "kingcharlesiii", "kingdavid",
-      "kingedward", "kinggeorge", "kinggeorgeiii", "kinggeorgevi", "kinghenryii", "kinghenryv", "kinghenryvii", "kingjames", "kingjohn", "kinglouis",
-      "kinglouisxiv", "kinglouisxv", "kinglouisxvi", "kingrichard", "kingrichardiii", "kingsolomon", "maryqueenofscots", "napoleon", "nero", "peterthegreat",
-      "queenanne", "queencamilla", "queencharlotte", "queenelizabethi", "queenelizabethii", "queenmary", "queenmaryi", "queenofhearts", "richardthelionheart", "sunking"
+      "agamemnon", "akhenaten", "alexanderii", "alfredthegreat", "anneofaustria", "artaxerxes", "ashoka", "ashurbanipal", "bloodymary", "catherinedemedici",
+      "charlemagne", "charlesmartel", "cheoljongofjoseon", "cheops", "cleopatravii", "clovis", "cnut", "cyrusthegreat", "darius", "dariusthegreat",
+      "djoser", "emperorcharles", "emperorfranzjoseph", "emperornapoleon", "empressanna", "empresscatherine", "empresselizabeth", "empresseugenie", "empressjosephine", "empressmariatheresa",
+      "empressmatilda", "empresssisi", "ericthered", "frederickthegreat", "gojongofkorea", "grandduchesscharlotte", "gustavusadolphus", "gyeongjongofjoseon", "haileselassie", "hammurabi",
+      "haraldfairhair", "haraldhardrada", "hatshepsut", "heonjongofjoseon", "herodthegreat", "hughcapet", "hyeonjongofjoseon", "hyojongofjoseon", "injoofjoseon", "isabellai",
+      "ivantheterrible", "jangsuofgoguryeo", "jeongjoofjoseon", "jumong", "jungjongofjoseon", "kaiser", "kaiserwilhelm", "khufu", "kingagamemnon", "kingalbert",
+      "kingalfonso", "kingalfred", "kingbaudouin", "kingcanute", "kingcarl", "kingcarlos", "kingcharlesii", "kingcharlesiii", "kingcharlesx", "kingchristian",
+      "kingcyrus", "kingedwardi", "kingedwardvii", "kingedwardviii", "kingerik", "kingezana", "kingfelipevi", "kingferdinand", "kingfrancisi", "kingfrederick",
+      "kingfrederik", "kinggeorgeiii", "kinggeorgev", "kinggeorgevi", "kinggeunchogo", "kinggongmin", "kinggustav", "kinggwangjong", "kinghaakon", "kingharald",
+      "kingharaldbluetooth", "kingharold", "kinghenriiii", "kinghenriiv", "kinghenryii", "kinghenryv", "kinghenryvii", "kingherod", "kingjinheung", "kingjoao",
+      "kingjohnii", "kingjuancarlos", "kingkarl", "kingleonidas", "kingleopold", "kinglouisix", "kinglouisphilippe", "kinglouisxiv", "kinglouisxv", "kinglouisxvi",
+      "kinglouisxvii", "kinglouisxviii", "kingludwig", "kingmagnus", "kingmanuel", "kingmenelaus", "kingmunmu", "kingmuryeong", "kingmuyeol", "kingnarmer",
+      "kingnebuchadnezzar", "kingodysseus", "kingolav", "kingoscar", "kingotto", "kingpedro", "kingphilip", "kingphilipii", "kingphilippe", "kingramses",
+      "kingrichardiii", "kingsebastian", "kingstephen", "kingsweyn", "kingtutankhamun", "kinguija", "kingumberto", "kingvictoremmanuel", "kingvittorioemanuele", "kingwilhelm",
+      "kingwillemalexander", "kingwilliam", "kingwilliamiii", "ladyjanegrey", "leonidas", "madamedepompadour", "madamedubarry", "madkingludwig", "mansamusa", "mariedemedici",
+      "marietherese", "maryqueenofscots", "menelikii", "menes", "myeongjongofjoseon", "napoleonbonaparte", "napoleoniii", "nebuchadnezzar", "nefertari", "nefertiti",
+      "nicholasii", "pepin", "pericles", "philipofmacedon", "princealbert", "princerainier", "princessgrace", "ptolemy", "queenamanirenas", "queenbeatrix",
+      "queencamilla", "queencaroline", "queencharlotte", "queenchristina", "queenelizabethi", "queenelizabethii", "queenfabiola", "queenisabella", "queenisabellaii", "queenjane",
+      "queenjindeok", "queenjuliana", "queenmargaret", "queenmargrethe", "queenmaryi", "queenmatilda", "queennefertari", "queennzinga", "queenpaola", "queenwilhelmina",
+      "ramesses", "ramsesii", "ranavalona", "richardthelionheart", "saintlouis", "sargonofakkad", "sejoofjoseon", "sennacherib", "seongjongofjoseon", "seonjoofjoseon",
+      "sneferu", "sukjongofjoseon", "sunjongofkorea", "sunjoofjoseon", "sunking", "sweynforkbeard", "taejongofjoseon", "thutmose", "tsaralexander", "tsarinaalexandra",
+      "tsarivan", "tsarnicholas", "williamtheconqueror", "xerxes", "yeongjoofjoseon"
     ],
     [
-      "akhenaten", "ashoka", "charlemagne", "cnut", "cyrusthegreat", "darius", "empressmatilda", "frederickthegreat", "genghiskhan", "haileselassie",
-      "hatshepsut", "ivantheterrible", "kingcanute", "kingedwardi", "kingedwardvii", "kingedwardviii", "kinggeorgev", "kingharold", "kinglouisix", "kingphilipii",
-      "kingstephen", "kingwilliam", "kublaikhan", "ladyjanegrey", "mansamusa", "menelikii", "nefertiti", "queencaroline", "queenjane", "queenmatilda",
-      "queennzinga", "ramsesii", "shakazulu", "williamtheconqueror"
+      "aedfindliath", "akbar", "akihito", "amlaibcuaran", "brianboru", "cixi", "daewongun", "dangun", "diarmaitmaccerbaill", "diarmaitmacmurchada",
+      "domnallualochlainn", "domnalluaneill", "emperorakihito", "emperorheisei", "emperorhirohito", "emperorjimmu", "emperormeiji", "emperornaruhito", "emperorpuyi", "emperorshowa",
+      "emperortaisho", "empressdowagercixi", "empressjingu", "empressjito", "empresskoken", "empressmasako", "empressmichiko", "empressmyeongseong", "empressshotoku", "empresssuiko",
+      "flannsinna", "gojong", "gongmin", "gwanggaeto", "gwanggaetothegreat", "gwanghaegun", "gwangmu", "gyeongmun", "heungseondaewongun", "hirohito",
+      "hyojong", "ibnsaud", "injo", "jangsuwang", "jeongjo", "jindeok", "jinheung", "jinseong", "jungjong", "kingabdulaziz",
+      "kingabdullah", "kingamanullah", "kinganawrahta", "kingbayinnaung", "kingbhumibol", "kingbirendra", "kingcakobau", "kingcetshwayo", "kingchulalongkorn", "kingdingane",
+      "kingfahd", "kingfaisal", "kingfarouk", "kingfuad", "kinggojong", "kinggwanggaeto", "kinggyanendra", "kinghassan", "kinghussein", "kingidris",
+      "kingjeongjo", "kingjigme", "kingjigmekhesar", "kingjigmesingyewangchuck", "kingkalakaua", "kingkamehameha", "kingkhalid", "kingkhama", "kingkyansittha", "kingletsie",
+      "kinglobengula", "kingmahendra", "kingmindon", "kingmohammedv", "kingmohammedvi", "kingmongkut", "kingmoshoeshoe", "kingmswati", "kingmswatiiii", "kingmzilikazi",
+      "kingnaresuan", "kingnorodomsihamoni", "kingnorodomsihanouk", "kingpomare", "kingrama", "kingramaix", "kingramax", "kingramkhamhaeng", "kingsalman", "kingsejongthegreat",
+      "kingseretsekhama", "kingshaka", "kingsobhuza", "kingtaejo", "kingtaksin", "kingtaufaahau", "kingthibaw", "kingtupou", "kingyeongjo", "kingzahirshah",
+      "krishnadevaraya", "maelsechnaillmacdomnaill", "meiji", "minamotonoyoritomo", "muirchertachuabriain", "munmu", "muryeong", "naruhito", "odanobunaga", "prithvirajchauhan",
+      "puyi", "queenemma", "queenhimiko", "queeninhyeon", "queenjang", "queenjinseong", "queenliliuokalani", "queenmin", "queenpomare", "queensalote",
+      "queenseondeok", "rajendrachola", "ruaidriuaconchobair", "sargon", "sejong", "sejongthegreat", "seondeok", "seongjong", "seonjo", "shakazulu",
+      "shoguntokugawa", "showa", "sitricsilkbeard", "sukjong", "sunjong", "taejo", "taejong", "taejoofgoryeo", "taisho", "tigernanuaruairc",
+      "toirdelbachuaconchobair", "tokugawaieyasu", "toyotomihideyoshi", "yeongjo", "yeonsangun", "yihyeong", "yisan", "yiseonggye"
     ]
   ],
   // Name a war or battle
   99: [
     [
-      "civilwar", "koreanwar", "revolutionarywar", "vietnamwar", "worldwar1", "worldwar2"
+      "afghanistanwar", "battleofgettysburg", "battleofthebulge", "civilwar", "crusades", "dday", "gulfwar", "iraqwar", "koreanwar", "mexicanamericanwar",
+      "pearlharbor", "revolutionarywar", "trojanwar", "vietnamwar", "waronterror", "worldwar1", "worldwar2"
     ],
     [
-      "battleofgettysburg", "warof1812"
+      "battleofhastings", "battleofwaterloo", "coldwar", "hundredyearswar", "spanishamericanwar", "warof1812"
     ],
     [
-      "afghanistanwar", "alamo", "americanrevolution", "battleofbullrun", "battleoffortsumter", "battleofhastings", "battleofneworleans", "battleofnormandy", "battleofsaratoga", "battleofshiloh",
-      "battleofthealamo", "battleofthebulge", "battleoftrenton", "battleofvicksburg", "battleofwaterloo", "boxerrebellion", "coldwar", "crusades", "dday", "englishcivilwar",
-      "francoprussianwar", "frenchandindianwar", "frenchrevolution", "gulfwar", "hundredyearswar", "indianwars", "iraqwar", "kingphilipswar", "mexicanamericanwar", "napoleonicwars",
-      "opiumwars", "pearlharbor", "persianwars", "russojapanesewar", "shermansmarch", "spanishamericanwar", "texasrevolution", "trojanwar", "warofindependence", "waroftheroses",
-      "waronterror", "warsoftheroses"
+      "alamo", "americanrevolution", "appomattox", "battleof73easting", "battleofactium", "battleofadrianople", "battleofaffane", "battleofagincourt", "battleofantietam", "battleofantrim",
+      "battleofanzio", "battleofarklow", "battleofarnhem", "battleofashbourne", "battleofathenry", "battleofaughrim", "battleofausterlitz", "battleofbaekgang", "battleofbaghdad", "battleofballinamuck",
+      "battleofballynahinch", "battleofbannockburn", "battleofbelleauwood", "battleofbenburb", "battleofberlin", "battleofblenheim", "battleofbloodyridge", "battleofborodino", "battleofbosworth", "battleofbritain",
+      "battleofbullrun", "battleofbunkerhill", "battleofcallann", "battleofcannae", "battleofcaporetto", "battleofcastlebar", "battleofchalons", "battleofchancellorsville", "battleofchangping", "battleofchipyongni",
+      "battleofchosinreservoir", "battleofclontarf", "battleofcoldharbor", "battleofcoralsea", "battleofcrecy", "battleofculloden", "battleofcurlewpass", "battleofdannoura", "battleofdienbienphu", "battleofdublin",
+      "battleofdunganshill", "battleofdunkirk", "battleofdysertodea", "battleofelalamein", "battleoffallujah", "battleoffaughart", "battleoffortsumter", "battleoffredericksburg", "battleofgallipoli", "battleofgaugamela",
+      "battleofglenmalure", "battleofguadalcanal", "battleofgwiju", "battleofhaengju", "battleofhaldighati", "battleofhansanisland", "battleofhattin", "battleofhilleerie", "battleofhue", "battleofhwangsanbeol",
+      "battleofiadrang", "battleofiwojima", "battleofjena", "battleofjutland", "battleofkabul", "battleofkalinga", "battleofkhesanh", "battleofkinsale", "battleofknocknanuss", "battleofkosovo",
+      "battleofkursk", "battleofleipzig", "battleoflepanto", "battleoflexingtonandconcord", "battleofleytegulf", "battleoflittlebighorn", "battleoflutzen", "battleofmanilabay", "battleofmanzikert", "battleofmarathon",
+      "battleofmarengo", "battleofmarstonmoor", "battleofmaryangsan", "battleofmidway", "battleofmohacs", "battleofmontecassino", "battleofmoscow", "battleofmosul", "battleofmountstreetbridge", "battleofmoyrypass",
+      "battleofmukden", "battleofmyeongnyang", "battleofnagashino", "battleofnaseby", "battleofneworleans", "battleofnewross", "battleofnormandy", "battleofnoryang", "battleofokinawa", "battleofokpo",
+      "battleofoldbaldy", "battleofosan", "battleofoularthill", "battleofpanipat", "battleofpasschendaele", "battleofpharsalus", "battleofphilippi", "battleofplassey", "battleofpoitiers", "battleofportarthur",
+      "battleofpusanperimeter", "battleofrathmines", "battleofredcliffs", "battleofrocroi", "battleofsacheon", "battleofsalamis", "battleofsalsu", "battleofsanjacinto", "battleofsanjuanhill", "battleofsaratoga",
+      "battleofscarrifholis", "battleofsekigahara", "battleofshiloh", "battleofstalingrad", "battleoftaejon", "battleoftalikota", "battleoftannenberg", "battleofteutoburgforest", "battleofthealamo", "battleoftheatlantic",
+      "battleoftheboyne", "battleofthechongchonriver", "battleofthefordofthebiscuits", "battleofthemarne", "battleofthenile", "battleofthepassoftheplumes", "battleofthermopylae", "battleofthesamichonriver", "battleofthesomme", "battleofthewilderness",
+      "battleoftorabora", "battleoftours", "battleoftrafalgar", "battleoftrenton", "battleoftsushima", "battleofunsan", "battleofverdun", "battleofvicksburg", "battleofvienna", "battleofvinegarhill",
+      "battleofwagram", "battleofwhitehorse", "battleofwhitemountain", "battleofwoundedknee", "battleofyellowford", "battleofyorktown", "battleofypres", "battleofzama", "blackhawkwar", "boerwar",
+      "boxerrebellion", "crimeanwar", "desertstorm", "dunkirk", "easterrising", "englishcivilwar", "francoprussianwar", "frenchandindianwar", "frenchrevolution", "gallicwars",
+      "goryeokhitanwar", "goryeomongolwar", "imjinwar", "inchonlanding", "indianwars", "irishcivilwar", "irishrebellionof1798", "irishwarofindependence", "kingphilipswar", "napoleonicwars",
+      "nineyearswarireland", "operationbarbarossa", "operationdesertstorm", "operationmarketgarden", "operationoverlord", "opiumwars", "peloponnesianwar", "pequotwar", "persianwars", "punicwars",
+      "russojapanesewar", "seminolewars", "sevenyearswar", "shermansmarch", "siegeofdrogheda", "siegeofjinju", "siegeofleningrad", "siegeoflimerick", "siegeofpetersburg", "siegeoftobruk",
+      "siegeofwexford", "tetoffensive", "texasrevolution", "thirtyyearswar", "warofindependence", "waroftheaustriansuccession", "waroftheroses", "warofthespanishsuccession", "warsoftheroses"
     ],
     [
-      "battleofagincourt", "battleofantietam", "battleofbritain", "battleofbunkerhill", "battleofcannae", "battleofchancellorsville", "battleofcoldharbor", "battleofelalamein", "battleoffredericksburg", "battleofgallipoli",
-      "battleofiwojima", "battleofkursk", "battleoflepanto", "battleoflexingtonandconcord", "battleofmarathon", "battleofmidway", "battleofokinawa", "battleofredcliffs", "battleofsanjacinto", "battleofsekigahara",
-      "battleofstalingrad", "battleofthermopylae", "battleofthesomme", "battleofthewilderness", "battleoftours", "battleoftrafalgar", "battleofverdun", "battleofyorktown", "battleofzama", "blackhawkwar",
-      "boerwar", "crimeanwar", "gallicwars", "peloponnesianwar", "pequotwar", "punicwars", "seminolewars", "sevenyearswar", "siegeofpetersburg", "thirtyyearswar",
-      "waroftheaustriansuccession", "warofthespanishsuccession"
+      "algerianwar", "angloafghanwars", "angloburmesewars", "angloegyptianwar", "anglosikhwars", "anglozuluwar", "angolancivilwar", "bangladeshliberationwar", "battleofaynjalut", "battleofchangsha",
+      "battleofisandlwana", "battleofkarbala", "battleofmajubahill", "battleofomdurman", "battleofrorkesdrift", "battleofshanghai", "battleofspionkop", "battleoftaierzhuang", "battleoftrianglehill", "battleofwuhan",
+      "biafranwar", "boshinwar", "chacowar", "chinesecivilwar", "congowars", "dunganrevolt", "falklandswar", "indianrebellionof1857", "indopakistaniwar", "iraniraqwar",
+      "kargilwar", "koreanwararmistice", "longmarch", "mahdistwar", "maumauuprising", "mozambicancivilwar", "nienrebellion", "panthayrebellion", "paraguayanwar", "rapeofnanking",
+      "rhodesianbushwar", "rwandangenocide", "satsumarebellion", "secondsinojapanesewar", "sepoymutiny", "siegeofkimberley", "siegeofladysmith", "siegeofmafeking", "sinoindianwar", "sinojapanesewar",
+      "sixdaywar", "sovietafghanwar", "suezcrisis", "taipingrebellion", "warofjenkinsear", "warofthepacific", "warofthetriplealliance", "yomkippurwar", "zuluwar"
     ]
   ],
   // Name a toy
   100: [
     [
-      "actionfigure", "barbie", "doll", "hotwheels", "lego", "playdoh", "puzzle", "teddybear"
+      "actionfigure", "ball", "barbie", "bicycle", "blocks", "doll", "frisbee", "hotwheels", "jumprope", "lego",
+      "matchboxcars", "nerfgun", "playdoh", "puzzle", "scooter", "skateboard", "stuffedanimal", "teddybear", "tonkatruck", "trainset",
+      "tricycle", "watergun"
     ],
     [
-      "rubikscube", "slinky"
+      "etchasketch", "kite", "mrpotatohead", "nerf", "rubikscube", "slinky", "yoyo"
     ],
     [
-      "americangirldoll", "babyalive", "ball", "barbiedreamhouse", "beaniebabies", "beyblade", "bicycle", "blocks", "cabbagepatch", "cabbagepatchkids",
-      "carebears", "cupandball", "dollhouse", "dreidel", "easybakeoven", "etchasketch", "fidgetspinner", "fisherprice", "frisbee", "furby",
-      "gijoe", "heman", "hotwheelstrack", "jackinthebox", "jacks", "jumprope", "kendama", "kineticsand", "kite", "litebrite",
-      "littletikes", "magicthegathering", "magnatiles", "mancala", "marbles", "matchboxcars", "micromachines", "mrpotatohead", "mylittlepony", "nerf",
-      "nerfgun", "paperdoll", "paperkite", "playskool", "pokemoncards", "popit", "porcelaindoll", "powerrangers", "ragdoll", "raggedyann",
-      "rainbowbrite", "rccar", "remotecontrolcar", "scooter", "skateboard", "slime", "spinningtop", "squishmallows", "starwarsfigures", "strawberryshortcake",
-      "stuffedanimal", "supersoaker", "tamagotchi", "teenagemutantninjaturtles", "ticklemeelmo", "tinkertoys", "tonkatruck", "top", "trainset", "transformers",
-      "tricycle", "trolldolls", "trolls", "watergun", "woodentop", "yoyo", "yugiohcards"
+      "americangirldoll", "armymen", "babyalive", "barbiedreamhouse", "beachball", "beaniebabies", "bigwheel", "bopit", "bouncyhouse", "bratz",
+      "brio", "bubblewand", "buildingblocks", "cabbagepatch", "cabbagepatchkids", "carebears", "carrera", "cupandball", "diabolo", "diecastcars",
+      "dollhouse", "dreidel", "drone", "duplo", "easybakeoven", "erectorset", "fidgetspinner", "fisherprice", "furby", "gak",
+      "gijoe", "harmonica", "heman", "hobbyhorse", "hotwheelscity", "hotwheelstrack", "hulahoop", "inflatablepool", "jackinthebox", "jacks",
+      "jenga", "junglegym", "kazoo", "kerplunk", "kineticsand", "knex", "lincolnlogs", "lionel", "litebrite", "littlegreenarmymen",
+      "littletikes", "magformers", "magic8ball", "magicthegathering", "magnatiles", "mancala", "marblerun", "marbles", "matchbox", "meccano",
+      "megabloks", "merrygoround", "micromachines", "modelairplane", "modelcar", "modelrocket", "modeltrains", "monkeybars", "moonsand", "mousetrap",
+      "mylittlepony", "operation", "paperdoll", "paperkite", "pickupsticks", "playfood", "playskool", "plusplus", "pogostick", "pokemoncards",
+      "pollypocket", "poolnoodle", "popit", "porcelaindoll", "powerrangers", "radioflyer", "ragdoll", "raggedyann", "rainbowbrite", "rccar",
+      "recorder", "redwagon", "remotecontrolcar", "rockinghorse", "sandbox", "sandtoys", "scalextric", "seesaw", "sidewalkchalk", "sillyputty",
+      "simon", "slide", "slime", "slinkydog", "slipnslide", "spacehopper", "speakandspell", "spinningtop", "spirograph", "sprinkler",
+      "squishmallows", "starwarsfigures", "stomprocket", "strawberryshortcake", "swingset", "tamagotchi", "tangle", "teddyruxpin", "teenagemutantninjaturtles", "teetertotter",
+      "thomasthetankengine", "ticklemeelmo", "tinkertoys", "toolbench", "top", "toyboat", "toycashregister", "toydrum", "toykitchen", "toyphone",
+      "toypiano", "toysoldiers", "toytools", "trampoline", "transformers", "trolldolls", "trolls", "twister", "viewmaster", "wagon",
+      "waterballoon", "whistle", "woodentop", "xylophone", "yugiohcards", "yutsticks"
     ],
     [
-      "bopit", "bratz", "diabolo", "erectorset", "knex", "lincolnlogs", "magic8ball", "meccano", "pollypocket", "spirograph",
-      "stretcharmstrong", "viewmaster"
+      "alebrije", "babyborn", "bayblade", "beads", "beyblade", "bionicle", "blythe", "boglins", "bopbag", "buzzlightyear",
+      "capsuletoys", "chattycathy", "chewbacca", "cootie", "crossfire", "daruma", "ddakji", "dinkytoys", "dinoriders", "fashionplates",
+      "fingerpuppet", "flexi", "flubber", "gashapon", "gloworm", "gobots", "gonggi", "gonggigame", "gundammodel", "gunpla",
+      "hanbokdoll", "hanjidoll", "hungryhungryhippos", "inchworm", "intellivision", "jegi", "jegichagi", "kokeshi", "koma", "lasertag",
+      "legoarchitecture", "legobricks", "legocity", "legocreator", "legodots", "legoduplo", "legofriends", "legoideas", "legojapan", "legomindstorms",
+      "legoninjago", "legosstarwars", "legotechnic", "liccachan", "matryoshkadoll", "mightymax", "mightymorphin", "mousetrapgame", "mrmachine", "mybuddy",
+      "mypetmonster", "nanoblock", "neolttwigi", "nestingdoll", "ouija", "paengi", "paengichigi", "pinata", "plarail", "poundpuppies",
+      "poundpurries", "puppysurprise", "pushpop", "rilakkuma", "shadowpuppet", "sumikko", "sylvanianfamilies", "takara", "tamiya", "tomica",
+      "wayangpuppet", "worrydoll", "yeon", "yeonnal", "yutnori"
     ]
   ],
   // Name a clothing brand
   101: [
     [
-      "adidas", "chanel", "gap", "gucci", "levis", "louisvuitton", "nike", "oldnavy", "prada"
+      "abercrombie", "adidas", "americaneagle", "calvinklein", "champion", "chanel", "converse", "forever21", "gap", "gucci",
+      "hollister", "levis", "louisvuitton", "nike", "northface", "oldnavy", "prada", "ralphlauren", "tommyhilfiger"
     ],
     [
-      "balenciaga", "lululemon"
+      "hm", "lululemon", "patagonia", "puma", "reebok", "underarmour", "uniqlo", "vans", "zara"
     ],
     [
-      "abercrombie", "aerie", "aloyoga", "americaneagle", "anntaylor", "anthropologie", "arcteryx", "armani", "asics", "athleta",
-      "bape", "basspro", "bottegaveneta", "brooks", "buckle", "cabelas", "calvinklein", "canadagoose", "carhartt", "celine",
-      "champion", "chicos", "columbia", "converse", "diesel", "dolceandgabbana", "duluthtrading", "eddiebauer", "emporioarmani", "express",
-      "fabletics", "forever21", "freepeople", "fruitoftheloom", "givenchy", "guess", "gymshark", "hanes", "hm", "hoka",
-      "hollister", "hugoboss", "jockey", "landsend", "lanebryant", "lee", "llbean", "loewe", "loft", "madewell",
-      "marmot", "newbalance", "northface", "offwhite", "on", "palace", "patagonia", "pendleton", "pink", "primark",
-      "puma", "ralphlauren", "reebok", "rei", "rockrevival", "saintlaurent", "salomon", "savagexfenty", "skims", "spanx",
-      "supreme", "talbots", "tillys", "timberland", "tommyhilfiger", "torrid", "truereligion", "underarmour", "uniqlo", "urbanoutfitters",
-      "valentino", "vans", "victoriassecret", "woolrich", "yvessaintlaurent", "zara", "zumiez"
+      "87mm", "8seconds", "abathingape", "adererror", "aerie", "allbirds", "aloyoga", "anderssonbell", "anntaylor", "anthropologie",
+      "aquascutum", "aransweatermarket", "arcteryx", "armani", "asics", "asicstiger", "athleta", "avoca", "balenciaga", "bananarepublic",
+      "bape", "barbour", "basspro", "batashoes", "beams", "beanpole", "bensherman", "bombas", "bonobos", "bottegaveneta",
+      "brooks", "buckle", "burberry", "cabelas", "canadagoose", "carhartt", "carraigdonn", "celine", "celtictweed", "chicos",
+      "chuu", "columbia", "commedesgarcons", "covernat", "darntough", "decathlon", "descente", "diesel", "dior", "dolceandgabbana",
+      "dubarryofireland", "duluthtrading", "dunnesstores", "eddiebauer", "eenk", "ellesse", "elverys", "emporioarmani", "essentials", "everlane",
+      "express", "fabindia", "fabletics", "fearofgod", "fendi", "fila", "filson", "fishermanoutofireland", "folkster", "foxford",
+      "fredperry", "freepeople", "fruitoftheloom", "gentlemonster", "givenchy", "goldwin", "gramicci", "guess", "gymcoffee", "gymshark",
+      "hanes", "happysocks", "hermes", "hoka", "hugoboss", "ibex", "icebreaker", "inismeain", "irelandseye", "isseymiyake",
+      "jcrew", "jockey", "johnhanly", "johnsmedley", "juunj", "kanghyuk", "kappa", "kenzo", "kirsh", "kumkang",
+      "lacoste", "landsend", "lanebryant", "lee", "llbean", "lmc", "loewe", "loft", "louiscopeland", "lowclassic",
+      "mackweldon", "madewell", "magee1866", "mango", "mardimercredi", "marmot", "massimodutti", "matinkim", "ministryofsupply", "mixxo",
+      "mizuno", "moncler", "mountainhardwear", "muji", "musinsastandard", "nanamica", "nerdy", "newbalance", "offwhite", "on",
+      "oneills", "onitsukatiger", "outdoorvoices", "oysho", "pacsun", "palace", "paulsmith", "pendleton", "pink", "postarchivefaction",
+      "pringle", "prospecs", "recto", "reformation", "rei", "reikenen", "reiss", "rhone", "richardmalone", "rockrevival",
+      "roem", "rokh", "rothys", "sacai", "saintlaurent", "salomon", "savagexfenty", "simonerocha", "sineadkeary", "skims",
+      "smartwool", "snowpeak", "spanx", "spao", "stance", "stoneisland", "stussy", "stylenanda", "suecommabonnie", "sunspel",
+      "supreme", "sweatybetty", "talbots", "tedbaker", "thelandskein", "thenorthfacepurplelabel", "thisisneverthat", "tillys", "timberland", "tommyjohn",
+      "topten10", "torrid", "truereligion", "unboundmerino", "uniqloheattech", "unitedarrows", "urbanoutfitters", "valentino", "versace", "victoriassecret",
+      "visvim", "vuori", "wackywilly", "warbyparker", "whitehouseblackmarket", "whoau", "woolandprince", "woolrich", "wooyoungmi", "wrangler",
+      "yeezy", "yohjiyamamoto", "yvessaintlaurent", "zumiez"
     ],
     [
-      "acnestudios", "aquascutum", "bananarepublic", "barbour", "bata", "batashoes", "bershka", "brooksbrothers", "burberry", "coach",
-      "commedesgarcons", "decathlon", "dickies", "dior", "everlane", "fendi", "filson", "hermes", "jcrew", "katespade",
-      "lacoste", "mango", "massimodutti", "michaelkors", "moncler", "mountainhardwear", "muji", "outdoorvoices", "oysho", "pacsun",
-      "paulsmith", "pullandbear", "reiss", "rickowens", "stoneisland", "stradivarius", "stussy", "sweatybetty", "tedbaker", "versace",
-      "vuori", "whitehouseblackmarket", "wrangler"
+      "acnestudios", "aeropostale", "alexandermcqueen", "alexanderwang", "americanapparel", "ami", "aninebing", "annasui", "arket", "asos",
+      "bally", "balmain", "bershka", "betseyjohnson", "bianca", "boohoo", "brooksbrothers", "brunellocucinelli", "cartier", "coach",
+      "colehaan", "cos", "cultgaia", "davidyurman", "debenhams", "dkny", "dolcegabbana", "dsquared2", "eileenfisher", "eres",
+      "etro", "fjallraven", "frame", "frye", "hunter", "isabelmarant", "jacquemus", "jilsander", "joesjeans", "juicycouture",
+      "katespade", "kipling", "lanvin", "loropiana", "luckybrand", "maje", "marcjacobs", "marksandspencer", "maxmara", "mcm",
+      "michaelkors", "missoni", "miumiu", "monki", "mulberry", "nautica", "ninewest", "nudiejeans", "paige", "pepejeans",
+      "pierrecardin", "primark", "pullandbear", "quiksilver", "ragandbone", "rebeccaminkoff", "rickowens", "riverisland", "roots", "sandro",
+      "sezane", "stellamccartney", "stjohn", "stradivarius", "superdry", "tomford", "tommybahama", "topshop", "toryburch", "viviennewestwood",
+      "volcom", "weekday"
     ]
   ],
   // Name a social media app or streaming service
   102: [
     [
-      "facebook", "instagram", "netflix", "snapchat", "spotify", "tiktok", "twitter", "youtube"
+      "amazonprime", "applemusic", "discord", "disneyplus", "facebook", "hbomax", "hulu", "instagram", "linkedin", "netflix",
+      "pinterest", "snapchat", "spotify", "tiktok", "tumblr", "twitter", "whatsapp", "youtube"
     ],
     [
-      "discord", "reddit"
+      "appletvplus", "naver", "paramountplus", "peacock", "reddit", "telegram", "twitch"
     ],
     [
-      "amazonprime", "amongus", "applemusic", "appletvplus", "battlenet", "bereal", "clubhouse", "crunchyroll", "disneyplus", "epicgames",
-      "facetime", "flickr", "fortnite", "gofundme", "goodreads", "googlemeet", "googleplus", "hangouts", "hbo", "hbomax",
-      "houseparty", "hulu", "imdb", "imessage", "kickstarter", "kik", "lemon8", "letterboxd", "linkedin", "medium",
-      "messenger", "metacritic", "minecraft", "myspace", "nextdoor", "nintendoswitchonline", "onlyfans", "pandora", "paramountplus", "patreon",
-      "peacock", "pinterest", "playstationnetwork", "quora", "roblox", "rottentomatoes", "showtime", "skype", "slack", "starz",
-      "steam", "substack", "teams", "telegram", "threads", "tripadvisor", "truthsocial", "tumblr", "twitch", "vine",
-      "vsco", "webex", "whatsapp", "xboxlive", "yelp", "yikyak", "zoom"
+      "500px", "acorntv", "amazonmusic", "amcplus", "amongus", "applefitnessplus", "audible", "babbel", "baidu", "bandcamp",
+      "battlenet", "bereal", "bilibili", "bluesky", "britbox", "bugsmusic", "calm", "castbox", "chzzk", "clubhouse",
+      "coursera", "crackle", "criterionchannel", "crunchyroll", "dazn", "deezer", "directvstream", "douyin", "duolingo", "epicgames",
+      "epix", "espnplus", "eventbrite", "f1tv", "facetime", "fandangoathome", "flickr", "fortnite", "foursquare", "freevee",
+      "friendster", "fubo", "funimation", "gaago", "gab", "geniemusic", "gofundme", "gog", "goodreads", "googlemeet",
+      "googleplus", "hangouts", "hbo", "headspace", "hidive", "hoopla", "hotstar", "houseparty", "hululive", "iheartradio",
+      "imdb", "imessage", "iqiyi", "irishfilminstitutearchiveplayer", "itchio", "jiocinema", "kakaostory", "kakaotalk", "khanacademy", "kickstarter",
+      "kik", "kindle", "kuaishou", "lemon8", "letterboxd", "libby", "line", "masterclass", "mastodon", "medium",
+      "meerkat", "meetup", "messenger", "metacritic", "mgmplus", "minecraft", "mlbtv", "mubi", "myspace", "naverband",
+      "nbaleaguepass", "nextdoor", "nflsundayticket", "nhltv", "nintendoswitchonline", "odnoklassniki", "onlyfans", "origin", "orkut", "overcast",
+      "pandora", "parler", "patreon", "peloton", "periscope", "philo", "playstationnetwork", "plutotv", "pocketcasts", "podcasts",
+      "qq", "quora", "roblox", "rokuchannel", "rosettastone", "rottentomatoes", "rteplayer", "showtime", "shudder", "signal",
+      "siriusxm", "skillshare", "skype", "slack", "slingtv", "snowapp", "soundcloud", "starz", "steam", "stitcher",
+      "substack", "teams", "tg4player", "threads", "tidal", "tripadvisor", "truthsocial", "tubi", "tunein", "udemy",
+      "untappd", "uplay", "viber", "vine", "virginmediaplayer", "vk", "vlive", "vrv", "vsco", "vudu",
+      "webex", "wechat", "weibo", "whisper", "xboxlive", "yelp", "yikyak", "youku", "youtubemusic", "youtubetv",
+      "zee5", "zoom"
     ],
     [
-      "500px", "acorntv", "amcplus", "baidu", "bilibili", "bluesky", "britbox", "dailymotion", "deezer", "douyin",
-      "epix", "eventbrite", "foursquare", "friendster", "gab", "gog", "iqiyi", "itchio", "kakaotalk", "kuaishou",
-      "line", "mastodon", "meerkat", "meetup", "mgmplus", "mubi", "naver", "odnoklassniki", "origin", "orkut",
-      "parler", "periscope", "plutotv", "qq", "signal", "soundcloud", "tidal", "tubi", "untappd", "uplay",
-      "viber", "vk", "wechat", "weibo", "whisper", "youku"
+      "4chan", "8chan", "afreecatv", "aim", "alipay", "altbalaji", "angelfire", "aolinstantmessenger", "arena", "artstation",
+      "askfm", "band", "behance", "blogger", "bubble", "bugs", "bukalapak", "cara", "coupangplay", "dailyhunt",
+      "dailymotion", "daum", "delicious", "deviantart", "diablo", "diaspora", "digg", "disneyhotstar", "douban", "dribbble",
+      "ello", "farcaster", "fark", "flo", "formspring", "funkwhale", "gaana", "genie", "geocities", "glass",
+      "gojek", "grab", "hive", "icq", "instructables", "jiosaavn", "josh", "kbin", "kiwifarms", "koo",
+      "lazada", "lemmy", "lens", "livejournal", "mastodonsocial", "melon", "metafilter", "mewe", "minds", "misskey",
+      "moj", "msnmessenger", "mxplayer", "napster", "newgrounds", "nostr", "notes", "peertube", "pinboard", "pinduoduo",
+      "pixelfed", "pleroma", "postnews", "qzone", "red", "resso", "sharechat", "shopee", "showmax", "slashdot",
+      "somethingawful", "sonyliv", "spill", "steemit", "stumbleupon", "t2", "taobao", "tencentvideo", "tokopedia", "traveloka",
+      "tribel", "tripod", "tving", "universe", "vero", "vibe", "voot", "watcha", "wavve", "weverse",
+      "wordpress", "wynk", "xanga", "xiaohongshu", "zalo", "zepeto", "zhihu"
     ]
   ],
   // Name a novel or book
@@ -2812,168 +4171,228 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a type of vehicle
   105: [
     [
-      "airplane", "bicycle", "boat", "bus", "car", "helicopter", "motorcycle", "pickuptruck", "schoolbus", "sedan",
+      "airplane", "automobile", "bicycle", "boat", "bus", "car", "helicopter", "limousine", "motorcycle", "policecar",
       "ship", "train", "truck"
     ],
     [
-      "limousine", "submarine"
+      "airportbus", "airportshuttle", "airporttug", "ambulance", "armoredtruck", "articulatedbus", "concretepumptruck", "deliveryvan", "firetruck", "foodtruck",
+      "icecreamtruck", "lowfloorbus", "mailtruck", "movingtruck", "peoplemover", "schoolvan", "scooter", "snowplow", "streetsweeper", "subway",
+      "suv", "taxi", "tractor", "van"
     ],
     [
-      "18wheeler", "aircraftcarrier", "airliner", "ambulance", "armoredcar", "atv", "barge", "battleship", "biplane", "blimp",
-      "bulldozer", "bullettrain", "cablecar", "caboose", "camper", "canoe", "cementmixer", "coach", "convertible", "coupe",
-      "cruiseship", "deliveryvan", "destroyer", "doubledecker", "drone", "dunebuggy", "electriccar", "ferry", "firetruck", "foodtruck",
-      "forklift", "fourwheeler", "freighter", "freighttrain", "garbagetruck", "glider", "gokart", "golfcart", "grader", "hatchback",
-      "hearse", "hotairballoon", "houseboat", "hoverboard", "humvee", "hybrid", "icecreamtruck", "jeep", "jet", "jetski",
-      "kayak", "locomotive", "mailtruck", "minibus", "minivan", "moped", "motorhome", "movingtruck", "musclecar", "paddleboat",
-      "paddywagon", "policecar", "pontoon", "privatejet", "quadbike", "racecar", "raft", "rocket", "rowboat", "rv",
-      "sailboat", "scooter", "seaplane", "semitruck", "shuttle", "skateboard", "snowmobile", "snowplow", "spaceship", "spaceshuttle",
-      "speedboat", "sportscar", "stationwagon", "steamroller", "steamtrain", "streetcar", "subway", "suv", "tank", "tanker",
-      "taxi", "towtruck", "tractor", "trailer", "tricycle", "tugboat", "van", "warship", "yacht", "zeppelin"
+      "18wheeler", "aircraftcarrier", "airliner", "angkot", "armoredcar", "atv", "autorickshaw", "backhoe", "barge", "battleship",
+      "bemo", "biplane", "blimp", "bmx", "bodaboda", "bulldozer", "bullettrain", "cablecar", "cablerailway", "caboose",
+      "camper", "canoe", "carriage", "cart", "cementmixer", "chairlift", "chapas", "chopper", "coach", "colectivo",
+      "collectivo", "combi", "combineharvester", "convertible", "coupe", "crane", "cruiseship", "cyclerickshaw", "daladala", "destroyer",
+      "dieselmultipleunit", "dirtbike", "dogsled", "dolmus", "doubledecker", "drone", "dumptruck", "dunebuggy", "electriccar", "electricmultipleunit",
+      "erickshaw", "excavator", "ferry", "forklift", "fourwheeler", "freighter", "freighttrain", "garbagetruck", "glider", "gokart",
+      "golfcart", "gondola", "gondolalift", "grader", "handcar", "hatchback", "hearse", "horseandbuggy", "hotairballoon", "houseboat",
+      "hoverboard", "hovercraft", "humvee", "hybrid", "hydrofoil", "jeep", "jeepney", "jet", "jetski", "kayak",
+      "locomotive", "maglevtrain", "marshrutka", "minibus", "minivan", "monorail", "moped", "motorboat", "motorhome", "mototaxi",
+      "mountainbike", "musclecar", "okada", "paddleboat", "paddywagon", "palletjack", "pedicab", "pickuptruck", "pontoon", "privatejet",
+      "quadbike", "racecar", "rackrailway", "raft", "railbus", "railcar", "reachtruck", "rickshaw", "roadbike", "roadroller",
+      "rocket", "rollerskates", "rowboat", "rv", "sailboat", "schoolbus", "seaplane", "sedan", "segway", "semi",
+      "semitruck", "shuttle", "sidecar", "skateboard", "skidsteer", "sled", "sleigh", "snowgroomer", "snowmobile", "spaceship",
+      "spaceshuttle", "speedboat", "sportscar", "stagecoach", "stationwagon", "steamroller", "steamtrain", "streetcar", "submarine", "tandembike",
+      "tank", "tanker", "toboggan", "towtruck", "tracklesstram", "tractortrailer", "trailer", "tram", "tricycle", "trolley",
+      "tugboat", "tuktuk", "unicycle", "velotaxi", "vespa", "wagon", "warship", "wheelbarrow", "yacht", "zeppelin"
     ],
     [
-      "airboat", "airportshuttle", "amphibiousvehicle", "armoredtruck", "autorickshaw", "backhoe", "catamaran", "concretepumptruck", "crane", "daladala",
-      "dumptruck", "excavator", "funicular", "gondola", "hovercraft", "hydrofoil", "jeepney", "maglev", "matatu", "monorail",
-      "rickshaw", "segway", "streetsweeper", "tram", "trimaran", "trolley", "tuktuk", "unicycle"
+      "airboat", "amphibiousbus", "amphibiousvehicle", "articulateddumptruck", "asphaltpaver", "banca", "bangka", "bathyscaphe", "bobsled", "bookmobile",
+      "buckettruck", "cableferry", "caravan", "catamaran", "chuckwagon", "clipper", "cograilway", "containerhandler", "coveredwagon", "cutter",
+      "dinghy", "dirigible", "dogcart", "draisine", "dray", "dredger", "duckboat", "dugout", "ekranoplan", "fireboat",
+      "flatbed", "floatplane", "flyboat", "flyingcar", "forestrymulcher", "forwarder", "funicular", "galleon", "geobukseon", "gig",
+      "groundeffectvehicle", "gyrocopter", "hansomcab", "harvester", "haywagon", "hotrod", "humpback", "iceboat", "jitney", "junk",
+      "keicar", "landau", "lifeboat", "logloader", "longtailboat", "lunarrover", "maglev", "milkfloat", "minicooper", "mobilityscooter",
+      "monowheel", "motorgrader", "motorscooter", "narrowboat", "omnibus", "outrigger", "packetboat", "panokseon", "pennyfarthing", "pinnace",
+      "pipelayer", "pirogue", "pram", "pullman", "quadricycle", "raftboat", "reachstacker", "recumbentbicycle", "recumbentbike", "roadheader",
+      "roadster", "rover", "skidder", "soilcompactor", "steamcar", "straddlecarrier", "terminaltractor", "treespade", "trencher", "undergroundminingtruck"
     ]
   ],
   // Name a type of weather
   106: [
     [
-      "clearskies", "cloudy", "fog", "foggy", "heavyrain", "lightrain", "mostlysunny", "partlycloudy", "rain", "snow",
-      "storm", "sun", "sunny", "thunderstorm", "windy"
+      "clear", "cloudy", "cold", "fog", "foggy", "hot", "humid", "lightning", "rain", "snow",
+      "storm", "sun", "sunny", "thunder", "thunderstorm", "windy"
     ],
     [
-      "hail", "sleet"
+      "blizzard", "drizzle", "hail", "hurricane", "overcast", "sleet", "tornado"
     ],
     [
-      "aurora", "balllightning", "balmy", "barometricpressure", "blackice", "blizzard", "blueskies", "breeze", "brisk", "chilly",
-      "clear", "cloudburst", "cold", "coldfront", "coldsnap", "crisp", "cyclone", "dew", "dewpoint", "doublerainbow",
-      "downpour", "drizzle", "drought", "dustdevil", "elnino", "flashflood", "flood", "flurries", "forecast", "freezingrain",
-      "frigid", "frost", "gale", "grayskies", "gust", "haze", "heatindex", "heatlightning", "heatwave", "highpressure",
-      "hot", "humid", "humidity", "hurricane", "isolatedshowers", "jetstream", "lakeeffectsnow", "lanina", "lightning", "lowpressure",
-      "mild", "mist", "mostlycloudy", "muggy", "noreaster", "northernlights", "overcast", "partlysunny", "pleasant", "polarvortex",
-      "rainbow", "rainshowers", "scatteredshowers", "scorching", "smog", "snowflurries", "snowsquall", "sticky", "sunshower", "sweltering",
-      "temperate", "temperature", "thunder", "tornado", "tropicaldepression", "tropicalstorm", "typhoon", "warmfront", "wildfiresmoke", "windchill"
+      "arcticblast", "atmosphericriver", "aurora", "balllightning", "balmy", "barometricpressure", "belowzero", "blackice", "blueskies", "bora",
+      "breeze", "brickfielder", "brisk", "chilly", "chinook", "clearskies", "cloudburst", "coldfront", "coldsnap", "crisp",
+      "cyclone", "derecho", "dew", "dewpoint", "dogdays", "doldrums", "doublerainbow", "downburst", "downpour", "drought",
+      "dry", "dustdevil", "duststorm", "elnino", "flashflood", "flood", "flurries", "foehn", "fohn", "forecast",
+      "freezing", "freezingfog", "freezingrain", "fremantledoctor", "frigid", "frost", "furiousfifties", "gale", "grayskies", "gust",
+      "haboob", "harmattan", "haze", "heatdome", "heatindex", "heatlightning", "heatwave", "heavyrain", "highpressure", "hoarfrost",
+      "humidity", "icepellets", "icestorm", "indiansummer", "isolatedshowers", "jetstream", "khamsin", "lakeeffectsnow", "landbreeze", "lanina",
+      "levanter", "lightrain", "lowpressure", "microburst", "mild", "mist", "mistral", "misty", "monsoon", "mostlycloudy",
+      "mostlysunny", "muggy", "noreaster", "northernlights", "pampero", "partlycloudy", "partlysunny", "pineappleexpress", "pleasant", "polarvortex",
+      "rainbow", "rainshowers", "rainy", "rime", "roaringforties", "sandstorm", "santaanawinds", "scatteredshowers", "scorching", "screamingsixties",
+      "seabreeze", "sheetlightning", "simoom", "sirocco", "smog", "snowflurries", "snowsquall", "snowy", "southerlybuster", "squall",
+      "sticky", "subzero", "sunshower", "sweltering", "temperate", "temperature", "thundersnow", "tradewinds", "tramontane", "tropicaldepression",
+      "tropicalstorm", "typhoon", "warmfront", "waterspout", "westerlies", "whiteout", "wildfiresmoke", "williwaw", "windchill", "zonda"
     ],
     [
-      "bora", "chinook", "derecho", "dogdays", "downburst", "duststorm", "foehn", "freezingfog", "funnelcloud", "graupel",
-      "haboob", "harmattan", "hoarfrost", "icestorm", "indiansummer", "microburst", "mistral", "monsoon", "rime", "sandstorm",
-      "sheetlightning", "sirocco", "squall", "thundersnow", "virga", "waterspout", "whiteout"
+      "advectionfog", "albertaclipper", "altocumulus", "altostratus", "amihan", "anticyclone", "arcus", "asperitas", "bombcyclone", "bombogenesis",
+      "calvus", "capcloud", "capillatus", "castellanus", "cavum", "cirrocumulus", "cirrostratus", "cirrus", "coldpool", "congestus",
+      "contrail", "convectiveavailablepotentialenergy", "cumulonimbus", "cumulus", "derechos", "diamonddust", "fallstreakhole", "fractus", "funnelcloud", "habagat",
+      "humilis", "incus", "katabaticwind", "kelvinhelmholtz", "lenticular", "mammatus", "mangoshowers", "mediocris", "morningglorycloud", "murus",
+      "nacreous", "nimbostratus", "noctilucent", "norwester", "pannus", "parhelion", "pileus", "praecipitatio", "rollcloud", "shelfcloud",
+      "stratocumulus", "stratus", "sundog", "supplementaryfeatures", "thundersleet", "tuba", "undulatus", "velum", "virga", "wallcloud"
     ]
   ],
   // Name a constellation or zodiac sign
   107: [
     [
-      "aquarius", "aries", "cancer", "capricorn", "gemini", "leo", "libra", "pisces", "sagittarius", "scorpio",
-      "taurus", "virgo"
+      "aquarius", "aries", "bigdipper", "cancer", "capricorn", "gemini", "leo", "libra", "littledipper", "orion",
+      "pisces", "sagittarius", "scorpio", "taurus", "virgo"
     ],
     [
-      "bigdipper", "orion"
+      "andromeda", "cassiopeia", "pegasus", "ursamajor", "ursaminor"
     ],
     [
-      "andromeda", "cassiopeia", "centaurus", "crux", "cygnus", "draco", "littledipper", "lyra", "pegasus", "ursamajor",
-      "ursaminor"
+      "antlia", "aquila", "ara", "auriga", "bereniceshair", "bootes", "camelopardalis", "canesvenatici", "canismajor", "canisminor",
+      "centaurus", "cepheus", "cetus", "chamaeleon", "columba", "comaberenices", "coronaaustralis", "coronaborealis", "corvus", "crater",
+      "crux", "cygnus", "delphinus", "draco", "eridanus", "hercules", "hydra", "indus", "lacerta", "leominor",
+      "lepus", "lupus", "lynx", "lyra", "mensa", "monoceros", "musca", "norma", "octans", "ophiuchus",
+      "perseus", "phoenix", "pictor", "puppis", "pyxis", "sagitta", "scorpius", "sculptor", "serpens", "sextans",
+      "triangulum", "vela", "volans", "vulpecula"
     ],
     [
-      "aquila", "auriga", "bereniceshair", "bootes", "canesvenatici", "canismajor", "canisminor", "carina", "cepheus", "cetus",
-      "comaberenices", "coronaaustralis", "coronaborealis", "corvus", "delphinus", "eridanus", "hercules", "hydra", "leominor", "lupus",
-      "lynx", "monoceros", "ophiuchus", "pavo", "perseus", "phoenix", "scorpius", "serpens", "triangulum", "vela"
+      "apus", "carina", "dorado", "greatsquareofpegasus", "grus", "hydrus", "northerncross", "orionsbelt", "pavo", "summertriangle",
+      "thesickle", "theteapot", "tucana", "wintertriangle"
     ]
   ],
   // Name a fabric or material
   108: [
     [
-      "cotton", "denim", "leather", "nylon", "polyester", "silk", "wool"
+      "cashmere", "corduroy", "cotton", "denim", "flannel", "fleece", "lace", "leather", "linen", "mesh",
+      "nylon", "polyester", "silk", "terrycloth", "tweed", "wool"
     ],
     [
-      "cashmere", "velvet"
+      "canvas", "mudcloth", "rayon", "satin", "spandex", "suede", "velvet"
     ],
     [
-      "alpaca", "angora", "bamboo", "burlap", "cableknit", "canvas", "carbonfiber", "cheesecloth", "corduroy", "fauxfur",
-      "fauxsuede", "felt", "fiberglass", "flannel", "fleece", "fur", "gauze", "goretex", "hemp", "herringbone",
-      "houndstooth", "jute", "lace", "linen", "merino", "mesh", "microfiber", "mohair", "moleskin", "mylar",
-      "paisley", "patentleather", "plaid", "pleather", "rayon", "satin", "shearling", "sherpa", "spandex", "suede",
-      "tarp", "tarpaulin", "tartan", "terrycloth", "tweed", "twill", "velour", "vinyl"
+      "acetate", "acrylic", "adire", "alpaca", "angora", "asooke", "awning", "bamboo", "batiste", "batting",
+      "blackout", "bogolan", "boucle", "brocade", "broderieanglaise", "buckram", "burlap", "cableknit", "calico", "carrickmacrosslace",
+      "chambray", "charmeuse", "cheesecloth", "chenille", "chiffon", "chintz", "crepe", "cretonne", "crinoline", "crochet",
+      "damask", "dimity", "donegaltweed", "dottedswiss", "drapery", "duckcloth", "dupioni", "eyelet", "fauxfur", "fauxsuede",
+      "felt", "felted", "flannelette", "frenchterry", "fur", "gabardine", "gauze", "georgette", "gingham", "goretex",
+      "guipure", "habotai", "hemp", "herringbone", "houndstooth", "ikat", "interfacing", "interlock", "irishcrochetlace", "irishlace",
+      "irishlinen", "jacquard", "jersey", "jute", "kenmarelace", "kente", "kevlar", "knit", "knitted", "lawn",
+      "limericklace", "lyocell", "macrame", "madras", "merino", "microfiber", "modal", "mohair", "moleskin", "muslin",
+      "mylar", "neoprene", "nomex", "nonwoven", "nubuck", "oilcloth", "organza", "oxfordcloth", "paisley", "patentleather",
+      "percale", "plaid", "pleather", "pongee", "poplin", "ribbedknit", "ripstop", "sailcloth", "sateen", "seersucker",
+      "serge", "shantung", "shearling", "sheers", "sherpa", "songket", "taffeta", "tapacloth", "tarlatan", "tarp",
+      "tarpaulin", "tartan", "tencel", "tenun", "ticking", "toile", "toweling", "tulle", "tussah", "twill",
+      "tyvek", "upholsteryfabric", "velour", "velveteen", "vinyl", "viscose", "voile", "waffleknit", "woven", "youghallace"
     ],
     [
-      "acetate", "acrylic", "batik", "batting", "boucle", "brocade", "chambray", "charmeuse", "chenille", "chiffon",
-      "crepe", "crinoline", "damask", "duckcloth", "flannelette", "frenchterry", "gabardine", "georgette", "gingham", "ikat",
-      "interfacing", "interlock", "jacquard", "jersey", "kente", "kevlar", "lyocell", "madras", "modal", "muslin",
-      "neoprene", "nomex", "nubuck", "oilcloth", "organza", "oxfordcloth", "percale", "poplin", "ribbedknit", "ripstop",
-      "sailcloth", "sateen", "seersucker", "serge", "taffeta", "tencel", "toweling", "tulle", "tyvek", "velveteen",
-      "viscose", "voile", "waffleknit"
+      "abaca", "aertex", "aizome", "alpacawool", "ansa", "antiquesatin", "barathea", "barkcloth", "batik", "bedfordcord",
+      "bengaline", "bombazine", "boro", "broadcloth", "buckskin", "bunting", "calamanco", "callimanco", "cambric", "camlet",
+      "carmelite", "cavalrytwill", "challis", "charvet", "cheviot", "chikankari", "chino", "cloque", "coutil", "covert",
+      "crash", "crepedechine", "cutch", "denier", "dobby", "donegal", "drill", "drugget", "duffel", "duvetyn",
+      "etamine", "faille", "fustian", "gaberdine", "galatea", "gossamer", "grenadine", "grosgrain", "gyeon", "hanji",
+      "harristweed", "holland", "huckaback", "indigo", "jaconet", "jamdani", "jeans", "ju", "kantha", "kasuri",
+      "kersey", "khaki", "kid", "kilim", "kimonosilk", "lame", "lisle", "loden", "lustring", "marquisette",
+      "matelasse", "melton", "mosi", "mousseline", "mull", "myeon", "myeongju", "nainsook", "nankeen", "ninon",
+      "nubi", "oilskin", "organdy", "ottoman", "paduasoy", "pashmina", "peaudesoie", "pele", "pilotcloth", "pique",
+      "plisse", "ponte", "prunella", "ra", "russet", "sa", "sambe", "samite", "sarcenet", "sarsenet",
+      "sashiko", "say", "scarlet", "selvedge", "sharkskin", "shibori", "shotsilk", "sindon", "slub", "spunsilk",
+      "stockinette", "suzani", "swansdown", "tabby", "taffetasilk", "tamise", "tammy", "tattersall", "tiffany", "tong",
+      "tricot", "tricotine", "tsumugi", "yakwool", "yuzen"
     ]
   ],
   // Name a shape
   109: [
     [
-      "circle", "diamond", "heart", "oval", "rectangle", "square", "star", "triangle"
+      "circle", "cone", "crescent", "cube", "cylinder", "diamond", "heart", "oval", "pyramid", "rectangle",
+      "sphere", "square", "star", "triangle"
     ],
     [
-      "rhombus", "trapezoid"
+      "hexagon", "mandorla", "octagon", "parallelogram", "pentagon", "rhombus", "trapezoid"
     ],
     [
-      "acuteangle", "acutetriangle", "angle", "arrow", "bar", "bellcurve", "capsule", "cloud", "cone", "crescent",
-      "crescentmoon", "cross", "cube", "cylinder", "decagon", "ellipse", "equilateraltriangle", "figureeight", "fractal", "helix",
-      "hemisphere", "heptagon", "hexagon", "hexagonalprism", "hexagram", "histogram", "infinity", "isoscelestriangle", "lightningbolt", "line",
-      "mobiusstrip", "nonagon", "normaldistribution", "obtuseangle", "obtusetriangle", "octagon", "octagram", "parallelogram", "pentagon", "pentagonalpyramid",
-      "pentagram", "plus", "polygon", "prism", "pyramid", "quadrilateral", "quartercircle", "racetrack", "ray", "rectangularprism",
-      "rightangle", "righttriangle", "ring", "roundedrectangle", "sawtooth", "scalenetriangle", "semicircle", "sinewave", "sphere", "spiral",
-      "squarepyramid", "squarewave", "stadium", "starofdavid", "straightangle", "teardrop", "trianglewave", "triangularprism", "triangularpyramid", "wave",
-      "wedge", "zigzag"
+      "acuteangle", "acutetriangle", "angle", "annulus", "arc", "arrow", "bar", "bellcurve", "capsule", "catenary",
+      "chord", "cloud", "crescentmoon", "cross", "cycloid", "decagon", "dodecagon", "dodecahedron", "donutchart", "ellipse",
+      "ellipsoid", "equilateraltriangle", "figureeight", "fleurdelis", "fractal", "frustum", "helix", "hemisphere", "heptagon", "hexagonalprism",
+      "hexagram", "histogram", "hyperbola", "hyperboloid", "hypercube", "icosahedron", "infinity", "isoscelestriangle", "kite", "kleinbottle",
+      "kochsnowflake", "lemniscate", "lightningbolt", "line", "lune", "mandelbrot", "mobiusstrip", "nonagon", "normaldistribution", "obtuseangle",
+      "obtusetriangle", "octagram", "octahedron", "parabola", "paraboloid", "penrosetriangle", "pentagonalpyramid", "pentagram", "pie", "plus",
+      "polygon", "prism", "pulse", "quadrilateral", "quartercircle", "racetrack", "ray", "rectangularprism", "rightangle", "righttriangle",
+      "ring", "rosecurve", "roundedrectangle", "sawtooth", "scalenetriangle", "sector", "segment", "semicircle", "sierpinskitriangle", "sinewave",
+      "spiral", "squarepyramid", "squarewave", "squircle", "stadium", "starofdavid", "straightangle", "superellipse", "teardrop", "tesseract",
+      "tetrahedron", "torus", "trianglewave", "triangularprism", "triangularpyramid", "triquetra", "vesicapiscis", "wave", "wedge", "zigzag"
     ],
     [
-      "annulus", "arc", "cardioid", "catenary", "chord", "cycloid", "dodecagon", "dodecahedron", "ellipsoid", "fleurdelis",
-      "frustum", "hyperbola", "hyperboloid", "hypercube", "icosahedron", "kite", "kleinbottle", "kochsnowflake", "lemniscate", "limacon",
-      "lune", "mandelbrot", "octahedron", "parabola", "paraboloid", "penrosetriangle", "quatrefoil", "reuleauxtriangle", "rosecurve", "sector",
-      "segment", "sierpinskitriangle", "squircle", "superellipse", "tesseract", "tetrahedron", "torus", "trefoil", "triquetra", "vesicapiscis"
+      "antiprism", "apeirogon", "astroid", "bicorn", "bicylinder", "bifolium", "bipyramid", "biscribed", "bowtie", "bulletnose",
+      "butterflycurve", "cairopentagon", "cassinioval", "catenoid", "cissoid", "clothoid", "cochleoid", "conchoid", "cubeoctahedron", "cuboctahedron",
+      "deltoid", "deltoidalicositetrahedron", "digon", "disdyakisdodecahedron", "dodecagram", "dupincyclide", "ennead", "enneagon", "enneagram", "epicycloid",
+      "epitrochoid", "folium", "gomboc", "gyroelongated", "hemicube", "heptagram", "hosohedron", "hypocycloid", "hypotrochoid", "icosidodecahedron",
+      "involute", "isohedron", "kapparoid", "kleinian", "lamecurve", "lens", "luneofhippocrates", "monogon", "nephroid", "nonagram",
+      "oloid", "ovoid", "pappuschain", "pedalcurve", "pentadecagon", "pentagrammic", "polyhex", "polyiamond", "polyomino", "polytope",
+      "pseudosphere", "quatrefoil", "tetradecagon", "trefoil"
     ]
   ],
   // Name a unit of measurement
   110: [
     [
-      "centimeter", "foot", "gram", "inch", "kilogram", "kilometer", "meter", "mile", "milliliter", "millimeter",
-      "ounce", "pound", "tablespoon", "teaspoon", "yard"
+      "celsius", "centimeter", "cup", "day", "degree", "fahrenheit", "foot", "inch", "kilometer", "meter",
+      "mile", "millimeter", "pint", "quart", "ton", "yard"
     ],
     [
-      "lightyear", "mole"
+      "gallon", "gram", "hour", "kilogram", "liter", "minute", "ounce", "pound", "second"
     ],
     [
-      "amp", "ampere", "astronomicalunit", "barrel", "bit", "btu", "bushel", "byte", "carat", "celsius",
-      "cubicfoot", "cubicinch", "cubicmeter", "cup", "day", "degree", "fahrenheit", "fluidounce", "gallon", "gigabyte",
-      "gigahertz", "gigawatt", "grain", "hertz", "horsepower", "hour", "joule", "kelvin", "kilobyte", "kilocalorie",
-      "kilohertz", "kilowatt", "kilowatthour", "kph", "liter", "mach", "megabyte", "megahertz", "megawatt", "metricton",
-      "microgram", "micrometer", "milligram", "minute", "mph", "nanometer", "newton", "pascal", "peck", "pint",
-      "psi", "quart", "radian", "second", "squarefoot", "squaremeter", "squaremile", "stone", "terabyte", "ton",
-      "troyounce", "volt", "watt"
+      "acre", "amp", "ampere", "angstrom", "astronomicalunit", "atmosphere", "bale", "bar", "barrel", "baud",
+      "becquerel", "bel", "bit", "btu", "bu", "bushel", "byte", "calorie", "candela", "carat",
+      "chain", "chi", "cho", "coulomb", "cubicfoot", "cubicinch", "cubicmeter", "cubit", "cun", "curie",
+      "dan", "decibel", "dozen", "dpi", "dram", "ell", "em", "en", "farad", "fathom",
+      "fen", "fluidounce", "footcandle", "furlong", "gauss", "gigabyte", "gigahertz", "gigawatt", "grain", "gray",
+      "gross", "hand", "hectare", "henry", "hertz", "horsepower", "hundredweight", "joule", "kelvin", "ken",
+      "kilobyte", "kilocalorie", "kilohertz", "kilowatt", "kilowatthour", "knot", "kph", "league", "liang", "lightyear",
+      "link", "lumen", "lux", "mach", "maund", "megabyte", "megahertz", "megawatt", "metricton", "microgram",
+      "micrometer", "milligram", "milliliter", "mmhg", "mole", "mph", "nanometer", "nauticalmile", "newton", "ohm",
+      "pace", "parsec", "partspermillion", "pascal", "peck", "percent", "permille", "petabyte", "pica", "pixel",
+      "point", "ppi", "ppm", "psi", "quire", "rad", "radian", "rankine", "ream", "rem",
+      "ri", "rod", "roentgen", "score", "seer", "sievert", "span", "squarefoot", "squaremeter", "squaremile",
+      "steradian", "stone", "tablespoon", "teaspoon", "terabyte", "tesla", "tola", "torr", "troyounce", "tsubo",
+      "volt", "watt", "weber"
     ],
     [
-      "acre", "angstrom", "atmosphere", "bar", "becquerel", "calorie", "candela", "chain", "coulomb", "cubit",
-      "decibel", "dram", "dyne", "ell", "erg", "farad", "fathom", "furlong", "gauss", "gray",
-      "hand", "hectare", "henry", "hundredweight", "knot", "league", "link", "lumen", "lux", "mmhg",
-      "nauticalmile", "ohm", "pace", "parsec", "petabyte", "rankine", "rod", "sievert", "span", "tesla",
-      "torr", "weber"
+      "abampere", "abcoulomb", "abfarad", "abhenry", "abohm", "abvolt", "are", "arshin", "barn", "barye",
+      "bohrradius", "boll", "bolt", "brass", "butt", "cable", "cental", "chaldron", "clove", "cord",
+      "cran", "doe", "dyne", "erg", "firkin", "fother", "franklin", "frigorie", "geun", "gilbert",
+      "gill", "go", "gwan", "hogshead", "hop", "ja", "jang", "jeongbo", "jo", "kan",
+      "kilderkin", "kip", "koku", "lambert", "last", "li", "mal", "maxwell", "mickey", "mil",
+      "minim", "monme", "morgen", "nyang", "oersted", "pennyweight", "perch", "pin", "pipe", "pole",
+      "pood", "poundal", "puncheon", "pyeong", "qian", "quarter", "rood", "sabin", "seom", "shaku",
+      "sho", "sun", "tan", "to", "vara", "verst"
     ]
   ],
   // Name a movie genre
   111: [
     [
-      "action", "comedy", "drama", "fantasy", "horror", "romance", "sciencefiction", "thriller"
+      "action", "adventure", "comedy", "drama", "fantasy", "horror", "romance", "sciencefiction", "thriller"
     ],
     [
-      "documentary", "western"
+      "actioncomedy", "actionthriller", "animation", "blackcomedy", "bodyhorror", "cosmichorror", "courtroomdrama", "crime", "crimedrama", "documentary",
+      "folkhorror", "legaldrama", "medicaldrama", "musical", "mystery", "politicalthriller", "romanticdrama", "satire", "slapstickcomedy", "spythriller",
+      "supernaturalhorror", "western"
     ],
     [
-      "actioncomedy", "actionthriller", "adventure", "alieninvasion", "animation", "biographical", "biopic", "blackcomedy", "childrens", "courtroom",
-      "crime", "crimedrama", "cyberpunk", "darkcomedy", "disaster", "dystopian", "epic", "family", "filmnoir", "foundfootage",
-      "foundfootagehorror", "gothichorror", "hardsciencefiction", "heist", "historical", "kungfu", "legaldrama", "martialarts", "medicaldrama", "monster",
-      "monsterhorror", "musical", "mystery", "paranormal", "political", "postapocalyptic", "psychologicalhorror", "romanticcomedy", "romanticdrama", "satire",
-      "shortfilm", "silentfilm", "spaceopera", "sports", "spy", "superhero", "supernatural", "supernaturalhorror", "survivalhorror", "teen",
+      "alieninvasion", "alternatehistory", "biographical", "biopic", "childrens", "comingofage", "courtroom", "cyberpunk", "darkcomedy", "disaster",
+      "dystopian", "dystopianfiction", "epic", "family", "foundfootage", "foundfootagehorror", "gangsterfilm", "gothichorror", "hardsciencefiction", "heist",
+      "heistfilm", "historical", "kungfu", "martialarts", "mockumentary", "monster", "monsterhorror", "paranormal", "piratefilm", "political",
+      "postapocalyptic", "postapocalypticfilm", "prisonfilm", "psychologicalhorror", "psychologicalthriller", "roadmovie", "romanticcomedy", "shortfilm", "silentfilm", "slasher",
+      "spaceopera", "sports", "spy", "steampunk", "superhero", "supernatural", "survivalhorror", "swashbuckler", "teen", "timetravelfilm",
       "vampirehorror", "war", "zombiehorror"
     ],
     [
-      "bodyhorror", "comingofage", "cosmichorror", "courtroomdrama", "folkhorror", "mockumentary", "neonoir", "politicalthriller", "psychologicalthriller", "roadmovie",
-      "slapstickcomedy", "slasher", "spythriller"
+      "acidwestern", "arthouse", "avantgarde", "docudrama", "ecohorror", "elevatedhorror", "experimental", "expressionist", "filmnoir", "gunfu",
+      "kaijufilm", "kitchensinkdrama", "kitchensinkrealism", "martialartscomedy", "neonoir", "neorealism", "peplum", "poliziotteschi", "revisionistwestern", "samuraifilm",
+      "screwball", "socialrealism", "spaghettiwestern", "surrealist", "technoir", "technothriller", "tokusatsu"
     ]
   ],
   // Name a natural disaster
@@ -2982,39 +4401,49 @@ const HIGH_SCHOOL_RARITIES = {
       "earthquake", "flood", "hurricane", "tornado", "tsunami", "volcaniceruption", "wildfire"
     ],
     [
-      "avalanche", "landslide"
+      "avalanche", "blizzard", "bushfire", "coastalflood", "debrisflow", "drought", "extremecold", "extremeheat", "forestfire", "grassfire",
+      "groundcollapse", "heatwave", "landslide", "landsubsidence", "riverflood", "rockfall", "stormtide", "urbanflood"
     ],
     [
-      "blizzard", "bushfire", "coastalflood", "cyclone", "drought", "extremecold", "extremeheat", "firestorm", "flashflood", "forestfire",
-      "grassfire", "hailstorm", "heatwave", "iceavalanche", "riverflood", "rockfall", "sinkhole", "snowavalanche", "stormsurge", "stormtide",
-      "thunderstorm", "tropicalstorm", "typhoon", "urbanflood", "volcanicashfall", "volcaniclandslide", "volcanictsunami"
+      "cyclone", "drylightningstorm", "duststorm", "firestorm", "flashflood", "glacialflood", "hailstorm", "iceavalanche", "icejamflood", "icestorm",
+      "mudslide", "peatfire", "phreaticeruption", "pyroclasticsurge", "rainonsnowflood", "sinkhole", "slabavalanche", "snowavalanche", "stormsurge", "thunderstorm",
+      "tropicalstorm", "typhoon", "volcanicashfall", "volcanicgasrelease", "volcaniclandslide", "volcanictsunami", "wetavalanche"
     ],
     [
-      "debrisflow", "drylightningstorm", "duststorm", "glacialflood", "groundcollapse", "icejamflood", "icestorm", "lahar", "landsubsidence", "limniceruption",
-      "mudslide", "peatfire", "phreaticeruption", "pyroclasticflow", "pyroclasticsurge", "rainonsnowflood", "slabavalanche", "volcanicgasrelease", "wetavalanche"
+      "atmosphericriver", "coastalinundation", "derecho", "lahar", "megadrought", "meteotsunami", "noreaster", "pyroclasticflow", "rockavalanche", "seiche",
+      "submarinelandslide", "submarinevolcaniceruption"
     ]
   ],
   // Name a spacecraft or space mission
   113: [
     [
-      "apollo11", "artemis", "internationalspacestation", "spaceshuttle"
+      "apollo11", "artemis", "hubble", "hubblespacetelescope", "internationalspacestation", "jameswebbspacetelescope", "marsrover", "spaceshuttle", "voyager1"
     ],
     [
-      "hubblespacetelescope", "voyager1"
+      "apollo1", "apollo10", "apollo12", "apollo13", "apollo14", "apollo15", "apollo16", "apollo7", "apollo9", "artemisi",
+      "atlantisshuttle", "challengershuttle", "columbiashuttle", "curiosity", "discoveryshuttle", "endeavourshuttle", "enterpriseshuttle", "insightlander", "marspathfinder", "opportunityrover",
+      "perseverance", "phoenixlander", "sojournerrover", "spacexdragon", "spiritrover", "voyager2"
     ],
     [
-      "apollo13", "artemisi", "challengershuttle", "columbiashuttle", "crewdragon", "curiosity", "discoveryshuttle", "gemini", "jameswebbspacetelescope", "keplerspacetelescope",
-      "marsrover", "mercury", "mir", "opportunityrover", "osirisrex", "parkersolarprobe", "perseverance", "skylab", "soyuz", "spacexdragon",
-      "spiritrover", "sputnik1", "starliner", "voyager2"
+      "adityal1", "apollo17", "apollo8", "cassini", "chandrayaan1", "chandrayaan2", "chandrayaan3", "change1", "change2", "change3",
+      "change4", "change5", "change6", "cheollian1", "crewdragon", "danuri", "eirsat1", "exomarstracegasorbiter", "galileo", "gemini",
+      "gemini10", "gemini11", "gemini12", "gemini3", "gemini4", "gemini5", "gemini6a", "gemini7", "gemini8", "gemini9a",
+      "geokompsat2a", "geokompsat2b", "hayabusa", "hopemarsmission", "huygens", "juno", "kaguya", "kitsat1", "kitsat2", "kitsat3",
+      "kompsat1", "kompsat2", "kompsat3", "kompsat3a", "kompsat5", "luna2", "mangalyaan", "mariner4", "marsexpress", "marsglobalsurveyor",
+      "marsodyssey", "marsreconnaissanceorbiter", "maven", "mercury", "mercuryatlas6", "mercuryatlas7", "mercuryatlas8", "mercuryatlas9", "mercuryredstone3", "mercuryredstone4",
+      "mir", "naro1", "newhorizons", "nextsat1", "nextsat2", "nuri", "osirisrex", "parkersolarprobe", "philae", "rosetta",
+      "salyut", "skylab", "solarorbiter", "soyuz", "sputnik1", "sputnik2", "sputnik3", "starliner", "stsat1", "stsat2c",
+      "stsat3", "tiangong", "tianwen1", "tianwen2", "venera7", "venera9", "viking1", "viking2", "voskhod1", "voskhod2",
+      "vostok1", "vostok6"
     ],
     [
-      "apollo1", "apollo10", "apollo12", "apollo14", "apollo15", "apollo16", "apollo17", "apollo7", "apollo8", "apollo9",
-      "atlantisshuttle", "bepicolombo", "cassini", "chandraxrayobservatory", "chandrayaan3", "change4", "dawnspacecraft", "deepimpact", "dragonflymission", "endeavourshuttle",
-      "enterpriseshuttle", "euclidtelescope", "europaclipper", "exomars", "fermigammarayspacetelescope", "gaiaspacecraft", "galileo", "genesisspacecraft", "hayabusa", "hayabusa2",
-      "hopemarsmission", "huygens", "insightlander", "iras", "juice", "juno", "lucyspacecraft", "luna2", "magellanspacecraft", "mariner4",
-      "marsexpress", "marsodyssey", "marspathfinder", "messenger", "newhorizons", "philae", "phoenixlander", "pioneer10", "pioneer11", "planckspacecraft",
-      "rosalindfranklinrover", "rosetta", "salyut", "sojournerrover", "solarorbiter", "sputnik2", "sputnik3", "stardust", "tess", "tiangong",
-      "venera7", "venera9", "viking1", "viking2", "vostok1", "vostok6", "wise"
+      "alouette1", "bepicolombo", "clementine", "comptongammarayobservatory", "dawnspacecraft", "deepimpact", "deepspace1", "deepspace2", "deepspace4", "dragonflymission",
+      "einsteinprobe", "europaclipper", "europalander", "exomars", "genesisspacecraft", "giotto", "herschelspaceobservatory", "hipparcos", "ikaros", "juice",
+      "lightsail2", "lucyspacecraft", "luna1", "luna10", "luna16", "luna17", "luna20", "luna21", "luna24", "luna3",
+      "luna9", "lunarprospector", "lunokhod1", "lunokhod2", "magellanspacecraft", "mariner10", "mariner2", "mariner5", "mariner6", "mariner7",
+      "mariner9", "messenger", "nearshoemaker", "phobosgrunt", "pioneer10", "pioneer11", "ranger7", "ranger8", "ranger9", "rosalindfranklinrover",
+      "spektrrg", "stardust", "surveyor1", "surveyor3", "surveyor5", "surveyor6", "surveyor7", "tdrs", "venera10", "venera11",
+      "venera12", "venera13", "venera14", "venera15", "venera16", "venera4", "venera5", "venera6", "venera8", "zond7"
     ]
   ],
   // Name a country with an A in its name
@@ -3024,21 +4453,24 @@ const HIGH_SCHOOL_RARITIES = {
       "southkorea", "spain", "unitedstates"
     ],
     [
-      "iceland", "madagascar", "newzealand", "northkorea", "vaticancity"
+      "argentina", "austria", "colombia", "cuba", "denmark", "finland", "indonesia", "ireland", "israel", "netherlands",
+      "newzealand", "northkorea", "norway", "pakistan", "poland", "portugal", "saudiarabia", "southafrica", "switzerland", "thailand",
+      "ukraine", "vietnam"
     ],
     [
-      "afghanistan", "argentina", "austria", "colombia", "cuba", "denmark", "finland", "indonesia", "iran", "iraq",
-      "ireland", "israel", "netherlands", "norway", "pakistan", "palestine", "poland", "portugal", "saudiarabia", "southafrica",
-      "switzerland", "taiwan", "thailand", "ukraine", "vietnam"
+      "afghanistan", "algeria", "bangladesh", "belarus", "bulgaria", "cambodia", "costarica", "croatia", "czechia", "dominicanrepublic",
+      "ecuador", "ethiopia", "ghana", "guatemala", "haiti", "hungary", "iceland", "iran", "iraq", "jamaica",
+      "kazakhstan", "kenya", "madagascar", "malaysia", "mongolia", "nepal", "nigeria", "palestine", "panama", "qatar",
+      "romania", "serbia", "singapore", "srilanka", "syria", "taiwan", "tanzania", "tunisia", "unitedarabemirates", "uruguay",
+      "venezuela", "zimbabwe"
     ],
     [
-      "albania", "algeria", "armenia", "azerbaijan", "bahamas", "bangladesh", "belarus", "bhutan", "bolivia", "bosniaandherzegovina",
-      "bulgaria", "cambodia", "costarica", "croatia", "czechia", "democraticrepublicofthecongo", "dominicanrepublic", "ecuador", "elsalvador", "estonia",
-      "ethiopia", "georgia", "ghana", "guatemala", "haiti", "honduras", "hungary", "jamaica", "jordan", "kazakhstan",
-      "kenya", "kuwait", "laos", "latvia", "lebanon", "libya", "lithuania", "malaysia", "maldives", "monaco",
-      "mongolia", "myanmar", "nepal", "nicaragua", "nigeria", "oman", "panama", "paraguay", "qatar", "romania",
-      "samoa", "serbia", "singapore", "slovakia", "slovenia", "somalia", "srilanka", "sudan", "syria", "tanzania",
-      "tunisia", "uganda", "unitedarabemirates", "uruguay", "uzbekistan", "venezuela", "zimbabwe"
+      "albania", "angola", "armenia", "azerbaijan", "bahamas", "bahrain", "bhutan", "bolivia", "bosniaandherzegovina", "botswana",
+      "cameroon", "chad", "democraticrepublicofthecongo", "elsalvador", "estonia", "georgia", "guinea", "guyana", "honduras", "jordan",
+      "kuwait", "kyrgyzstan", "laos", "latvia", "lebanon", "liberia", "libya", "lithuania", "malawi", "maldives",
+      "mali", "malta", "moldova", "monaco", "mozambique", "myanmar", "namibia", "nicaragua", "northmacedonia", "oman",
+      "papuanewguinea", "paraguay", "rwanda", "senegal", "slovakia", "slovenia", "somalia", "southsudan", "sudan", "suriname",
+      "tajikistan", "trinidadandtobago", "turkmenistan", "uganda", "uzbekistan", "vaticancity", "zambia"
     ]
   ],
   // Name a country with an E in its name
@@ -3047,16 +4479,17 @@ const HIGH_SCHOOL_RARITIES = {
       "france", "germany", "mexico", "southkorea", "unitedkingdom", "unitedstates"
     ],
     [
-      "iceland", "liechtenstein", "newzealand", "northkorea"
-    ],
-    [
       "argentina", "belgium", "chile", "denmark", "egypt", "greece", "indonesia", "ireland", "israel", "netherlands",
-      "palestine", "peru", "philippines", "sweden", "switzerland", "turkey", "ukraine", "vietnam"
+      "newzealand", "northkorea", "peru", "philippines", "sweden", "switzerland", "turkey", "ukraine", "vietnam"
     ],
     [
-      "algeria", "armenia", "azerbaijan", "bangladesh", "belarus", "bosniaandherzegovina", "czechia", "democraticrepublicofthecongo", "dominicanrepublic", "ecuador",
-      "elsalvador", "estonia", "ethiopia", "georgia", "guatemala", "kenya", "lebanon", "maldives", "nepal", "nigeria",
-      "serbia", "singapore", "slovenia", "unitedarabemirates", "uzbekistan", "venezuela", "yemen", "zimbabwe"
+      "algeria", "bangladesh", "belarus", "czechia", "dominicanrepublic", "ecuador", "ethiopia", "guatemala", "iceland", "kenya",
+      "nepal", "nigeria", "palestine", "serbia", "singapore", "unitedarabemirates", "venezuela", "zimbabwe"
+    ],
+    [
+      "armenia", "azerbaijan", "belize", "bosniaandherzegovina", "cameroon", "cotedivoire", "democraticrepublicofthecongo", "elsalvador", "estonia", "georgia",
+      "guinea", "lebanon", "liberia", "luxembourg", "maldives", "montenegro", "mozambique", "niger", "northmacedonia", "papuanewguinea",
+      "republicofthecongo", "senegal", "slovenia", "suriname", "turkmenistan", "uzbekistan", "yemen"
     ]
   ],
   // Name a country with an R in its name
@@ -3065,16 +4498,18 @@ const HIGH_SCHOOL_RARITIES = {
       "australia", "brazil", "france", "germany", "russia", "southkorea"
     ],
     [
-      "madagascar", "northkorea"
+      "argentina", "austria", "denmark", "greece", "ireland", "israel", "netherlands", "northkorea", "norway", "peru",
+      "portugal", "saudiarabia", "southafrica", "switzerland", "turkey", "ukraine"
     ],
     [
-      "argentina", "austria", "denmark", "greece", "iran", "iraq", "ireland", "israel", "netherlands", "norway",
-      "peru", "portugal", "saudiarabia", "southafrica", "switzerland", "turkey", "ukraine"
+      "algeria", "belarus", "bulgaria", "costarica", "croatia", "dominicanrepublic", "ecuador", "hungary", "iran", "iraq",
+      "madagascar", "morocco", "nigeria", "qatar", "romania", "serbia", "singapore", "srilanka", "syria", "unitedarabemirates",
+      "uruguay"
     ],
     [
-      "algeria", "armenia", "azerbaijan", "belarus", "bosniaandherzegovina", "bulgaria", "costarica", "croatia", "democraticrepublicofthecongo", "dominicanrepublic",
-      "ecuador", "elsalvador", "georgia", "honduras", "hungary", "jordan", "morocco", "myanmar", "nicaragua", "nigeria",
-      "paraguay", "qatar", "romania", "serbia", "singapore", "srilanka", "syria", "unitedarabemirates", "uruguay"
+      "armenia", "azerbaijan", "bahrain", "bosniaandherzegovina", "burundi", "cameroon", "cotedivoire", "cyprus", "democraticrepublicofthecongo", "elsalvador",
+      "georgia", "honduras", "jordan", "kyrgyzstan", "liberia", "luxembourg", "montenegro", "myanmar", "nicaragua", "niger",
+      "northmacedonia", "paraguay", "republicofthecongo", "rwanda", "suriname", "trinidadandtobago", "turkmenistan"
     ]
   ],
   // Name a country with an O in its name
@@ -3083,15 +4518,15 @@ const HIGH_SCHOOL_RARITIES = {
       "mexico", "southkorea", "unitedkingdom"
     ],
     [
-      "northkorea"
+      "colombia", "indonesia", "northkorea", "norway", "poland", "portugal", "southafrica"
     ],
     [
-      "colombia", "indonesia", "norway", "poland", "portugal", "southafrica"
+      "cambodia", "costarica", "croatia", "dominicanrepublic", "ecuador", "ethiopia", "mongolia", "morocco", "romania", "singapore"
     ],
     [
-      "bolivia", "bosniaandherzegovina", "cambodia", "costarica", "croatia", "democraticrepublicofthecongo", "dominicanrepublic", "ecuador", "elsalvador", "estonia",
-      "ethiopia", "georgia", "honduras", "jordan", "laos", "lebanon", "monaco", "mongolia", "morocco", "oman",
-      "romania", "samoa", "singapore", "slovakia", "slovenia", "somalia"
+      "angola", "bolivia", "bosniaandherzegovina", "botswana", "cameroon", "cotedivoire", "democraticrepublicofthecongo", "elsalvador", "estonia", "georgia",
+      "honduras", "jordan", "kosovo", "laos", "lebanon", "luxembourg", "moldova", "monaco", "montenegro", "mozambique",
+      "northmacedonia", "oman", "republicofthecongo", "slovakia", "slovenia", "somalia", "southsudan", "togo", "trinidadandtobago"
     ]
   ],
   // Name a country with no A in its name
@@ -3100,13 +4535,14 @@ const HIGH_SCHOOL_RARITIES = {
       "mexico", "unitedkingdom"
     ],
     [
-      "liechtenstein"
-    ],
-    [
       "belgium", "chile", "egypt", "greece", "peru", "philippines", "sweden", "turkey"
     ],
     [
-      "fiji", "morocco", "yemen"
+      "morocco"
+    ],
+    [
+      "belize", "burundi", "cotedivoire", "cyprus", "fiji", "kosovo", "luxembourg", "montenegro", "niger", "republicofthecongo",
+      "togo", "yemen"
     ]
   ],
   // Name a country starting with a vowel
@@ -3115,14 +4551,13 @@ const HIGH_SCHOOL_RARITIES = {
       "australia", "india", "italy", "unitedkingdom", "unitedstates"
     ],
     [
-      "iceland"
+      "argentina", "austria", "egypt", "indonesia", "ireland", "israel", "ukraine"
     ],
     [
-      "afghanistan", "argentina", "austria", "egypt", "indonesia", "iran", "iraq", "ireland", "israel", "ukraine"
+      "afghanistan", "algeria", "ecuador", "ethiopia", "iceland", "iran", "iraq", "unitedarabemirates", "uruguay"
     ],
     [
-      "albania", "algeria", "armenia", "azerbaijan", "ecuador", "elsalvador", "estonia", "ethiopia", "oman", "uganda",
-      "unitedarabemirates", "uruguay", "uzbekistan"
+      "albania", "angola", "armenia", "azerbaijan", "elsalvador", "estonia", "oman", "uganda", "uzbekistan"
     ]
   ],
   // Name a country ending in A
@@ -3131,16 +4566,17 @@ const HIGH_SCHOOL_RARITIES = {
       "australia", "canada", "china", "india", "russia", "southkorea"
     ],
     [
-      "northkorea"
+      "argentina", "austria", "colombia", "cuba", "indonesia", "northkorea", "saudiarabia", "southafrica"
     ],
     [
-      "argentina", "austria", "colombia", "cuba", "indonesia", "saudiarabia", "southafrica"
+      "algeria", "bulgaria", "cambodia", "costarica", "croatia", "czechia", "ethiopia", "ghana", "guatemala", "jamaica",
+      "kenya", "malaysia", "mongolia", "nigeria", "panama", "romania", "serbia", "srilanka", "syria", "tanzania",
+      "tunisia", "venezuela"
     ],
     [
-      "albania", "algeria", "armenia", "bolivia", "bosniaandherzegovina", "bulgaria", "cambodia", "costarica", "croatia", "czechia",
-      "estonia", "ethiopia", "georgia", "ghana", "guatemala", "jamaica", "kenya", "latvia", "libya", "lithuania",
-      "malaysia", "mongolia", "nicaragua", "nigeria", "panama", "romania", "samoa", "serbia", "slovakia", "slovenia",
-      "somalia", "srilanka", "syria", "tanzania", "tunisia", "uganda", "venezuela"
+      "albania", "angola", "armenia", "bolivia", "bosniaandherzegovina", "botswana", "estonia", "georgia", "guinea", "guyana",
+      "latvia", "liberia", "libya", "lithuania", "malta", "moldova", "namibia", "nicaragua", "northmacedonia", "papuanewguinea",
+      "rwanda", "slovakia", "slovenia", "somalia", "uganda", "zambia"
     ]
   ],
   // Name a country ending in N
@@ -3149,13 +4585,14 @@ const HIGH_SCHOOL_RARITIES = {
       "japan", "spain"
     ],
     [
-      "liechtenstein"
+      "pakistan", "sweden"
     ],
     [
-      "afghanistan", "iran", "pakistan", "sweden", "taiwan"
+      "afghanistan", "iran", "kazakhstan", "taiwan"
     ],
     [
-      "azerbaijan", "bhutan", "jordan", "kazakhstan", "lebanon", "oman", "sudan", "uzbekistan", "yemen"
+      "azerbaijan", "bahrain", "bhutan", "cameroon", "jordan", "kyrgyzstan", "lebanon", "oman", "southsudan", "sudan",
+      "tajikistan", "turkmenistan", "uzbekistan", "yemen"
     ]
   ],
   // Name a country with 5 or 6 letters
@@ -3164,13 +4601,14 @@ const HIGH_SCHOOL_RARITIES = {
       "brazil", "canada", "china", "france", "india", "italy", "japan", "mexico", "russia", "spain"
     ],
     [
+      "chile", "egypt", "greece", "israel", "norway", "poland", "sweden", "turkey"
     ],
     [
-      "chile", "egypt", "greece", "israel", "norway", "poland", "sweden", "taiwan", "turkey"
+      "ghana", "haiti", "kenya", "nepal", "panama", "qatar", "serbia", "syria", "taiwan"
     ],
     [
-      "bhutan", "ghana", "haiti", "jordan", "kenya", "kuwait", "latvia", "libya", "monaco", "nepal",
-      "panama", "qatar", "samoa", "serbia", "sudan", "syria", "uganda", "yemen"
+      "angola", "belize", "bhutan", "cyprus", "guinea", "guyana", "jordan", "kosovo", "kuwait", "latvia",
+      "libya", "malawi", "malta", "monaco", "niger", "rwanda", "sudan", "uganda", "yemen", "zambia"
     ]
   ],
   // Name a country with a repeated letter
@@ -3179,18 +4617,22 @@ const HIGH_SCHOOL_RARITIES = {
       "australia", "canada", "india", "japan", "russia", "southkorea", "unitedkingdom", "unitedstates"
     ],
     [
-      "liechtenstein", "madagascar", "newzealand", "northkorea", "vaticancity"
+      "argentina", "austria", "colombia", "finland", "greece", "indonesia", "netherlands", "newzealand", "northkorea", "pakistan",
+      "philippines", "saudiarabia", "southafrica", "sweden", "thailand"
     ],
     [
-      "afghanistan", "argentina", "austria", "colombia", "finland", "greece", "indonesia", "netherlands", "pakistan", "palestine",
-      "philippines", "saudiarabia", "southafrica", "sweden", "taiwan", "thailand"
+      "afghanistan", "algeria", "bangladesh", "bulgaria", "cambodia", "costarica", "croatia", "czechia", "dominicanrepublic", "ethiopia",
+      "ghana", "guatemala", "haiti", "jamaica", "kazakhstan", "madagascar", "malaysia", "mongolia", "morocco", "nigeria",
+      "palestine", "panama", "qatar", "romania", "srilanka", "taiwan", "tanzania", "tunisia", "unitedarabemirates", "uruguay",
+      "venezuela", "zimbabwe"
     ],
     [
-      "albania", "algeria", "armenia", "azerbaijan", "bahamas", "bangladesh", "bolivia", "bosniaandherzegovina", "bulgaria", "cambodia",
-      "costarica", "croatia", "czechia", "democraticrepublicofthecongo", "dominicanrepublic", "elsalvador", "ethiopia", "fiji", "georgia", "ghana",
-      "guatemala", "haiti", "jamaica", "kazakhstan", "latvia", "lebanon", "lithuania", "malaysia", "monaco", "mongolia",
-      "morocco", "myanmar", "nicaragua", "nigeria", "panama", "paraguay", "qatar", "romania", "samoa", "slovakia",
-      "somalia", "srilanka", "tanzania", "tunisia", "uganda", "unitedarabemirates", "uruguay", "venezuela", "yemen", "zimbabwe"
+      "albania", "angola", "armenia", "azerbaijan", "bahamas", "bahrain", "belize", "bolivia", "bosniaandherzegovina", "botswana",
+      "burundi", "cameroon", "cotedivoire", "democraticrepublicofthecongo", "elsalvador", "fiji", "georgia", "guyana", "kosovo", "kyrgyzstan",
+      "latvia", "lebanon", "liberia", "lithuania", "luxembourg", "malawi", "malta", "moldova", "monaco", "montenegro",
+      "mozambique", "myanmar", "namibia", "nicaragua", "northmacedonia", "papuanewguinea", "paraguay", "republicofthecongo", "rwanda", "senegal",
+      "slovakia", "somalia", "southsudan", "tajikistan", "togo", "trinidadandtobago", "turkmenistan", "uganda", "vaticancity", "yemen",
+      "zambia"
     ]
   ],
   // Name a country with at least 10 letters
@@ -3199,13 +4641,14 @@ const HIGH_SCHOOL_RARITIES = {
       "southkorea", "unitedkingdom", "unitedstates"
     ],
     [
-      "liechtenstein", "madagascar", "newzealand", "northkorea", "vaticancity"
+      "netherlands", "newzealand", "northkorea", "philippines", "saudiarabia", "southafrica", "switzerland"
     ],
     [
-      "afghanistan", "netherlands", "philippines", "saudiarabia", "southafrica", "switzerland"
+      "afghanistan", "bangladesh", "dominicanrepublic", "kazakhstan", "madagascar", "unitedarabemirates"
     ],
     [
-      "azerbaijan", "bangladesh", "bosniaandherzegovina", "democraticrepublicofthecongo", "dominicanrepublic", "elsalvador", "kazakhstan", "unitedarabemirates", "uzbekistan"
+      "azerbaijan", "bosniaandherzegovina", "cotedivoire", "democraticrepublicofthecongo", "elsalvador", "kyrgyzstan", "luxembourg", "montenegro", "mozambique", "northmacedonia",
+      "papuanewguinea", "republicofthecongo", "southsudan", "tajikistan", "trinidadandtobago", "turkmenistan", "uzbekistan", "vaticancity"
     ]
   ],
   // Name a country with a star on its flag
@@ -3214,15 +4657,16 @@ const HIGH_SCHOOL_RARITIES = {
       "australia", "brazil", "china", "unitedstates"
     ],
     [
-      "newzealand", "northkorea"
+      "chile", "cuba", "israel", "newzealand", "northkorea", "pakistan", "philippines", "turkey", "vietnam"
     ],
     [
-      "chile", "cuba", "israel", "pakistan", "philippines", "turkey", "vietnam"
+      "algeria", "ethiopia", "ghana", "malaysia", "morocco", "panama", "singapore", "syria", "tunisia", "venezuela",
+      "zimbabwe"
     ],
     [
-      "algeria", "azerbaijan", "bosniaandherzegovina", "democraticrepublicofthecongo", "ethiopia", "ghana", "honduras", "jordan", "libya", "malaysia",
-      "morocco", "myanmar", "panama", "paraguay", "samoa", "singapore", "slovenia", "somalia", "syria", "tunisia",
-      "uzbekistan", "venezuela", "zimbabwe"
+      "angola", "azerbaijan", "bosniaandherzegovina", "burundi", "cameroon", "democraticrepublicofthecongo", "honduras", "jordan", "kosovo", "liberia",
+      "libya", "mozambique", "myanmar", "papuanewguinea", "paraguay", "senegal", "slovenia", "somalia", "southsudan", "suriname",
+      "tajikistan", "togo", "turkmenistan", "uzbekistan"
     ]
   ],
   // Name a country with horizontal stripes on its flag
@@ -3231,18 +4675,19 @@ const HIGH_SCHOOL_RARITIES = {
       "germany", "india", "russia", "spain", "unitedstates"
     ],
     [
-      "liechtenstein", "madagascar", "northkorea"
+      "argentina", "austria", "colombia", "cuba", "egypt", "greece", "indonesia", "israel", "netherlands", "northkorea",
+      "philippines", "poland", "thailand", "ukraine"
     ],
     [
-      "argentina", "austria", "colombia", "cuba", "egypt", "greece", "indonesia", "iran", "iraq", "israel",
-      "netherlands", "palestine", "philippines", "poland", "thailand", "ukraine"
+      "belarus", "bulgaria", "cambodia", "costarica", "czechia", "ecuador", "ethiopia", "ghana", "haiti", "hungary",
+      "iran", "iraq", "kenya", "madagascar", "malaysia", "palestine", "serbia", "singapore", "syria", "unitedarabemirates",
+      "uruguay", "venezuela", "zimbabwe"
     ],
     [
-      "armenia", "azerbaijan", "bahamas", "belarus", "bolivia", "bulgaria", "cambodia", "costarica", "czechia", "ecuador",
-      "elsalvador", "estonia", "ethiopia", "ghana", "haiti", "honduras", "hungary", "jordan", "kenya", "kuwait",
-      "laos", "latvia", "lebanon", "libya", "lithuania", "malaysia", "monaco", "myanmar", "nicaragua", "oman",
-      "paraguay", "serbia", "singapore", "slovakia", "slovenia", "sudan", "syria", "uganda", "unitedarabemirates", "uruguay",
-      "uzbekistan", "venezuela", "yemen", "zimbabwe"
+      "angola", "armenia", "azerbaijan", "bahamas", "bolivia", "botswana", "elsalvador", "estonia", "honduras", "jordan",
+      "kuwait", "laos", "latvia", "lebanon", "liberia", "libya", "lithuania", "luxembourg", "malawi", "monaco",
+      "myanmar", "nicaragua", "niger", "oman", "paraguay", "rwanda", "slovakia", "slovenia", "southsudan", "sudan",
+      "suriname", "tajikistan", "togo", "uganda", "uzbekistan", "yemen"
     ]
   ],
   // Name a country with vertical stripes on its flag
@@ -3251,13 +4696,13 @@ const HIGH_SCHOOL_RARITIES = {
       "canada", "france", "italy", "mexico"
     ],
     [
-      "madagascar", "vaticancity"
-    ],
-    [
       "belgium", "ireland", "pakistan", "peru", "portugal"
     ],
     [
-      "algeria", "guatemala", "mongolia", "nigeria", "oman", "romania", "srilanka", "unitedarabemirates"
+      "algeria", "guatemala", "madagascar", "mongolia", "nigeria", "romania", "srilanka", "unitedarabemirates"
+    ],
+    [
+      "cameroon", "chad", "cotedivoire", "guinea", "mali", "moldova", "oman", "senegal", "vaticancity"
     ]
   ],
   // Name a country with a triangle on its flag
@@ -3265,12 +4710,13 @@ const HIGH_SCHOOL_RARITIES = {
     [
     ],
     [
+      "cuba", "philippines", "southafrica"
     ],
     [
-      "cuba", "palestine", "philippines", "southafrica"
+      "czechia", "jamaica", "nepal", "palestine", "zimbabwe"
     ],
     [
-      "bahamas", "bosniaandherzegovina", "czechia", "jamaica", "jordan", "nepal", "sudan", "zimbabwe"
+      "bahamas", "bosniaandherzegovina", "burundi", "guyana", "jordan", "mozambique", "papuanewguinea", "southsudan", "sudan"
     ]
   ],
   // Name a country with a sun or crescent moon on its flag
@@ -3279,13 +4725,14 @@ const HIGH_SCHOOL_RARITIES = {
       "japan"
     ],
     [
+      "argentina", "pakistan", "philippines", "turkey"
     ],
     [
-      "argentina", "pakistan", "philippines", "taiwan", "turkey"
+      "algeria", "bangladesh", "ecuador", "kazakhstan", "malaysia", "nepal", "singapore", "taiwan", "tunisia", "uruguay"
     ],
     [
-      "algeria", "azerbaijan", "bangladesh", "ecuador", "kazakhstan", "libya", "malaysia", "maldives", "nepal", "singapore",
-      "tunisia", "uruguay", "uzbekistan"
+      "azerbaijan", "kyrgyzstan", "libya", "malawi", "maldives", "namibia", "niger", "northmacedonia", "rwanda", "turkmenistan",
+      "uzbekistan"
     ]
   ],
   // Name a country with green as a main flag color
@@ -3294,15 +4741,16 @@ const HIGH_SCHOOL_RARITIES = {
       "brazil", "india", "italy", "mexico"
     ],
     [
-      "madagascar"
+      "ireland", "pakistan", "portugal", "saudiarabia", "southafrica"
     ],
     [
-      "iran", "iraq", "ireland", "pakistan", "palestine", "portugal", "saudiarabia", "southafrica"
+      "algeria", "bangladesh", "belarus", "bulgaria", "ethiopia", "ghana", "hungary", "iran", "iraq", "jamaica",
+      "kenya", "madagascar", "morocco", "nigeria", "palestine", "srilanka", "syria", "tanzania", "unitedarabemirates", "zimbabwe"
     ],
     [
-      "algeria", "azerbaijan", "bangladesh", "belarus", "bolivia", "bulgaria", "ethiopia", "ghana", "hungary", "jamaica",
-      "jordan", "kenya", "kuwait", "lebanon", "libya", "lithuania", "maldives", "morocco", "myanmar", "nigeria",
-      "oman", "srilanka", "sudan", "syria", "tanzania", "unitedarabemirates", "uzbekistan", "zimbabwe"
+      "azerbaijan", "bolivia", "burundi", "cameroon", "guinea", "guyana", "jordan", "kuwait", "lebanon", "libya",
+      "lithuania", "malawi", "maldives", "mali", "mozambique", "myanmar", "namibia", "niger", "oman", "republicofthecongo",
+      "rwanda", "senegal", "southsudan", "sudan", "suriname", "tajikistan", "togo", "turkmenistan", "uzbekistan", "zambia"
     ]
   ],
   // Name a country with no land borders
@@ -3311,13 +4759,13 @@ const HIGH_SCHOOL_RARITIES = {
       "australia", "japan"
     ],
     [
-      "iceland", "madagascar", "newzealand"
+      "cuba", "newzealand", "philippines"
     ],
     [
-      "cuba", "philippines", "taiwan"
+      "iceland", "jamaica", "madagascar", "singapore", "srilanka", "taiwan"
     ],
     [
-      "bahamas", "fiji", "jamaica", "maldives", "samoa", "singapore", "srilanka"
+      "bahamas", "bahrain", "cyprus", "fiji", "maldives", "malta", "trinidadandtobago"
     ]
   ],
   // Name a country crossed by the Equator (land or waters)
@@ -3326,12 +4774,13 @@ const HIGH_SCHOOL_RARITIES = {
       "brazil"
     ],
     [
-    ],
-    [
       "colombia", "indonesia"
     ],
     [
-      "democraticrepublicofthecongo", "ecuador", "kenya", "maldives", "somalia", "uganda"
+      "ecuador", "kenya"
+    ],
+    [
+      "democraticrepublicofthecongo", "maldives", "republicofthecongo", "somalia", "uganda"
     ]
   ],
   // Name a country smaller than Ireland (by area)
@@ -3339,15 +4788,16 @@ const HIGH_SCHOOL_RARITIES = {
     [
     ],
     [
-      "liechtenstein", "vaticancity"
+      "belgium", "denmark", "israel", "netherlands", "switzerland"
     ],
     [
-      "belgium", "denmark", "israel", "netherlands", "palestine", "switzerland", "taiwan"
+      "costarica", "croatia", "dominicanrepublic", "haiti", "jamaica", "palestine", "qatar", "singapore", "srilanka", "taiwan"
     ],
     [
-      "albania", "armenia", "bahamas", "bhutan", "bosniaandherzegovina", "costarica", "croatia", "dominicanrepublic", "elsalvador", "estonia",
-      "fiji", "georgia", "haiti", "jamaica", "kuwait", "latvia", "lebanon", "lithuania", "maldives", "monaco",
-      "qatar", "samoa", "singapore", "slovakia", "slovenia", "srilanka"
+      "albania", "armenia", "bahamas", "bahrain", "belize", "bhutan", "bosniaandherzegovina", "burundi", "cyprus", "elsalvador",
+      "estonia", "fiji", "georgia", "kosovo", "kuwait", "latvia", "lebanon", "lithuania", "luxembourg", "maldives",
+      "malta", "moldova", "monaco", "montenegro", "northmacedonia", "rwanda", "slovakia", "slovenia", "togo", "trinidadandtobago",
+      "vaticancity"
     ]
   ],
   // Name a country with an animal on its flag (including arms)
@@ -3356,66 +4806,72 @@ const HIGH_SCHOOL_RARITIES = {
       "mexico", "spain"
     ],
     [
-    ],
-    [
       "austria", "egypt", "peru"
     ],
     [
-      "albania", "bhutan", "bolivia", "croatia", "ecuador", "fiji", "guatemala", "kazakhstan", "paraguay", "serbia",
-      "srilanka", "uganda", "zimbabwe"
+      "croatia", "ecuador", "guatemala", "kazakhstan", "serbia", "srilanka", "zimbabwe"
+    ],
+    [
+      "albania", "bhutan", "bolivia", "fiji", "malta", "moldova", "montenegro", "papuanewguinea", "paraguay", "uganda",
+      "zambia"
     ]
   ],
   // Name an element named after a place on Earth
   135: [
     [
+      "francium"
     ],
     [
+      "americium", "californium", "copper", "europium", "germanium", "magnesium", "polonium"
     ],
     [
-      "copper", "magnesium"
+      "gallium", "scandium", "strontium"
     ],
     [
-      "americium", "californium", "europium", "francium", "gallium", "germanium", "manganese", "polonium", "scandium", "strontium",
-      "yttrium"
+      "berkelium", "erbium", "manganese", "moscovium", "nihonium", "ruthenium", "tennessine", "terbium", "yttrium"
     ]
   ],
   // Name an animal beginning with S
   136: [
     [
-      "shark", "sheep", "snail", "snake", "spider", "squirrel"
+      "shark", "sheep", "spider", "squirrel", "stickinsect"
     ],
     [
-      "scorpion", "sloth", "starfish"
+      "snake"
     ],
     [
-      "salmon", "sanddollar", "sandhillcrane", "scallop", "seaanemone", "seagull", "seal", "sealion", "seaotter", "seasponge",
-      "seaturtle", "seaurchin", "shrew", "shrimp", "skunk", "slug", "smallmouthbass", "snappingturtle", "snowleopard", "sole",
-      "sparrow", "spermwhale", "spidermonkey", "sponge", "squid", "squirrelmonkey", "stinkbug", "sturgeon", "surgeonfish", "swan"
+      "sable", "sailfish", "salamander", "salmon", "sambar", "sandcat", "sanddollar", "sandpiper", "sardine", "scallop",
+      "scorpion", "seaanemone", "seacucumber", "seagull", "seal", "sealion", "seaotter", "seasponge", "seaturtle", "serval",
+      "shrew", "shrimp", "siamang", "skate", "skink", "skunk", "skylark", "slug", "smallmouthbass", "snail",
+      "snapper", "snappingturtle", "snowleopard", "snowyowl", "sparrow", "spermwhale", "spinnerdolphin", "sponge", "spoonbill", "springbok",
+      "springhare", "squid", "starfish", "starling", "stingray", "stoat", "stork", "stripedhyena", "sunbear", "swallow",
+      "swan", "swift", "swordfish"
     ],
     [
-      "sable", "sailfish", "salamander", "salmonshark", "sandcat", "sandpiper", "sandtigershark", "sardine", "savannahmonitor", "sawfly",
-      "sawshark", "scarab", "scarletibis", "scoter", "scottishterrier", "seaangel", "seabass", "seacucumber", "seahare", "seahorse",
-      "seanettle", "seapen", "seaslug", "seasnake", "secretarybird", "serval", "shearwater", "shetlandpony", "shoebill", "siamesecat",
-      "siberianhusky", "sidestripedjackal", "sidewinder", "silkyshark", "silverfish", "siphonophore", "skate", "skimmer", "skink", "skua",
-      "skylark", "slothbear", "slowloris", "slowworm", "smalleyehammerhead", "smelt", "snapper", "snipe", "snowgoose", "snowshoehare",
-      "snowyowl", "spectacledbear", "spidercrab", "spinydogfish", "spoonbill", "springbok", "springtail", "stagbeetle", "starling", "stickinsect",
-      "stingray", "stoat", "stonefish", "stonefly", "stork", "stormpetrel", "sugarglider", "sunbear", "sundacloudedleopard", "sunfish",
-      "swallow", "swallowtail", "swift", "swiftfox", "swordfish"
+      "sableantelope", "saki", "salmonshark", "saltwatercrocodile", "sandhillcrane", "saola", "savannahmonitor", "sawfish", "sawshark", "scarab",
+      "scarletmacaw", "scottishterrier", "seabass", "seahorse", "seanettle", "seapen", "seaslug", "seasnake", "seaurchin", "secretarybird",
+      "shearwater", "shetlandpony", "shoebill", "siamesecat", "siberianhusky", "sidestripedjackal", "sidewinder", "sifaka", "silkworm", "silverfish",
+      "siphonophore", "sitatunga", "skimmer", "skua", "sloth", "slothbear", "slowloris", "slowworm", "smalleyehammerhead", "smelt",
+      "snipe", "snowcrab", "snowgoose", "snowshoehare", "sole", "sparrowhawk", "spectacledbear", "spidercrab", "spidermonkey", "sportivelemur",
+      "springtail", "squirrelmonkey", "stagbeetle", "steenbok", "stinkbug", "stonefish", "sturgeon", "sugarglider", "sunfish", "swallowtail",
+      "swiftfox"
     ]
   ],
   // Name a language that uses a right-to-left script
   137: [
     [
-      "arabic", "hebrew"
+      "arabic", "hebrew", "persian", "urdu"
     ],
     [
-      "persian", "urdu"
+      "pashto", "yiddish"
     ],
     [
+      "aramaic", "dari", "hausa", "javanese", "kashmiri", "kazakh", "kurdish", "malay", "punjabi", "sindhi",
+      "uyghur"
     ],
     [
-      "aramaic", "balochi", "dari", "hausa", "javanese", "kashmiri", "kazakh", "kurdish", "kyrgyz", "malay",
-      "pashto", "punjabi", "sindhi", "sundanese", "uyghur", "wolof", "yiddish"
+      "azerbaijani", "balochi", "bambara", "dhivehi", "fulani", "kyrgyz", "ladino", "mandinka", "rohingya", "sundanese",
+      "syriac", "uzbek", "wolof"
     ]
   ],
   // Name a country in South America
@@ -3439,12 +4895,13 @@ const HIGH_SCHOOL_RARITIES = {
       "canada", "mexico", "unitedstates"
     ],
     [
-      "cuba", "jamaica"
+      "cuba"
     ],
     [
+      "costarica", "dominicanrepublic", "guatemala", "haiti", "jamaica", "panama"
     ],
     [
-      "bahamas", "costarica", "dominicanrepublic", "elsalvador", "guatemala", "haiti", "honduras", "nicaragua", "panama"
+      "bahamas", "belize", "elsalvador", "honduras", "nicaragua", "trinidadandtobago"
     ]
   ],
   // Name a country in Oceania
@@ -3482,27 +4939,27 @@ const HIGH_SCHOOL_RARITIES = {
       "mexico"
     ],
     [
-      "madagascar"
     ],
     [
+      "madagascar", "malaysia", "mongolia", "morocco"
     ],
     [
-      "malaysia", "maldives", "monaco", "mongolia", "morocco", "myanmar"
+      "malawi", "maldives", "mali", "malta", "moldova", "monaco", "montenegro", "mozambique", "myanmar"
     ]
   ],
   // Name a country starting with S
   143: [
     [
-      "southkorea", "spain", "sweden"
+      "southkorea", "spain"
     ],
     [
-      "southafrica", "switzerland"
+      "saudiarabia", "southafrica", "sweden", "switzerland"
     ],
     [
-      "saudiarabia"
+      "serbia", "singapore", "srilanka", "syria"
     ],
     [
-      "samoa", "serbia", "singapore", "slovakia", "slovenia", "somalia", "srilanka", "sudan", "syria"
+      "senegal", "slovakia", "slovenia", "somalia", "southsudan", "sudan", "suriname"
     ]
   ],
   // Name a Canadian province or territory
@@ -3570,17 +5027,16 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a chemical element with atomic number 1 to 30
   148: [
     [
-      "carbon", "helium", "hydrogen", "iron", "nitrogen", "oxygen"
+      "carbon", "copper", "hydrogen", "iron", "nitrogen", "oxygen", "sodium"
     ],
     [
-      "neon"
+      "aluminium", "calcium", "chlorine", "helium", "lithium", "magnesium", "neon", "potassium", "zinc"
     ],
     [
-      "aluminium", "argon", "calcium", "chlorine", "copper", "fluorine", "lithium", "magnesium", "nickel", "phosphorus",
-      "potassium", "silicon", "sodium", "sulfur", "zinc"
+      "argon", "boron", "chromium", "cobalt", "fluorine", "nickel", "phosphorus", "silicon", "sulfur", "titanium"
     ],
     [
-      "beryllium", "boron", "chromium", "cobalt", "manganese", "titanium", "vanadium"
+      "beryllium", "manganese", "scandium", "vanadium"
     ]
   ],
   // Name a chemical element with a one-letter symbol
@@ -3589,25 +5045,25 @@ const HIGH_SCHOOL_RARITIES = {
       "carbon", "hydrogen", "nitrogen", "oxygen"
     ],
     [
-      "uranium"
+      "iodine", "potassium", "uranium"
     ],
     [
-      "fluorine", "iodine", "phosphorus", "potassium", "sulfur"
+      "boron", "fluorine", "phosphorus", "sulfur"
     ],
     [
-      "boron", "tungsten", "vanadium"
+      "tungsten", "vanadium"
     ]
   ],
   // Name a US state starting with M or N
   150: [
     [
-      "nevada", "newyork"
+      "massachusetts", "michigan", "newjersey", "newyork"
     ],
     [
-      "massachusetts", "michigan", "newjersey", "northcarolina"
+      "minnesota", "missouri", "nevada", "northcarolina"
     ],
     [
-      "maine", "maryland", "minnesota", "mississippi", "missouri", "montana", "nebraska", "newmexico"
+      "maine", "maryland", "mississippi", "montana", "nebraska", "newmexico"
     ],
     [
       "newhampshire", "northdakota"
@@ -3616,53 +5072,54 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a musical instrument that has strings
   151: [
     [
-      "guitar", "piano", "violin"
+      "bassguitar", "guitar", "harp", "piano", "ukulele", "violin"
     ],
     [
+      "banjo", "cello", "doublebass", "mandolin", "viola"
     ],
     [
-      "banjo", "bassguitar", "cello", "doublebass", "harp", "ukulele", "viola"
+      "balalaika", "bouzouki", "dulcimer", "erhu", "guzheng", "harpsichord", "koto", "lute", "lyre", "oud",
+      "pipa", "shamisen", "sitar", "zither"
     ],
     [
-      "autoharp", "balalaika", "dulcimer", "erhu", "guzheng", "harpsichord", "koto", "lute", "lyre", "mandolin",
-      "oud", "shamisen", "sitar", "zither"
+      "autoharp", "charango", "clavichord", "gayageum", "geomungo", "haegeum", "hurdygurdy", "kora", "nyckelharpa", "santoor",
+      "sarod", "veena"
     ]
   ],
   // Name a marsupial
   152: [
     [
-      "kangaroo", "koala", "opossum"
+      "kangaroo", "koala", "opossum", "wallaby", "wombat"
     ],
     [
-      "quokka", "wombat"
+      "bandicoot", "quokka", "sugarglider", "tasmaniandevil"
     ],
     [
-      "bandicoot", "sugarglider", "tasmaniandevil", "wallaby"
+      "bilby", "commonbrushtailpossum", "commonringtailpossum", "numbat", "pademelon", "quoll", "woylie"
     ],
     [
-      "bilby", "commonbrushtailpossum", "commonopossum", "commonringtailpossum", "easterngreykangaroo", "greaterbilby", "numbat", "pademelon", "quoll", "redkangaroo"
+      "antechinus", "commonopossum", "cuscus", "dunnart", "easterngreykangaroo", "feathertailglider", "greaterbilby", "greaterglider", "honeypossum", "kowari",
+      "marsupialmole", "phascogale", "potoroo", "redkangaroo"
     ]
   ],
   // Name a five-letter English word starting with S and ending in E
   153: [
     [
-      "scale", "scare", "scene", "score", "shake", "shame", "shape", "share", "shine", "slice",
-      "slide", "smile", "snake", "space", "stage", "state", "stone", "store", "style"
+      "sauce", "scale", "scare", "scene", "score", "sense", "shade", "shake", "shape", "share",
+      "shine", "since", "skate", "slice", "slide", "slime", "slope", "smile", "smoke", "snake",
+      "snipe", "solve", "space", "spare", "spice", "spite", "spoke", "stage", "state", "stone",
+      "store", "stove", "style", "suede", "suite", "swipe"
     ],
     [
-      "slime", "spice"
+      "seize", "serve", "shame", "shone", "slave", "spine"
     ],
     [
-      "sauce", "scope", "segue", "seize", "sense", "serve", "shade", "shave", "shone", "shore",
-      "shove", "since", "singe", "skate", "slate", "slave", "slope", "smite", "smoke", "smote",
-      "snipe", "snore", "solve", "spade", "spare", "spike", "spine", "spite", "spoke", "stake",
-      "stale", "stare", "stole", "stove", "suave", "suede", "suite", "swipe", "swore"
+      "sable", "sabre", "segue", "shore", "siege", "singe", "smite", "smote", "stake", "stoke"
     ],
     [
-      "sable", "sabre", "salve", "saute", "scape", "scone", "scree", "sedge", "seine", "serge",
-      "shale", "shire", "sidle", "siege", "sieve", "skive", "slake", "snare", "snide", "souse",
-      "spake", "spate", "spire", "spore", "spree", "spume", "stave", "stele", "stile", "stoke",
-      "surge", "swage", "swale", "swede", "swine"
+      "salle", "saute", "scope", "scree", "sedge", "seine", "shave", "shove", "slake", "slate",
+      "spade", "spike", "spire", "spore", "spree", "stale", "stare", "stele", "stile", "stole",
+      "swore"
     ]
   ],
   // Name a six-letter English word starting and ending with the same letter
@@ -3724,32 +5181,20 @@ const HIGH_SCHOOL_RARITIES = {
       "mills", "needs", "press", "proof"
     ],
     [
-      "abuzz", "affix", "afoot", "allot", "alloy", "amass", "annex", "beech", "beefs", "beefy",
-      "beeps", "beers", "beets", "belle", "bless", "bobby", "booby", "booed", "booms", "booth",
-      "booze", "boozy", "brass", "buffs", "bulls", "butts", "calls", "canny", "catty", "cooed",
-      "cools", "crook", "dally", "deeds", "ditto", "dolls", "dooms", "dwell", "eerie", "egged",
-      "emcee", "falls", "fatty", "feeds", "fella", "fills", "flees", "fools", "freed", "freer",
-      "frees", "furry", "fussy", "gamma", "geeks", "geese", "golly", "goody", "gooey", "goofs",
-      "goons", "greed", "greet", "grill", "gully", "heeds", "heels", "hilly", "hoods", "hoofs",
-      "hooks", "hoops", "hoots", "hubby", "jazzy", "jeers", "jetty", "jiffy", "keels", "keeps",
-      "kooky", "leeks", "looms", "loons", "loops", "loopy", "melee", "moody", "moons", "moose",
-      "mossy", "noons", "noose", "oddly", "offal", "oomph", "oozed", "oozes", "palls", "pally",
-      "peeks", "peels", "peeps", "polls", "poofs", "poops", "queer", "reeks", "reels", "roofs",
-      "roots", "seeps", "sells", "sissy", "skeet", "snoot", "sooth", "sooty", "spool", "steed",
-      "swill", "swoop", "taffy", "teens", "teeny", "tells", "terry", "thees", "tills", "trill",
-      "troll", "truss", "tubby", "tutti", "tween", "veers", "wally", "weeds", "weedy", "weeps",
-      "whoop", "wills", "willy", "woody", "woofs", "wools", "woozy", "zooms"
+      "bless", "brass", "calls", "deeds", "dwell", "falls", "fatty", "fills", "fools", "freed",
+      "geese", "greet", "gully", "heels", "hoofs", "keels", "keeps", "leeks", "loons", "loops",
+      "moose", "mossy", "noons", "offal", "palls", "pally", "peeks", "polls", "poofs", "poops",
+      "queer", "reeks", "reels", "roofs", "roots", "seeps", "sissy", "snoot", "sooth", "spool",
+      "swill", "teeny", "tells", "thees", "tills", "troll", "truss", "tubby", "tutti", "tween",
+      "wally", "weedy", "weeps", "wills", "woody", "woofs", "wools"
     ],
     [
-      "abbey", "abbot", "abyss", "adder", "allay", "aloof", "amiss", "annum", "assay", "baggy",
-      "barre", "basso", "boors", "brood", "chaff", "cooks", "crass", "creed", "creek", "creep",
-      "croon", "cuffs", "deems", "dippy", "ditty", "droop", "dross", "ebbed", "ennui", "erred",
-      "fanny", "femme", "foods", "frill", "galls", "gauss", "giddy", "gruff", "gunny", "halls",
-      "harry", "hooch", "idyll", "kills", "knell", "kooks", "leery", "levee", "manna", "masse",
-      "meets", "moods", "motto", "ninny", "peers", "pills", "pools", "puffs", "putty", "quell",
-      "quill", "reeds", "reedy", "repps", "salle", "sally", "scoff", "scoop", "scoot", "seeds",
-      "seedy", "seeks", "seers", "sheen", "sloop", "sneer", "spree", "sully", "tabby", "teems",
-      "wells", "wooed", "wooer", "yells"
+      "abbey", "abyss", "adder", "allay", "aloof", "amiss", "baggy", "barre", "brood", "cooks",
+      "crass", "creed", "creek", "creep", "cuffs", "droop", "ennui", "erred", "femme", "foods",
+      "frill", "giddy", "gruff", "halls", "harry", "kills", "levee", "masse", "meets", "moods",
+      "motto", "ninny", "peers", "pills", "pools", "puffs", "putty", "quell", "quill", "reeds",
+      "repps", "salle", "sally", "scoop", "scoot", "seeds", "seedy", "seeks", "seers", "sloop",
+      "sneer", "spree", "sully", "wells", "wooer", "yells"
     ]
   ],
   // Name a five-letter English word containing exactly three vowels (A E I O U)
@@ -3802,54 +5247,48 @@ const HIGH_SCHOOL_RARITIES = {
   // Name an English word ending in LESS (6 to 9 letters)
   158: [
     [
-      "careless", "clueless", "endless", "fearless", "harmless", "homeless", "hopeless", "useless"
+      "careless", "clueless", "colorless", "endless", "fearless", "flawless", "harmless", "homeless", "hopeless", "jobless",
+      "lifeless", "limitless", "painless", "priceless", "reckless", "restless", "selfless", "timeless", "useless", "wireless"
     ],
     [
-      "flawless", "priceless"
+      "senseless", "unless"
     ],
     [
-      "ageless", "aimless", "armless", "backless", "beardless", "blameless", "bodiless", "boneless", "brainless", "braless",
-      "brandless", "charmless", "cheerless", "childless", "cloudless", "colorless", "cordless", "costless", "countless", "dateless",
-      "dreamless", "dustless", "earless", "edgeless", "eyeless", "faceless", "faithless", "fatless", "faultless", "fireless",
-      "fleshless", "footless", "formless", "gainless", "glassless", "goalless", "guiltless", "gutless", "hairless", "handless",
-      "headless", "heartless", "heedless", "helpless", "hornless", "horseless", "houseless", "jobless", "joyless", "kindless",
-      "kingless", "lawless", "leafless", "lidless", "lifeless", "lightless", "limbless", "limitless", "lossless", "loveless",
-      "luckless", "massless", "mindless", "nameless", "needless", "painless", "pointless", "powerless", "reckless", "restless",
-      "roofless", "ruthless", "seamless", "seedless", "selfless", "senseless", "shameless", "shirtless", "shoeless", "skinless",
-      "sleepless", "smokeless", "soulless", "spineless", "spotless", "stainless", "starless", "stateless", "sunless", "tactless",
-      "thankless", "timeless", "tireless", "toneless", "toothless", "topless", "treeless", "unless", "valueless", "waterless",
-      "windless", "wireless", "witless", "worthless"
+      "armless", "backless", "beardless", "blameless", "bloodless", "bodiless", "boneless", "brainless", "braless", "brandless",
+      "charmless", "cheerless", "costless", "countless", "dateless", "doubtless", "dreamless", "dustless", "earless", "edgeless",
+      "eyeless", "faithless", "fatless", "faultless", "fireless", "fleshless", "footless", "formless", "gainless", "glassless",
+      "goalless", "gutless", "handless", "heedless", "helpless", "hornless", "horseless", "houseless", "joyless", "kindless",
+      "kingless", "leafless", "lidless", "lightless", "limbless", "listless", "lossless", "massless", "powerless", "roofless",
+      "seedless", "shirtless", "shoeless", "sleepless", "starless", "sunless", "toneless", "waterless", "windless", "worthless"
     ],
     [
-      "airless", "artless", "aweless", "baseless", "bloodless", "bootless", "boundless", "brakeless", "briefless", "brimless",
-      "cashless", "causeless", "ceaseless", "chinless", "classless", "crestless", "cureless", "dauntless", "deathless", "doubtless",
-      "ductless", "echoless", "egoless", "errorless", "fadeless", "forceless", "fruitless", "godless", "gormless", "graceless",
-      "guileless", "hapless", "heelless", "humorless", "hurtless", "jawless", "jointless", "keyless", "landless", "legless",
-      "linerless", "listless", "meatless", "merciless", "meritless", "mirthless", "odorless", "paperless", "pathless", "peerless",
-      "penniless", "pitiless", "rootless", "scentless", "scoreless", "shapeless", "shiftless", "sightless", "spaceless", "stemless",
-      "stoneless", "tailless", "tasteless", "tearless", "trackless", "voiceless", "wordless"
+      "aimless", "artless", "aweless", "bootless", "boundless", "brakeless", "briefless", "brimless", "causeless", "ceaseless",
+      "chinless", "cloudless", "crestless", "cureless", "dauntless", "deathless", "ductless", "echoless", "egoless", "errorless",
+      "fadeless", "forceless", "fruitless", "gormless", "graceless", "heartless", "heelless", "hurtless", "jawless", "jointless",
+      "landless", "lawless", "linerless", "luckless", "merciless", "mirthless", "needless", "pathless", "pitiless", "ruthless",
+      "scentless", "shameless", "shapeless", "sightless", "spaceless", "stemless", "stoneless", "tailless", "tearless", "tireless",
+      "toothless", "trackless", "treeless", "valueless"
     ]
   ],
   // Name an English word ending in TION (6 to 8 letters)
   159: [
     [
-      "action", "fiction", "nation", "option", "question", "solution", "station", "vacation"
+      "action", "addition", "auction", "caption", "caution", "creation", "donation", "election", "fiction", "function",
+      "lotion", "motion", "nation", "notion", "option", "portion", "position", "potion", "question", "reaction",
+      "relation", "section", "solution", "station", "tuition", "vacation"
     ],
     [
-      "potion", "tuition"
+      "emotion", "junction", "ligation", "mention", "petition", "taxation"
     ],
     [
-      "abortion", "adaption", "addition", "adoption", "aeration", "ambition", "auction", "aviation", "caption", "caution",
-      "citation", "creation", "curation", "deletion", "devotion", "donation", "duration", "edition", "election", "emotion",
-      "erection", "eruption", "eviction", "faction", "fraction", "friction", "function", "ideation", "ignition", "junction",
-      "location", "lotion", "mention", "motion", "mutation", "notation", "notion", "petition", "portion", "position",
-      "reaction", "relation", "rotation", "section", "taxation", "vexation"
+      "adaption", "adoption", "aeration", "ambition", "curation", "devotion", "duration", "edition", "eruption", "eviction",
+      "exertion", "faction", "fixation", "friction", "ideation", "location", "sanction", "sedition", "suction", "traction",
+      "vexation", "vocation"
     ],
     [
-      "ablation", "ablution", "audition", "bastion", "cation", "cooption", "demotion", "diction", "dilation", "dilution",
-      "ejection", "elation", "equation", "exaction", "exertion", "fixation", "flection", "fruition", "gumption", "gyration",
-      "inaction", "laxation", "libation", "ligation", "locution", "munition", "negation", "novation", "oration", "ovation",
-      "ration", "sanction", "sedation", "sedition", "suction", "traction", "venation", "vocation", "volition", "zonation"
+      "ablution", "abortion", "cation", "cooption", "elation", "equation", "erection", "exaction", "flection", "fraction",
+      "inaction", "laxation", "libation", "locution", "munition", "negation", "novation", "oration", "ration", "rotation",
+      "venation", "volition", "zonation"
     ]
   ],
   // Name an English word that rhymes with LIGHT (not light itself)
@@ -3873,74 +5312,75 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a breed of cat
   161: [
     [
-      "mainecoon", "persian", "siamese"
+      "bengal", "britishshorthair", "mainecoon", "persian", "ragdoll", "siamese"
     ],
     [
-      "bengal", "sphynx"
+      "scottishfold", "sphynx"
     ],
     [
-      "americanshorthair", "britishshorthair", "munchkin", "ragdoll", "russianblue", "savannah", "scottishfold", "siberian"
+      "abyssinian", "americanbobtail", "americanshorthair", "americanwirehair", "balinese", "bombay", "burmese", "exoticshorthair", "himalayan", "lykoi",
+      "munchkin", "norwegianforestcat", "peterbald", "ragamuffin", "russianblue", "savannah", "siberian", "snowshoe", "toyger"
     ],
     [
-      "abyssinian", "americanbobtail", "americancurl", "americanwirehair", "balinese", "birman", "bombay", "burmese", "chartreux", "cornishrex",
-      "devonrex", "egyptianmau", "exoticshorthair", "havanabrown", "himalayan", "japanesebobtail", "korat", "lykoi", "manx", "norwegianforestcat",
-      "ocicat", "orientalshorthair", "peterbald", "ragamuffin", "selkirkrex", "singapura", "snowshoe", "somali", "tonkinese", "toyger",
-      "turkishangora", "turkishvan"
+      "aegean", "americancurl", "australianmist", "bambino", "birman", "brazilianshorthair", "burmilla", "chartreux", "colorpointshorthair", "cornishrex",
+      "devonrex", "donskoy", "dragonli", "dwelf", "egyptianmau", "europeanshorthair", "germanrex", "havanabrown", "highlander", "japanesebobtail",
+      "javanese", "khaomanee", "kurilianbobtail", "manx", "nebelung", "ocicat", "orientallonghair", "orientalshorthair", "pixiebob", "serengeti",
+      "sokoke", "tonkinese", "turkishangora", "turkishvan"
     ]
   ],
   // Name a type of freshwater fish
   162: [
     [
-      "bass", "carp", "catfish", "goldfish", "trout"
+      "bass", "betta", "carp", "catfish", "goldfish", "guppy", "koi", "trout"
     ],
     [
-      "betta", "piranha"
+      "piranha"
     ],
     [
-      "alligatorgar", "blackcrappie", "bluecatfish", "bluegill", "brooktrout", "browntrout", "bulltrout", "channelcatfish", "crappie", "cutthroattrout",
-      "flatheadcatfish", "goldentrout", "guppy", "koi", "largemouthbass", "perch", "pike", "rainbowtrout", "salmon", "smallmouthbass",
-      "sturgeon", "tilapia", "walleye"
+      "alligatorgar", "angelfish", "blackcrappie", "bluecatfish", "bluegill", "brooktrout", "browntrout", "bulltrout", "channelcatfish", "crappie",
+      "cutthroattrout", "discus", "flatheadcatfish", "goldentrout", "largemouthbass", "molly", "neontetra", "oscar", "perch", "pike",
+      "rainbowtrout", "salmon", "smallmouthbass", "sturgeon", "tilapia", "walleye"
     ],
     [
-      "angelfish", "arapaima", "archerfish", "arcticchar", "arowana", "belugasturgeon", "bichir", "blackbullhead", "bowfin", "brownbullhead",
-      "burbot", "chub", "cisco", "dace", "danio", "discus", "dollyvarden", "europeanperch", "floridagar", "freshwaterdrum",
-      "gar", "glasscatfish", "gourami", "grayling", "greensunfish", "loach", "molly", "muskellunge", "neontetra", "oscar",
-      "paddlefish", "plecostomus", "roach", "rudd", "tench"
+      "arapaima", "archerfish", "arcticchar", "arowana", "belugasturgeon", "blackbullhead", "bowfin", "brownbullhead", "chub", "cisco",
+      "danio", "dollyvarden", "europeanperch", "floridagar", "freshwaterdrum", "gar", "glasscatfish", "gourami", "grayling", "greensunfish",
+      "loach", "muskellunge", "plecostomus", "roach", "tench"
     ]
   ],
   // Name a type of mushroom (edible or poisonous)
   163: [
     [
-      "buttonmushroom", "portobello", "shiitake"
+      "buttonmushroom", "enoki", "oystermushroom", "portobello", "shiitake"
     ],
     [
-      "lionsmane", "morel"
+      "flyagaric", "lionsmane", "morel"
     ],
     [
-      "chanterelle", "cremini", "deathcap", "enoki", "flyagaric", "oystermushroom", "porcini"
+      "chanterelle", "chickenofthewoods", "cremini", "deathcap", "kingoystermushroom", "maitake", "porcini", "shaggymane"
     ],
     [
-      "blackmorel", "blueoystermushroom", "caesarsmushroom", "cauliflowermushroom", "chickenofthewoods", "commonpuffball", "destroyingangel", "hedgehogmushroom", "kingoystermushroom", "lobstermushroom",
-      "maitake", "puffball", "reishi", "shaggymane", "shimeji", "turkeytail", "woodear"
+      "blackmorel", "blacktrumpet", "blueoystermushroom", "caesarsmushroom", "commonpuffball", "destroyingangel", "hedgehogmushroom", "matsutake", "puffball", "reishi",
+      "shaggyparasol", "shimeji", "turkeytail", "woodear"
     ]
   ],
   // Name a type of cake
   164: [
     [
-      "birthdaycake", "carrotcake", "cheesecake", "chocolatecake", "vanillacake"
+      "birthdaycake", "carrotcake", "cheesecake", "chocolatecake", "icecreamcake", "lemoncake", "spongecake", "vanillacake"
     ],
     [
-      "icecreamcake", "redvelvetcake"
+      "blackforestcake", "redvelvetcake"
     ],
     [
-      "angelfoodcake", "bananacake", "blackforestcake", "coconutcake", "coffeecake", "fudgecake", "germanchocolatecake", "gooeybuttercake", "hotmilkcake", "japanesecottoncheesecake",
-      "lemoncake", "marblecake", "matcharollcake", "moltenchocolatecake", "mooncake", "poundcake", "spongecake", "strawberryshortcake", "swissroll", "treslechescake",
-      "upsidedowncake"
+      "angelfoodcake", "bananacake", "bundtcake", "coconutcake", "coffeecake", "financier", "fruitcake", "fudgecake", "genoise", "germanchocolatecake",
+      "gooeybuttercake", "hotmilkcake", "japanesecottoncheesecake", "marblecake", "matcharollcake", "moltenchocolatecake", "mooncake", "poundcake", "strawberryshortcake", "swissroll",
+      "treslechescake"
     ],
     [
-      "basbousa", "battenbergcake", "baumkuchen", "bibingka", "bienenstich", "bundtcake", "cassata", "cassavacake", "castella", "chiffoncake",
-      "dacquoise", "financier", "flancake", "fondantfancy", "fruitcake", "genoise", "hummingbirdcake", "kladdkaka", "kransekake", "lamington",
-      "madeiracake", "madeleine", "operacake", "sachertorte", "victoriasponge"
+      "basbousa", "battenbergcake", "bibingka", "bienenstich", "cassata", "cassavacake", "castella", "chiffoncake", "dacquoise", "dundeecake",
+      "fantacake", "figcake", "flancake", "fondantfancy", "frankfurterkranz", "frogcake", "garashcake", "ghevar", "hevvacake", "hummingbirdcake",
+      "kladdkaka", "kransekake", "lamington", "madeiracake", "madeleine", "magiccake", "mikadocake", "mimosacake", "moraviansugarcake", "operacake",
+      "sachertorte", "upsidedowncake", "victoriasponge"
     ]
   ],
   // Name a type of pie
@@ -3963,19 +5403,22 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a dish made with rice
   166: [
     [
-      "friedrice", "ricepudding", "risotto", "sushi"
+      "biryani", "friedrice", "ricepudding", "risotto", "sushi"
     ],
     [
-      "biryani", "paella"
+      "bibimbap", "onigiri", "paella"
     ],
     [
-      "arrozconpollo", "bibimbap", "chickenandrice", "congee", "dirtyrice", "hainanesechickenrice", "hoppinjohn", "jambalaya", "kimbap", "kimchifriedrice",
-      "locomoco", "mangostickyrice", "omurice", "onigiri", "redbeansandrice", "riceandpeas", "ricepilaf", "stuffedpeppers"
+      "arrozconpollo", "chickenandrice", "congee", "dalbhat", "hoppinjohn", "jambalaya", "jollofrice", "kheer", "kimbap", "kimchifriedrice",
+      "kushari", "lemang", "lomaigai", "lontong", "mangostickyrice", "nasigoreng", "nasilemak", "nurungji", "okowa", "pabelloncriollo",
+      "redbeansandrice", "riceandpeas", "ricenoodleroll", "ricepilaf", "stuffedpeppers"
     ],
     [
-      "arancini", "arrozcongandules", "arrozdoce", "dalbhat", "dolma", "gyudon", "jeerarice", "jollofrice", "kabsa", "katsudon",
-      "kedgeree", "khaopad", "kheer", "khichdi", "kiribath", "kushari", "lomaigai", "mandi", "nasigoreng", "nasilemak",
-      "nurungji", "ochazuke", "oyakodon", "pabelloncriollo", "pongal", "ricenoodleroll", "tahdig", "takikomigohan", "thieboudienne"
+      "arancini", "arrozcongandules", "arrozdoce", "danbauk", "diridjondjon", "dirtyrice", "dolma", "espasol", "goto", "gyudon",
+      "hainanesechickenrice", "hainanesecurryrice", "havijpolo", "hsihtamin", "jeerarice", "katsudon", "kedgeree", "khaolam", "khaonapet", "khaopad",
+      "khaophatkaphrao", "khaotommat", "khaotompla", "khaoyam", "kharcho", "khichdi", "kiampong", "kiribath", "kongbap", "kuning",
+      "kutsinta", "lemper", "lepet", "locomoco", "locrio", "loobiapolo", "mujaddara", "ofadarice", "ogokbap", "omurice",
+      "oyakodon", "pakhala", "palitaw", "pastil", "pongal", "ricebath", "rizcasimir", "rizgras", "tahdig", "takikomigohan"
     ]
   ],
   // Name a type of salad
@@ -3991,9 +5434,9 @@ const HIGH_SCHOOL_RARITIES = {
       "rojak", "seaweedsalad", "sevenlayersalad", "shirazisalad", "spinachsalad", "tabbouleh", "tacosalad"
     ],
     [
-      "cookiesalad", "dressedherring", "fattoush", "fiambre", "gadogado", "glorifiedrice", "larb", "nicoisesalad", "oliviersalad", "panzanella",
-      "pasembur", "pecel", "pittsburghsalad", "piyaz", "raheb", "rosolli", "sabichsalad", "saladelyonnaise", "serbiansalad", "shopskasalad",
-      "snowwhitesalad", "somtam", "sunomono"
+      "cookiesalad", "dressedherring", "fattoush", "fiambre", "glorifiedrice", "larb", "nicoisesalad", "oliviersalad", "panzanella", "pasembur",
+      "pecel", "pittsburghsalad", "piyaz", "raheb", "rosolli", "sabichsalad", "serbiansalad", "shopskasalad", "snowwhitesalad", "somtam",
+      "sunomono"
     ]
   ],
   // Name a type of bean or lentil
@@ -4009,7 +5452,7 @@ const HIGH_SCHOOL_RARITIES = {
       "yellowlentil"
     ],
     [
-      "adzukibean", "blacklentil", "borlottibean", "hyacinthbean", "lupinbean", "marrowfatpea", "teparybean", "uridbean", "wingedbean"
+      "adzukibean", "blacklentil", "borlottibean", "hyacinthbean", "lupinbean", "teparybean", "uridbean"
     ]
   ],
   // Name a household appliance
@@ -4026,7 +5469,7 @@ const HIGH_SCHOOL_RARITIES = {
       "slowcooker", "spaceheater", "standmixer", "waterheater"
     ],
     [
-      "electricfonduepot", "electricgriddle", "fooddehydrator", "garmentsteamer", "icecreammaker", "sousvidecooker", "steamcleaner", "vacuumsealer", "yogurtmaker"
+      "electricgriddle", "fooddehydrator", "garmentsteamer", "icecreammaker", "steamcleaner", "vacuumsealer", "yogurtmaker"
     ]
   ],
   // Name an office or school supply
@@ -4098,35 +5541,38 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a kind of rock
   174: [
     [
-      "granite", "limestone", "marble", "sandstone"
+      "granite", "limestone", "marble", "sandstone", "slate"
     ],
     [
-      "obsidian", "pumice"
+      "basalt", "obsidian", "pumice"
     ],
     [
-      "basalt", "chalk", "coal", "conglomerate", "flint", "gneiss", "quartzite", "schist", "shale", "slate"
+      "chalk", "coal", "conglomerate", "flint", "shale"
     ],
     [
-      "andesite", "arkose", "breccia", "chert", "claystone", "coquina", "diatomite", "diorite", "dolostone", "gabbro",
-      "granodiorite", "kimberlite", "lignite", "mudstone", "pegmatite", "peridotite", "phyllite", "rhyolite", "scoria", "serpentinite",
+      "andesite", "argillite", "bandedironformation", "breccia", "calcarenite", "carbonatite", "charnockite", "chert", "claystone", "coquina",
+      "dacite", "diatomite", "diorite", "dolostone", "gabbro", "gneiss", "granodiorite", "greywacke", "gritstone", "ironstone",
+      "lamprophyre", "lignite", "monzonite", "mudstone", "norite", "pegmatite", "quartzite", "rhyolite", "schist", "scoria",
       "siltstone", "travertine", "tuff"
     ]
   ],
   // Name a percussion instrument
   175: [
     [
-      "drum"
+      "cymbal", "drum", "tambourine", "xylophone"
     ],
     [
-      "triangle"
+      "cowbell", "gong", "triangle"
     ],
     [
-      "bassdrum", "chime", "cowbell", "cymbal", "gong", "handbells", "maracas", "shaker", "snaredrum", "xylophone"
+      "bassdrum", "bongo", "carillon", "castanets", "celesta", "chime", "chimebar", "chinacymbal", "clapper", "clapstick",
+      "claves", "conga", "crashcymbal", "djembe", "handbells", "maracas", "marimba", "shaker", "snaredrum", "steelpan",
+      "talkingdrum", "timpani", "vibraphone", "woodblock"
     ],
     [
-      "agogo", "berimbau", "bodhran", "bongo", "cabasa", "cajon", "carillon", "castanets", "celesta", "chimebar",
-      "chinacymbal", "clapper", "clapstick", "claves", "conga", "crashcymbal", "darbuka", "djembe", "guiro", "marimba",
-      "steelpan", "tabla", "talkingdrum", "tambourine", "timpani", "tubularbells", "vibraphone", "woodblock"
+      "agogo", "bodhran", "cabasa", "cajon", "calung", "candombedrums", "caxixi", "chenda", "chimta", "cocktaildrum",
+      "crotale", "crystallophone", "dabakan", "daf", "damaru", "darbuka", "davul", "guiro", "logdrum", "tabla",
+      "tubularbells"
     ]
   ],
   // Name a video game console or handheld
@@ -4143,24 +5589,25 @@ const HIGH_SCHOOL_RARITIES = {
       "supernintendo", "xboxseriess"
     ],
     [
-      "3do", "atarihomepong", "atarijaguar", "atarilynx", "colecotelstar", "colecovision", "fairchildchannelf", "intellivision", "magnavoxodyssey2", "neogeo",
-      "ngage", "nintendocolortvgame", "philipscdi", "playdate", "turbografx16"
+      "atarihomepong", "atarijaguar", "atarilynx", "colecotelstar", "colecovision", "fairchildchannelf", "intellivision", "magnavoxodyssey2", "neogeo", "ngage",
+      "nintendocolortvgame", "playdate", "turbografx16"
     ]
   ],
   // Name a sport played with a ball
   177: [
     [
-      "americanfootball", "baseball", "basketball", "dodgeball", "golf", "kickball", "soccer", "tennis", "volleyball"
+      "americanfootball", "baseball", "basketball", "bowling", "cricket", "dodgeball", "golf", "rugby", "soccer", "softball",
+      "tabletennis", "tennis", "volleyball"
     ],
     [
-      "cricket", "pickleball"
+      "croquet", "pickleball", "waterpolo"
     ],
     [
-      "beachvolleyball", "bowling", "lacrosse", "pool", "rugby", "snooker", "softball", "tabletennis"
+      "australianrulesfootball", "beachvolleyball", "bocce", "fieldhockey", "futsal", "gaelicfootball", "handball", "hurling", "kickball", "lacrosse",
+      "netball", "petanque", "polo", "pool", "racquetball", "snooker", "squash"
     ],
     [
-      "australianrulesfootball", "bocce", "croquet", "fieldhockey", "futsal", "gaelicfootball", "handball", "netball", "polo", "racquetball",
-      "rounders", "squash", "waterpolo"
+      "bandy", "camogie", "floorball", "goalball", "rounders", "sepaktakraw"
     ]
   ],
   // Name an MLB team (2025 season)
@@ -4176,7 +5623,6 @@ const HIGH_SCHOOL_RARITIES = {
       "milwaukeebrewers", "minnesotatwins", "philadelphiaphillies", "pittsburghpirates", "sandiegopadres", "seattlemariners", "stlouiscardinals", "texasrangers", "torontobluejays"
     ],
     [
-      "tampabayrays", "washingtonnationals"
     ]
   ],
   // Name an NHL team (2025–26 season)
@@ -4192,55 +5638,55 @@ const HIGH_SCHOOL_RARITIES = {
       "philadelphiaflyers", "sanjosesharks", "stlouisblues", "tampabaylightning", "utahmammoth", "vancouvercanucks", "washingtoncapitals"
     ],
     [
-      "buffalosabres", "columbusbluejackets", "nashvillepredators", "ottawasenators", "winnipegjets"
+      "buffalosabres", "nashvillepredators", "ottawasenators", "winnipegjets"
     ]
   ],
   // Name a soccer club
   180: [
     [
-      "arsenal", "barcelona", "chelsea", "liverpool", "manchestercity", "manchesterunited", "realmadrid"
+      "arsenal", "barcelona", "bayernmunich", "chelsea", "juventus", "liverpool", "manchestercity", "manchesterunited", "parissaintgermain", "realmadrid"
     ],
     [
-      "intermiami", "parissaintgermain"
+      "ajax", "celtic", "intermiami"
     ],
     [
-      "acmilan", "ajax", "alittihad", "alnassr", "astonvilla", "atleticomadrid", "bayernmunich", "benfica", "borussiadortmund", "celtic",
-      "cfmontreal", "charlottefc", "chicagofire", "chivas", "columbuscrew", "dcunited", "everton", "fccincinnati", "fcdallas", "houstondynamo",
-      "intermilan", "juventus", "lagalaxy", "minnesotaunited", "monterrey", "napoli", "nashvillesc", "newcastleunited", "newenglandrevolution", "orlandocity",
-      "philadelphiaunion", "porto", "rangers", "realsaltlake", "roma", "sandiegofc", "sanjoseearthquakes", "sevilla", "sportingkansascity", "stlouiscitysc",
-      "tigresuanl", "torontofc", "tottenhamhotspur", "vancouverwhitecaps"
+      "acmilan", "alhilal", "alittihad", "alnassr", "astonvilla", "atleticomadrid", "benfica", "bocajuniors", "borussiadortmund", "cfmontreal",
+      "charlottefc", "chicagofire", "clubamerica", "columbuscrew", "dcunited", "everton", "fccincinnati", "fcdallas", "flamengo", "galatasaray",
+      "houstondynamo", "intermilan", "lagalaxy", "lyon", "marseille", "minnesotaunited", "monaco", "napoli", "nashvillesc", "newcastleunited",
+      "newenglandrevolution", "orlandocity", "philadelphiaunion", "porto", "rangers", "realsaltlake", "riverplate", "roma", "sandiegofc", "sanjoseearthquakes",
+      "santos", "sevilla", "sportingcp", "sportingkansascity", "stlouiscitysc", "torontofc", "tottenhamhotspur", "valencia", "vancouverwhitecaps"
     ],
     [
-      "alahly", "alduhail", "alhilal", "alsadd", "anderlecht", "atalanta", "atlantaunited", "atleticomineiro", "atleticonacional", "augsburg",
-      "austinfc", "auxerre", "bayerleverkusen", "besiktas", "bocajuniors", "bologna", "borussiamonchengladbach", "botafogo", "bournemouth", "brentford",
-      "burnley", "celtavigo", "clubamerica", "colocolo", "coloradorapids", "corinthians", "cruzeiro", "crystalpalace", "dinamozagreb", "eintrachtfrankfurt",
-      "espanyol", "fenerbahce", "feyenoord", "fiorentina", "flamengo", "fluminense", "freiburg", "fulham", "galatasaray", "genoa",
-      "getafe", "girona", "granada", "gremio", "hellasverona", "hoffenheim", "internacional", "ipswichtown", "lazio", "leicestercity",
-      "lens", "lille", "lutontown", "lyon", "mainz05", "mallorca", "marseille", "monaco", "newyorkcityfc", "newyorkredbulls",
-      "nice", "nottinghamforest", "olympiacos", "osasuna", "palmeiras", "parma", "portlandtimbers", "psveindhoven", "rbleipzig", "realbetis",
-      "realsociedad", "rennes", "riverplate", "sampdoria", "santos", "sassuolo", "schalke04", "seattlesounders", "shakhtardonetsk", "sheffieldunited",
-      "southampton", "sportingcp", "sunderland", "torino", "udinese", "unionberlin", "valencia", "vascodagama", "villarreal", "watford",
-      "werderbremen", "westhamunited", "wolfsburg", "wolverhamptonwanderers"
+      "alahly", "alduhail", "alsadd", "anderlecht", "atalanta", "atlantaunited", "atleticomineiro", "atleticonacional", "augsburg", "austinfc",
+      "auxerre", "bayerleverkusen", "besiktas", "bologna", "borussiamonchengladbach", "botafogo", "bournemouth", "brentford", "burnley", "celtavigo",
+      "chivas", "colocolo", "coloradorapids", "corinthians", "cruzeiro", "crystalpalace", "dinamozagreb", "eintrachtfrankfurt", "espanyol", "fenerbahce",
+      "feyenoord", "fiorentina", "fluminense", "freiburg", "fulham", "genoa", "getafe", "girona", "granada", "gremio",
+      "hellasverona", "hoffenheim", "internacional", "ipswichtown", "lazio", "leicestercity", "lens", "lille", "lutontown", "mainz05",
+      "mallorca", "monterrey", "newyorkcityfc", "newyorkredbulls", "nice", "nottinghamforest", "olympiacos", "osasuna", "palmeiras", "parma",
+      "portlandtimbers", "psveindhoven", "rbleipzig", "realbetis", "realsociedad", "rennes", "sampdoria", "sassuolo", "schalke04", "seattlesounders",
+      "shakhtardonetsk", "sheffieldunited", "southampton", "sunderland", "tigresuanl", "torino", "udinese", "unionberlin", "vascodagama", "villarreal",
+      "watford", "werderbremen", "westhamunited", "wolfsburg", "wolverhamptonwanderers"
     ]
   ],
   // Name a type of boat or ship
   181: [
     [
-      "canoe", "cruiseship", "ferry", "kayak", "sailboat", "speedboat", "submarine", "yacht"
+      "canoe", "cruiseship", "ferry", "fishingboat", "kayak", "raft", "rowboat", "sailboat", "speedboat", "submarine",
+      "yacht"
     ],
     [
-      "aircraftcarrier", "hovercraft"
+      "aircraftcarrier", "gondola", "hovercraft"
     ],
     [
-      "barge", "battleship", "cargoship", "catamaran", "containership", "destroyer", "dinghy", "fishingboat", "gondola", "houseboat",
-      "hydroplane", "icebreaker", "jetski", "longboat", "longship", "oiltanker", "paddleboat", "pontoonboat", "raft", "rowboat",
-      "tugboat"
+      "airboat", "barge", "battleship", "brig", "cabincruiser", "cargoship", "catamaran", "containership", "destroyer", "dinghy",
+      "dragonboat", "fireboat", "galleon", "galley", "houseboat", "icebreaker", "inflatableboat", "jetboat", "jetski", "landingcraft",
+      "lifeboat", "longship", "narrowboat", "oiltanker", "paddleboat", "paddlesteamer", "patrolboat", "pontoonboat", "riverboat", "tugboat"
     ],
     [
-      "airboat", "brig", "brigantine", "cabincruiser", "caravel", "cog", "corvette", "cutter", "dhow", "dory",
-      "dragonboat", "driftboat", "felucca", "fireboat", "frigate", "galleon", "galley", "hydrofoil", "inflatableboat", "jetboat",
-      "junk", "landingcraft", "lifeboat", "narrowboat", "outriggercanoe", "paddlesteamer", "patrolboat", "pram", "punt", "reedboat",
-      "rigidhulledinflatableboat", "riverboat", "rollonrolloffship", "sampan", "schooner", "scow", "sloop", "trimaran", "yawl"
+      "adirondackguideboat", "bowrider", "caravel", "cog", "coracle", "corvette", "currach", "cutter", "dhoni", "dory",
+      "driftboat", "durhamboat", "expresscruiser", "faering", "felucca", "frigate", "greatlakesfreighter", "hydrofoil", "hydroplane", "johnboat",
+      "junk", "lngcarrier", "longboat", "longtailboat", "lugger", "outriggercanoe", "pram", "proa", "punt", "reedboat",
+      "rigidhulledinflatableboat", "rollonrolloffship", "runabout", "sampan", "schooner", "scow", "shikara", "sloop", "trimaran"
     ]
   ],
   // Name a type of craft or art technique
@@ -4279,21 +5725,21 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a type of puzzle
   184: [
     [
-      "crossword", "jigsawpuzzle", "maze", "riddle", "sudoku", "wordsearch"
+      "crossword", "jigsawpuzzle", "maze", "riddle", "spotthedifference", "sudoku", "wordsearch"
     ],
     [
-      "crypticcrossword", "rubikscube"
+      "crypticcrossword", "rubikscube", "tangram"
     ],
     [
-      "anagram", "brainteaser", "chesspuzzle", "cryptogram", "kenken", "logicpuzzle", "magicsquare", "mahjongsolitaire", "matchstickpuzzle", "mechanicalpuzzle",
-      "nonogram", "pegsolitaire", "rebus", "rushhour", "slidingpuzzle", "spotthedifference", "tangram", "towerofhanoi", "wordladder", "wordle"
+      "acrostic", "anagram", "brainteaser", "chesspuzzle", "cryptogram", "logicpuzzle", "magicsquare", "mahjongsolitaire", "matchstickpuzzle", "mechanicalpuzzle",
+      "pegsolitaire", "rebus", "rushhour", "slidingpuzzle", "towerofhanoi", "wordladder", "wordle"
     ],
     [
-      "acrostic", "akari", "arrowsudoku", "battleshipspuzzle", "bogglepuzzle", "codeword", "crossnumber", "cryptarithm", "diagonalsudoku", "einsteinspuzzle",
-      "einsteinsriddle", "fillomino", "fourfours", "foxgooseandbagofbeanspuzzle", "hashiwokakero", "hitori", "jigsawsudoku", "kakuro", "killersudoku", "knightsandknaves",
-      "knightstour", "knotpuzzle", "latinsquare", "logicgridpuzzle", "mastermind", "megaminx", "mirrorcube", "ninedotspuzzle", "nurikabe", "octordle",
-      "pentomino", "puzzlebox", "pyraminx", "quordle", "rivercrossingpuzzle", "rubiksclock", "rubiksmagic", "samuraisudoku", "shikaku", "skewb",
-      "skyscrapers", "slitherlink", "snakecube", "sokoban", "somacube", "wirepuzzle"
+      "arrowsudoku", "battleshipspuzzle", "bogglepuzzle", "burrpuzzle", "codeword", "crossnumber", "cryptarithm", "diagonalsudoku", "disentanglementpuzzle", "edgematchingpuzzle",
+      "eightqueenspuzzle", "einsteinspuzzle", "einsteinsriddle", "fourfours", "foxgooseandbagofbeanspuzzle", "jigsawsudoku", "kakuro", "kenken", "killersudoku", "knightsandknaves",
+      "knightstour", "knotpuzzle", "latinsquare", "lockpuzzle", "logicgridpuzzle", "mastermind", "megaminx", "mirrorcube", "ninedotspuzzle", "nonogram",
+      "octordle", "pentomino", "puzzlebox", "pyraminx", "quordle", "rivercrossingpuzzle", "rubiksclock", "rubiksmagic", "samuraisudoku", "skewb",
+      "skyscrapers", "snakecube", "sokoban", "somacube", "tilingpuzzle", "tpuzzle", "verbalarithmetic", "wirepuzzle"
     ]
   ],
   // Name a kind of shark
@@ -4302,30 +5748,33 @@ const HIGH_SCHOOL_RARITIES = {
       "bullshark", "greatwhiteshark", "hammerheadshark", "tigershark"
     ],
     [
-      "goblinshark", "whaleshark"
+      "goblinshark", "makoshark", "whaleshark"
     ],
     [
-      "baskingshark", "blacktipshark", "blueshark", "greenlandshark", "lemonshark", "makoshark", "nurseshark", "threshershark"
+      "baskingshark", "blacktipshark", "blueshark", "crocodileshark", "greenlandshark", "lemonshark", "leopardshark", "nurseshark", "oceanicwhitetipshark", "pacificnurseshark",
+      "porbeagleshark", "salmonshark", "sandtigershark", "threshershark", "whitetipreefshark"
     ],
     [
-      "angelshark", "bonnetheadshark", "cookiecuttershark", "crocodileshark", "duskyshark", "epauletteshark", "frilledshark", "galapagosshark", "hornshark", "leopardshark",
-      "megamouthshark", "oceanicwhitetipshark", "porbeagleshark", "portjacksonshark", "pygmyshark", "salmonshark", "sandtigershark", "silkyshark", "spinydogfish", "whitetipreefshark",
-      "wobbegong", "zebrashark"
+      "angelshark", "arabiancarpetshark", "atlanticsharpnoseshark", "australiansharpnoseshark", "australianweaselshark", "bigeyesandtiger", "bigeyethreshershark", "blindshark", "bluegreycarpetshark", "bonnetheadshark",
+      "borneobroadfinshark", "braziliansharpnoseshark", "broadfinshark", "burmesebambooshark", "caribbeansharpnoseshark", "cookiecuttershark", "daggernoseshark", "duskyshark", "frilledshark", "galapagosbullheadshark",
+      "galapagosshark", "greybambooshark", "greysharpnoseshark", "hasseltsbambooshark", "hooktoothshark", "megamouthshark", "mexicanhornshark", "milkshark", "omanbullheadshark", "pacificsharpnoseshark",
+      "pacificspadenoseshark", "pelagicthreshershark", "portjacksonshark", "shorttailnurseshark", "sicklefinlemonshark", "silkyshark", "slenderbambooshark", "sliteyeshark", "smalltoothsandtiger", "spadenoseshark",
+      "speartoothshark", "spinydogfish", "tawnynurseshark", "whitenoseshark", "whitespottedbullheadshark", "wobbegong", "zebrabullheadshark", "zebrashark"
     ]
   ],
   // Name a fruit with a fuzzy, hairy or prickly outer skin
   186: [
     [
-      "peach", "pineapple"
+      "durian", "jackfruit", "kiwi", "peach", "pineapple", "rambutan"
     ],
     [
-      "durian"
+      "pricklypear"
     ],
     [
-      "apricot", "coconut", "kiwi"
+      "apricot", "breadfruit", "cherimoya", "coconut", "lychee", "soursop"
     ],
     [
-      "breadfruit", "jackfruit", "lychee", "pricklypear", "rambutan", "reddurian", "soursop", "spinygourd"
+      "kiwano", "marang", "pulasan", "reddurian", "rollinia", "salak", "spinygourd", "velvetapple", "yellowdragonfruit"
     ]
   ],
   // Name a profession where drawing is a regular part of the work
@@ -4355,13 +5804,13 @@ const HIGH_SCHOOL_RARITIES = {
       "duchy", "principality"
     ],
     [
-      "borough", "canton", "colony", "commune", "constituency", "department", "federaldistrict", "federalstate", "kingdom", "municipality",
-      "overseasterritory", "parish", "prefecture", "region", "republic", "shire", "subdistrict", "town", "township", "village",
-      "ward"
+      "borough", "canton", "commune", "department", "federaldistrict", "kingdom", "municipality", "parish", "prefecture", "region",
+      "republic", "town", "township", "village", "ward"
     ],
     [
-      "arrondissement", "autonomousprovince", "autonomousregion", "barony", "circuit", "civilparish", "dependency", "emirate", "governorate", "metropolitandistrict",
-      "oblast", "okrug", "protectorate", "regency", "ruraldistrict", "subprefecture", "sultanate", "viceroyalty"
+      "autonomousprovince", "autonomousregion", "bailiwick", "barony", "circuit", "civilparish", "colony", "constituency", "dependency", "emirate",
+      "federalstate", "governorate", "hundred", "krai", "metropolitandistrict", "oblast", "overseasterritory", "protectorate", "raion", "regency",
+      "ruraldistrict", "shire", "subdistrict", "subprefecture", "sultanate", "viceroyalty"
     ]
   ],
   // Name something a sports scoreboard can display
@@ -4404,147 +5853,151 @@ const HIGH_SCHOOL_RARITIES = {
   // Name a brand founded in Japan that sells products internationally
   191: [
     [
-      "canon", "honda", "nintendo", "nissan", "panasonic", "sony", "toyota", "yamaha"
+      "canon", "honda", "nintendo", "nissan", "panasonic", "sega", "sony", "toyota", "uniqlo", "yamaha"
     ],
     [
-      "sega", "uniqlo"
+      "mitsubishi", "suzuki"
     ],
     [
-      "acura", "asics", "audiotechnica", "bandai", "casio", "epson", "fujifilm", "glico", "hitachi", "ibanez",
-      "infiniti", "isuzu", "kawasaki", "kewpie", "lexus", "makita", "mazda", "meiji", "mitsubishi", "mizuno",
-      "muji", "nikon", "pearl", "pentel", "pilot", "roland", "ryobi", "sanrio", "seiko", "sharp",
-      "shimano", "subaru", "suzuki", "tiger", "tombow", "toshiba", "zojirushi"
+      "acura", "asics", "bandai", "bridgestone", "calbee", "casio", "daihatsu", "daikin", "denso", "epson",
+      "fujifilm", "hino", "hitachi", "infiniti", "isuzu", "kawasaki", "kikkoman", "komatsu", "kubota", "lexus",
+      "mazda", "mizuno", "muji", "nikon", "nissin", "pocky", "sanrio", "seiko", "sharp", "shiseido",
+      "subaru", "tamiya", "toshiba", "yakult", "yokohama"
     ],
     [
-      "ajinomoto", "bridgestone", "calbee", "daihatsu", "daikin", "daiwa", "denso", "dhc", "fujiya", "hario",
-      "hikoki", "hino", "kalita", "kikkoman", "kinto", "komatsu", "korg", "kose", "kubota", "kuretake",
-      "maxell", "midori", "mizkan", "montbell", "morinaga", "nissin", "olympus", "onitsukatiger", "onkyo", "pentax",
-      "pioneer", "platinumpen", "pocky", "ricoh", "sailor", "sbfoods", "shiseido", "sigma", "snowpeak", "tama",
-      "tamiya", "tamron", "tokai", "tokina", "toyotires", "wacoal", "yakult", "yokohama"
+      "ajinomoto", "audiotechnica", "daiwa", "dhc", "glico", "hikoki", "ibanez", "kewpie", "korg", "kose",
+      "makita", "maxell", "meiji", "mizkan", "montbell", "morinaga", "nitto", "olympus", "onitsukatiger", "onkyo",
+      "pearl", "pentax", "pentel", "pilot", "pioneer", "ricoh", "roland", "ryobi", "sailor", "sbfoods",
+      "shimano", "sigma", "snowpeak", "tama", "tamron", "tiger", "tokai", "tokina", "tombow", "toyotires",
+      "wacoal", "zojirushi"
     ]
   ],
   // Name a wild member of the cat or dog family (no domestic breeds)
   192: [
     [
-      "cheetah", "coyote", "fox", "jaguar", "leopard", "lion", "tiger", "wolf"
+      "cheetah", "coyote", "fox", "jaguar", "leopard", "lion", "snowleopard", "tiger", "wolf"
     ],
     [
-      "fennecfox", "snowleopard"
+      "caracal", "fennecfox"
     ],
     [
-      "africanwilddog", "arcticfox", "bobcat", "canadalynx", "cloudedleopard", "dingo", "eurasianlynx", "grayfox", "jackal", "leopardcat",
-      "ocelot", "puma", "redfox", "redwolf", "serval", "wildcat"
+      "africanwilddog", "arcticfox", "blackfootedcat", "bobcat", "cloudedleopard", "dhole", "dingo", "eurasianlynx", "grayfox", "jackal",
+      "manedwolf", "ocelot", "pallascat", "puma", "raccoondog", "redfox", "sandcat", "serval"
     ],
     [
-      "africangoldenwolf", "africanwildcat", "andeanmountaincat", "batearedfox", "bengalfox", "blackbackedjackal", "blackfootedcat", "bushdog", "caracal", "corsacfox",
-      "crabeatingfox", "dhole", "ethiopianwolf", "fishingcat", "goldenjackal", "hoaryfox", "iberianlynx", "islandfox", "jaguarundi", "japaneseraccoondog",
-      "junglecat", "kitfox", "manedwolf", "margay", "pallascat", "raccoondog", "rustyspottedcat", "sandcat", "sidestripedjackal", "sundacloudedleopard",
-      "swiftfox", "tibetanfox"
+      "africangoldencat", "africangoldenwolf", "africanwildcat", "andeanmountaincat", "asiangoldencat", "batearedfox", "baycat", "bengalfox", "blackbackedjackal", "bushdog",
+      "canadalynx", "capefox", "corsacfox", "ethiopianwolf", "fishingcat", "flatheadedcat", "geoffroycat", "goldenjackal", "iberianlynx", "jaguarundi",
+      "japaneseraccoondog", "junglecat", "kitfox", "kodkod", "leopardcat", "marbledcat", "margay", "palefox", "pampascat", "redwolf",
+      "rustyspottedcat", "sidestripedjackal", "swiftfox", "tibetanfox", "wildcat"
     ]
   ],
   // Name an animal with webbed feet or webbed toes
   193: [
     [
-      "duck", "frog", "goose", "penguin", "swan"
+      "beaver", "duck", "frog", "goose", "otter", "penguin", "platypus", "swan"
     ],
     [
-      "capybara", "platypus"
+      "capybara", "hippopotamus"
     ],
     [
-      "albatross", "alligator", "beaver", "cormorant", "crocodile", "flamingo", "freshwaterturtle", "giantotter", "hippopotamus", "loon",
-      "mallard", "otter", "pelican", "polarbear", "puffin", "seagull", "woodduck"
+      "africanclawedfrog", "albatross", "alligator", "americanblackduck", "americanwigeon", "bullfrog", "canadagoose", "commoneider", "commonmerganser", "cormorant",
+      "crocodile", "flamingo", "freshwaterturtle", "loon", "mallard", "mink", "muscovyduck", "muskrat", "muskturtle", "muteswan",
+      "nutria", "paintedturtle", "pelican", "polarbear", "puffin", "redearedslider", "riverotter", "seagull", "seaotter", "snappingturtle",
+      "snowgoose", "wateropossum", "woodduck"
     ],
     [
-      "africanclawedfrog", "americanblackduck", "americanwigeon", "anhinga", "avocet", "bluewingedteal", "booby", "bufflehead", "bullfrog", "canadagoose",
-      "canvasback", "cinnamonteal", "commoneider", "commonmerganser", "eider", "fishingcat", "flyingfrog", "frigatebird", "fulmar", "gannet",
-      "greylaggoose", "marineotter", "merganser", "mink", "muscovyduck", "muskrat", "muskturtle", "muteswan", "nutria", "paintedturtle",
-      "petrel", "redearedslider", "riverotter", "scoter", "seaotter", "shearwater", "skimmer", "skua", "snappingturtle", "snowgoose",
-      "stormpetrel", "tern", "trumpeterswan", "wateropossum"
+      "anhinga", "avocet", "barnaclegoose", "blackscoter", "bluewingedteal", "booby", "brant", "bufflehead", "cacklinggoose", "canvasback",
+      "cinnamonteal", "combduck", "commongoldeneye", "commonpochard", "commonscoter", "commonshelduck", "egyptiangoose", "eider", "emperorgoose", "eurasiandotterel",
+      "eurasianwigeon", "falcatedduck", "fishingcat", "flatheadedcat", "flyingfrog", "frigatebird", "fulmar", "fulvouswhistlingduck", "gannet", "greaterwhitefrontedgoose",
+      "greateryellowlegs", "greylaggoose", "jaeger", "magpiegoose", "merganser", "mexicanduck", "mottledduck", "northernpintail", "northernshoveler", "petrel",
+      "pinkfootedgoose", "redbreastedmerganser", "redhead", "ringneckedduck", "rosssgoose", "ruddyduck", "ruddyshelduck", "scoter", "screamer", "semipalmatedsandpiper",
+      "shearwater", "skimmer", "skua", "smew", "stiltsandpiper", "stormpetrel", "tern", "tropicbird", "trumpeterswan", "uplandsandpiper",
+      "webbedfootedgecko", "willet"
     ]
   ],
   // Name a company or studio that develops or publishes video games
   194: [
     [
-      "activision", "electronicarts", "epicgames", "nintendo", "rockstargames", "sonyinteractiveentertainment", "ubisoft", "valve", "xboxgamestudios"
+      "activision", "electronicarts", "epicgames", "nintendo", "rockstargames", "sega", "sonyinteractiveentertainment", "ubisoft", "valve", "xboxgamestudios"
     ],
     [
       "fromsoftware", "mojang"
     ],
     [
-      "2kgames", "343industries", "amazongames", "arkanestudios", "bandainamco", "bethesdagamestudios", "blizzardentertainment", "bungie", "capcom", "cdprojektred",
-      "codemasters", "coffeestainstudios", "concernedape", "creativeassembly", "criteriongames", "deepsilver", "doublefine", "firaxisgames", "frontierdevelopments", "gamefreak",
-      "gearboxsoftware", "ghostshipgames", "hellogames", "insomniacgames", "intelligentsystems", "king", "konami", "krafton", "larianstudios", "machinegames",
-      "maxis", "mediatonic", "mihoyo", "naughtydog", "obsidianentertainment", "playgroundgames", "quanticdream", "rare", "relogic", "remedyentertainment",
-      "retrostudios", "riotgames", "robloxcorporation", "saberinteractive", "scopely", "sega", "squareenix", "supercell", "supergiantgames", "taketwointeractive",
-      "teamcherry", "telltalegames", "thqnordic", "turn10studios"
+      "11bitstudios", "2kgames", "3drealms", "acclaimentertainment", "amazongames", "atlus", "bandainamco", "bethesdagamestudios", "bigfishgames", "bilibili",
+      "bioware", "blizzardentertainment", "blooberteam", "bohemiainteractive", "bungie", "capcom", "cdprojektred", "devolverdigital", "embracergroup", "gamefreak",
+      "gameloft", "hallaboratory", "idsoftware", "insomniacgames", "iointeractive", "king", "koeitecmo", "konami", "krafton", "larianstudios",
+      "maxis", "mihoyo", "monolithsoft", "naughtydog", "ncsoft", "neteasegames", "netmarble", "nexon", "obsidianentertainment", "platinumgames",
+      "rare", "remedyentertainment", "respawnentertainment", "retrostudios", "riotgames", "robloxcorporation", "scopely", "snk", "squareenix", "supercell",
+      "taketwointeractive", "team17", "telltalegames", "tencentgames"
     ],
     [
-      "11bitstudios", "3drealms", "annapurnainteractive", "arcsystemworks", "atlus", "bigfishgames", "bilibili", "bioware", "blooberteam", "bohemiainteractive",
-      "bullfrogproductions", "devolverdigital", "digitaleclipse", "dontnodentertainment", "embracergroup", "falcom", "focusentertainment", "gameloft", "hallaboratory", "idsoftware",
-      "infinityward", "infocom", "inticreates", "iointeractive", "kleientertainment", "koeitecmo", "level5", "lookingglassstudios", "marvelous", "microprose",
-      "monolithsoft", "moonstudios", "nacon", "ncsoft", "neteasegames", "netmarble", "nexon", "nightdivestudios", "paradoxinteractive", "perfectworld",
-      "platinumgames", "playtika", "psygnosis", "rebelliondevelopments", "respawnentertainment", "sierraonline", "sledgehammergames", "snk", "spikechunsoft", "sunsoft",
-      "taito", "tangogameworks", "team17", "tencentgames", "thecoalition", "treyarch", "vanillaware", "wayforward", "westwoodstudios"
+      "1upstudio", "2kczech", "343industries", "accesssoftware", "aceteam", "acquire", "adhocstudio", "alphadream", "ankama", "annapurnainteractive",
+      "arkanestudios", "bigantstudios", "bluebyte", "blumhousegames", "broderbund", "cinemaware", "codemasters", "coffeestainstudios", "coleco", "commodore",
+      "compile", "concernedape", "coredesign", "creativeassembly", "criteriongames", "deepsilver", "dontnodentertainment", "doublefine", "eidosinteractive", "falcom",
+      "firaxisgames", "fireflystudios", "firesprite", "focusentertainment", "frontierdevelopments", "gamearts", "gamehouse", "gearboxsoftware", "genki", "ghostshipgames",
+      "goodgamestudios", "grasshoppermanufacture", "gunghoonlineentertainment", "gust", "hangar13", "hellogames", "ideafactory", "infinityward", "intelligentsystems", "kleientertainment",
+      "level5", "machinegames", "marvelous", "maximumgames", "mediatonic", "moonstudios", "nacon", "netdragon", "paradoxinteractive", "perfectworld",
+      "playgroundgames", "playtika", "quanticdream", "rebelliondevelopments", "relogic", "saberinteractive", "sledgehammergames", "spikechunsoft", "supergiantgames", "taito",
+      "tangogameworks", "teamcherry", "thecoalition", "thqnordic", "treyarch", "tripledotstudios", "turn10studios", "virtuos"
     ]
   ],
   // Name a single-word food or drink containing consecutive identical letters
   195: [
     [
-      "broccoli", "butter", "cheese", "coffee", "cookie", "egg", "noodles", "pizza"
+      "beer", "broccoli", "butter", "cheese", "coffee", "cookie", "egg", "muffin", "noodles", "pepper",
+      "pizza", "toffee"
     ],
     [
-      "cappuccino", "spaghetti"
+      "burrito", "hummus"
     ],
     [
-      "batter", "beef", "beer", "beet", "blackberry", "blueberry", "burrito", "buttermilk", "butterscotch", "carrot",
-      "casserole", "cheddar", "cheesecake", "churro", "cinnamon", "curry", "eggnog", "espresso", "farfalle", "fusilli",
-      "ghee", "gnocchi", "hummus", "jelly", "latte", "lettuce", "lollipop", "macaroon", "marshmallow", "mozzarella",
-      "muffin", "mutton", "naan", "penne", "pepper", "pepperoni", "persimmon", "porridge", "pudding", "raspberry",
-      "scallop", "smoothie", "spaghettini", "strawberry", "succotash", "taffy", "toffee", "tortilla", "vanilla", "waffle",
-      "zucchini"
+      "baguette", "batter", "beef", "beet", "biscotti", "blackberry", "blueberry", "butterscotch", "cannelloni", "cappuccino",
+      "carrot", "cheddar", "cheesecake", "cinnamon", "curry", "eggnog", "espresso", "farfalle", "fettuccine", "fusilli",
+      "ghee", "gnocchi", "jelly", "latte", "lettuce", "lollipop", "macaroon", "marshmallow", "molasses", "mozzarella",
+      "mutton", "naan", "penne", "pepperoni", "porridge", "pudding", "raspberry", "saffron", "scallop", "smoothie",
+      "spaghetti", "strawberry", "taffy", "tortilla", "vanilla", "waffle", "zucchini"
     ],
     [
-      "agnolotti", "appam", "baccala", "baguette", "biscotti", "bitterballen", "bottarga", "bouillabaisse", "burrata", "cannelloni",
-      "cappelletti", "casarecce", "cavatelli", "chicharron", "chikki", "ciabatta", "cioppino", "dukkah", "fazzoletti", "fettuccine",
-      "finocchiona", "focaccia", "garganelli", "gemelli", "halloumi", "harissa", "kibbeh", "lassi", "molasses", "mostaccioli",
-      "moussaka", "orecchiette", "paella", "panettone", "pappardelle", "phyllo", "pizzelle", "poffertjes", "puttu", "ricotta",
-      "rillettes", "rooibos", "saffron", "sassafras", "sfogliatella", "soppressata", "stracciatella", "strozzapreti", "tabbouleh", "tagliatelle",
-      "taleggio", "tamarillo", "tortellini", "zeppole"
+      "anelli", "anellini", "bitterballen", "bouillabaisse", "burrata", "buttermilk", "cappelletti", "casserole", "chicharron", "chouquette",
+      "churro", "ciabatta", "cioppino", "dukkah", "fazzoletti", "focaccia", "garganelli", "gemelli", "halloumi", "harissa",
+      "kibbeh", "lassi", "mezzelune", "moorkop", "mostaccioli", "moussaka", "orecchiette", "paella", "pansotti", "pappardelle",
+      "persimmon", "phyllo", "pizzoccheri", "ricotta", "rillettes", "rooibos", "sassafras", "schneeball", "spaghettini", "spaghettoni",
+      "succotash", "tabbouleh", "tagliatelle", "taleggio", "tamarillo", "tortell", "tortellini"
     ]
   ],
   // Name a sport in which intentionally kicking the ball is legal
   196: [
     [
-      "americanfootball", "kickball", "soccer", "volleyball"
+      "americanfootball", "australianrulesfootball", "gaelicfootball", "kickball", "rugby", "soccer"
     ],
     [
+      "footvolley", "sepaktakraw"
     ],
     [
-      "arenafootball", "beachsoccer", "beachvolleyball", "canadianfootball", "fiveasidefootball", "futsal", "indoorsoccer", "rugby", "rugbyleague", "rugbysevens",
-      "rugbyunion", "sevenasidefootball", "streetfootball"
+      "arenafootball", "beachsoccer", "canadianfootball", "fiveasidefootball", "footbag", "footgolf", "futsal", "indoorsoccer", "rugbyleague", "rugbysevens",
+      "rugbyunion", "sepakraga", "sevenasidefootball", "streetfootball", "volleyball"
     ],
     [
-      "amputeefootball", "australianrulesfootball", "blindfootball", "bossaball", "calciostorico", "cerebralpalsyfootball", "chinlone", "cuju", "footbag", "footgolf",
-      "foottennis", "footvolley", "freestylefootball", "gaelicfootball", "internationalrulesfootball", "jorkyball", "kemari", "rollersoccer", "sepakraga", "sepaktakraw",
-      "sixasidefootball", "swampfootball", "teqball", "threesidedfootball", "walkingfootball"
+      "amputeefootball", "beachvolleyball", "blindfootball", "bossaball", "cerebralpalsyfootball", "foottennis", "internationalrulesfootball", "jorkyball", "rollersoccer", "sixasidefootball",
+      "swampfootball", "teqball", "threesidedfootball", "walkingfootball"
     ]
   ],
   // Name a country where elephants are found in the wild
   197: [
     [
-      "china", "india", "kenya", "southafrica"
+      "india", "kenya", "southafrica", "srilanka", "tanzania", "thailand", "zimbabwe"
     ],
     [
-      "srilanka", "thailand"
+      "botswana", "namibia"
     ],
     [
-      "indonesia", "vietnam"
+      "angola", "bangladesh", "cameroon", "china", "democraticrepublicofthecongo", "ethiopia", "ghana", "indonesia", "malaysia", "mozambique",
+      "myanmar", "nepal", "nigeria", "republicofthecongo", "uganda", "zambia"
     ],
     [
-      "angola", "bangladesh", "benin", "bhutan", "botswana", "burkinafaso", "cambodia", "cameroon", "centralafricanrepublic", "chad",
-      "democraticrepublicofthecongo", "equatorialguinea", "eswatini", "ethiopia", "gabon", "ghana", "guinea", "ivorycoast", "laos", "liberia",
-      "malawi", "malaysia", "mali", "mozambique", "myanmar", "namibia", "nepal", "niger", "nigeria", "republicofthecongo",
-      "rwanda", "senegal", "sierraleone", "somalia", "southsudan", "tanzania", "togo", "uganda", "zambia", "zimbabwe"
+      "benin", "bhutan", "burkinafaso", "cambodia", "centralafricanrepublic", "chad", "gabon", "guinea", "ivorycoast", "laos",
+      "liberia", "malawi", "mali", "rwanda", "senegal", "sierraleone", "southsudan", "vietnam"
     ]
   ],
   // Name a form in which medicine can be administered
@@ -4560,26 +6013,26 @@ const HIGH_SCHOOL_RARITIES = {
       "lotion", "lozenge", "mouthwash", "nasalspray", "oralsuspension", "powder", "sachet", "spray"
     ],
     [
-      "buccaltablet", "drypowderinhaler", "enema", "entericcoatedtablet", "extendedreleasetablet", "implant", "medicatedchewinggum", "medicatedfoam", "medicatedplaster", "medicatedshampoo",
-      "nebulizersolution", "oralfilm", "orallydisintegratingtablet", "rectalfoam", "softgel", "sublingualtablet", "vaginalpessary", "vaginalring"
+      "buccaltablet", "drypowderinhaler", "enema", "entericcoatedtablet", "extendedreleasetablet", "implant", "medicatedfoam", "medicatedplaster", "medicatedshampoo", "nebulizersolution",
+      "oralfilm", "orallydisintegratingtablet", "rectalfoam", "softgel", "sublingualtablet", "vaginalpessary", "vaginalring"
     ]
   ],
   // Name a country whose second letter is A (English short name)
   199: [
     [
-      "canada", "japan", "saudiarabia"
+      "bangladesh", "canada", "jamaica", "japan", "madagascar", "malaysia", "pakistan", "panama", "qatar", "saudiarabia",
+      "taiwan"
     ],
     [
-      "madagascar", "vaticancity"
+      "nauru", "sanmarino", "vaticancity"
     ],
     [
-      "pakistan"
+      "bahamas", "bahrain", "cambodia", "cameroon", "haiti", "kazakhstan", "latvia", "maldives", "malta", "namibia",
+      "paraguay", "samoa", "tanzania", "zambia"
     ],
     [
-      "bahamas", "bahrain", "bangladesh", "barbados", "caboverde", "cambodia", "cameroon", "gabon", "gambia", "haiti",
-      "jamaica", "kazakhstan", "laos", "latvia", "malawi", "malaysia", "maldives", "mali", "malta", "marshallislands",
-      "mauritius", "namibia", "nauru", "palestine", "panama", "papuanewguinea", "paraguay", "qatar", "saintlucia", "samoa",
-      "sanmarino", "taiwan", "tajikistan", "tanzania", "vanuatu", "zambia"
+      "barbados", "gabon", "gambia", "laos", "malawi", "mali", "mauritius", "palestine", "papuanewguinea", "saintlucia",
+      "tajikistan"
     ]
   ]
 };
