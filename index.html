@@ -1273,15 +1273,55 @@ function pufferRequiredBankFailed(script) {
 <script src="./answer-banks/classic-core.js" onerror="pufferRequiredBankFailed(this)"></script>
 <script src="./answer-banks/classic-multiplayer.js" onerror="pufferRequiredBankFailed(this)"></script>
 <script src="./answer-banks/rarity-profiles.js" onerror="pufferRequiredBankFailed(this)"></script>
+<script src="./answer-banks/new-questions.js" onerror="pufferRequiredBankFailed(this)"></script>
 <script src="./answer-banks/themed-sports.js" onerror="pufferRequiredBankFailed(this)"></script>
 <script src="./answer-banks/themed-geography.js" onerror="pufferRequiredBankFailed(this)"></script>
 <script src="./answer-banks/themed-gaming.js" onerror="pufferRequiredBankFailed(this)"></script>
 <script src="./answer-banks/themed-wordplay.js" onerror="pufferRequiredBankFailed(this)"></script>
 <script>
-if (window.pufferRequiredBankFailures.length || typeof CATS === 'undefined' || typeof WIKI_MP_ADDITIONS === 'undefined' || typeof HIGH_SCHOOL_RARITIES === 'undefined' || !['sports','geography','gaming','wordplay'].every(k => Array.isArray(window.PufferThemedBanks[k]))) {
+if (window.pufferRequiredBankFailures.length || typeof CATS === 'undefined' || typeof WIKI_MP_ADDITIONS === 'undefined' || typeof HIGH_SCHOOL_RARITIES === 'undefined' || typeof PUFFER_NEW_PROMPT_COUNT === 'undefined' || !['sports','geography','gaming','wordplay'].every(k => Array.isArray(window.PufferThemedBanks[k]))) {
   if (!window.pufferRequiredBankFailures.length) pufferRequiredBankFailed({getAttribute:()=> 'Answer-bank initialization failed; check browser console.'});
   throw Error('Required question bank unavailable.');
 }
+// Default rotation cleanup: keep IDs, answer banks, rarities, and saved dives intact.
+// Admin-published enabled/disabled settings still take precedence.
+const BROAD_PROMPTS_RETIRED = [
+  "Name a painter",
+  "Name a scientist",
+  "Name a superhero",
+  "Name an app or website",
+  "Name a video game",
+  "Name a mountain",
+  "Name a mythical creature",
+  "Name a type of music",
+  "Name a band or music group",
+  "Name a Disney character",
+  "Name a video game character",
+  "Name a clothing item",
+  "Name a body part",
+  "Name a job or profession",
+  "Name a holiday",
+  "Name a tool",
+  "Name a piece of furniture",
+  "Name a kitchen item",
+  "Name a Chinese or Asian dish",
+  "Name an athlete",
+  "Name a king or queen",
+  "Name a war or battle",
+  "Name a toy",
+  "Name a clothing brand",
+  "Name a social media app or streaming service",
+  "Name a type of vehicle",
+  "Name a fabric or material",
+  "Name a type of craft or art technique",
+  "Name a type of building",
+  "Name a fictional food or drink",
+  "Name a fictional character who is a robot or android"
+];
+for (const title of BROAD_PROMPTS_RETIRED) {
+  RETIRED_PROMPTS.add(title.trim().toLowerCase());
+}
+
 const $=id=>document.getElementById(id);
 const DEFAULT_ROOM_SETTINGS={startingLives:2,maxLives:5,minCountdown:5};
 let ROOM_SETTINGS={...DEFAULT_ROOM_SETTINGS};
@@ -1335,7 +1375,7 @@ function previousDayKey(key){const d=new Date(key+'T12:00:00');d.setDate(d.getDa
 function mulberry32(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
 function seedFromString(str){let h=2166136261>>>0;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function dailyBlank(){return {currentStreak:0,bestStreak:0,divesPlayed:0,bestDepth:0,lastCompleted:'',skins:['krill'],unreadSkins:[],selectedSkin:'krill',session:null,recent:[]}}
-function cleanDaily(raw){const d=dailyBlank();if(!raw||typeof raw!=='object')return d;d.currentStreak=profileNumber(raw.currentStreak);d.bestStreak=profileNumber(raw.bestStreak);d.divesPlayed=profileNumber(raw.divesPlayed);d.bestDepth=profileNumber(raw.bestDepth);d.lastCompleted=typeof raw.lastCompleted==='string'?raw.lastCompleted:'';const earned=Math.max(d.currentStreak,d.bestStreak);const skins=Array.isArray(raw.skins)?raw.skins.filter(x=>DAILY_SKINS.some(s=>s.id===x&&(!['schooler','squid'].includes(x)||earned>=s.unlock))):[];d.skins=[...new Set(['krill',...skins,...DAILY_SKINS.filter(s=>s.unlock<=earned).map(s=>s.id)])];d.unreadSkins=Array.isArray(raw.unreadSkins)?[...new Set(raw.unreadSkins.filter(id=>id!=='krill'&&d.skins.includes(id)))]:[];d.selectedSkin=d.skins.includes(raw.selectedSkin)?raw.selectedSkin:'krill';if(raw.session&&typeof raw.session==='object'){const s=raw.session;if(typeof s.date==='string'&&Array.isArray(s.questions)){d.session={date:s.date,index:Math.max(0,Math.min(profileNumber(s.index),7)),depth:profileNumber(s.depth),questions:s.questions.filter(q=>q&&Number.isSafeInteger(q.ci)&&q.ci>=0&&typeof q.kr!=='undefined').slice(0,7).map(q=>({...q,ci:migrateDailyClassicIndex(q.ci,s.classicBankVersion)})),classicBankVersion:3,answers:Array.isArray(s.answers)?s.answers.filter(a=>a&&typeof a==='object').slice(0,7):[],complete:s.complete===true,reward:typeof s.reward==='string'?s.reward:'',zone:typeof s.zone==='string'?s.zone:'',finishedAt:profileNumber(s.finishedAt),questionDeadline:profileNumber(s.questionDeadline),awaitingContinue:s.awaitingContinue===true}}}
+function cleanDaily(raw){const d=dailyBlank();if(!raw||typeof raw!=='object')return d;d.currentStreak=profileNumber(raw.currentStreak);d.bestStreak=profileNumber(raw.bestStreak);d.divesPlayed=profileNumber(raw.divesPlayed);d.bestDepth=profileNumber(raw.bestDepth);d.lastCompleted=typeof raw.lastCompleted==='string'?raw.lastCompleted:'';const earned=Math.max(d.currentStreak,d.bestStreak);const skins=Array.isArray(raw.skins)?raw.skins.filter(x=>DAILY_SKINS.some(s=>s.id===x&&(!['schooler','squid'].includes(x)||earned>=s.unlock))):[];d.skins=[...new Set(['krill',...skins,...DAILY_SKINS.filter(s=>s.unlock<=earned).map(s=>s.id)])];d.unreadSkins=Array.isArray(raw.unreadSkins)?[...new Set(raw.unreadSkins.filter(id=>id!=='krill'&&d.skins.includes(id)))]:[];d.selectedSkin=d.skins.includes(raw.selectedSkin)?raw.selectedSkin:'krill';if(raw.session&&typeof raw.session==='object'){const s=raw.session;if(typeof s.date==='string'&&Array.isArray(s.questions)){d.session={date:s.date,index:Math.max(0,Math.min(profileNumber(s.index),7)),depth:profileNumber(s.depth),questions:s.questions.filter(q=>q&&Number.isSafeInteger(q.ci)&&q.ci>=0&&typeof q.kr!=='undefined').slice(0,7).map(q=>({...q,ci:migrateDailyClassicIndex(q.ci,s.classicBankVersion)})),classicBankVersion:5,answers:Array.isArray(s.answers)?s.answers.filter(a=>a&&typeof a==='object').slice(0,7):[],complete:s.complete===true,reward:typeof s.reward==='string'?s.reward:'',zone:typeof s.zone==='string'?s.zone:'',finishedAt:profileNumber(s.finishedAt),questionDeadline:profileNumber(s.questionDeadline),awaitingContinue:s.awaitingContinue===true}}}
  d.recent=Array.isArray(raw.recent)?raw.recent.filter(x=>x&&typeof x.date==='string').slice(0,20):[];return d}
 // Achievements are device-local, like existing profile statistics. Admin is never a normal unlock.
 
@@ -1518,7 +1558,7 @@ function depthZone(m){return dailyBearing(m).name}
 let dailyTestProfile=null;
 function dailyActiveProfile(){if(dailyTestProfile)return dailyTestProfile;const name=$('nm').value.trim()||profileData.profiles[profileData.active]?.name||'Player';return rememberProfile(name)}
 function dailyQuestionsFor(dateKey){const ids=CATS.map((_,i)=>i).filter(i=>qlEnabled(i)&&!CLASSIC_EXPANSION_IDS.has(i));const rand=mulberry32(seedFromString('daily:'+dateKey+':v1'));for(let i=ids.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}return ids.slice(0,Math.min(7,ids.length)).map(ci=>{const pool=qlPool(ci,false);return {ci,kr:pool.length?pool[Math.floor(rand()*pool.length)]:null}})}
-function dailyEnsureSession(p){if(p===dailyTestProfile)return p.dailyDive.session;const d=p.dailyDive||dailyBlank();p.dailyDive=d;const today=localDayKey();if(d.session&&d.session.date===today)return d.session;const questions=dailyQuestionsFor(today);d.session={date:today,index:0,depth:0,questions,classicBankVersion:3,answers:[],complete:false,reward:'',zone:''};persistProfiles();return d.session}
+function dailyEnsureSession(p){if(p===dailyTestProfile)return p.dailyDive.session;const d=p.dailyDive||dailyBlank();p.dailyDive=d;const today=localDayKey();if(d.session&&d.session.date===today)return d.session;const questions=dailyQuestionsFor(today);d.session={date:today,index:0,depth:0,questions,classicBankVersion:5,answers:[],complete:false,reward:'',zone:''};persistProfiles();return d.session}
 function dailyCanonical(ci,r,raw){const spacedCanonical=(r[2]&&/[\s-]/.test(r[2])?r[2]:r[3]&&/[\s-]/.test(r[3])?r[3]:null);return (qlRuntime[ci]&&qlRuntime[ci].rows&&qlRuntime[ci].rows[r[0]])||EXTRA_BANK[ci]?.[r[0]]?r[2]:(isCountryQuestion(ci)&&r[2]?r[2]:spacedCanonical?TC(spacedCanonical):FULLD[ci][r[0]]||(r[2]?TC(r[2]):(r[3]?TC(r[3]):TC(raw.trim()))))}
 function dailyUnlock(p){const d=p.dailyDive;let unlocked='';const eligible=DAILY_SKINS.filter(s=>d.currentStreak>=s.unlock&&!d.skins.includes(s.id));if(eligible.length){for(const skin of eligible){d.skins.push(skin.id);if(p!==dailyTestProfile&&skin.unlock>0){if(!Array.isArray(d.unreadSkins))d.unreadSkins=[];if(!d.unreadSkins.includes(skin.id))d.unreadSkins.push(skin.id)}unlocked=skin.name}if(!d.selectedSkin||!d.skins.includes(d.selectedSkin))d.selectedSkin=d.skins[d.skins.length-1]}return unlocked}
 function dailyFinish(p){const d=p.dailyDive,s=d.session;if(!s||s.complete)return;d.divesPlayed++;d.bestDepth=Math.max(d.bestDepth,s.depth);d.currentStreak=(d.lastCompleted&&previousDayKey(s.date)===d.lastCompleted)?d.currentStreak+1:1;d.bestStreak=Math.max(d.bestStreak,d.currentStreak);d.lastCompleted=s.date;s.complete=true;s.zone=dailyBearing(s.depth).name;const unlocked=dailyUnlock(p);s.reward=unlocked;d.recent.unshift({date:s.date,depth:s.depth,zone:s.zone,streak:d.currentStreak});d.recent=d.recent.slice(0,20);if(p!==dailyTestProfile){achievementToast(achievementRefresh(p));persistProfiles();skinSyncProfile(p.name)}}
